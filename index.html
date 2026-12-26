@@ -3,14 +3,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Compteur de belote</title>
 <meta name="claude:search" content="Compteur de points de belote avec menu de départ, donneur désigné à chaque tour, contrats à la couleur, sans atout ou tout atout, belote, capot, comptage des plis à la caméra et scores des parties. Plusieurs thèmes de couleurs au choix.">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600;800&family=Limelight&family=Playfair+Display:wght@600&family=Comfortaa:wght@600&family=Shippori+Mincho+B1:wght@600&family=Monoton&family=Orbitron:wght@600&display=swap" rel="stylesheet">
 <style>
 /* ——— Thèmes : seules les couleurs changent d’un thème à l’autre ——— */
-:root,:root[data-skin="espace"]{color-scheme:dark;--fond:#06050c;--fond-img:none;--carte:#110e1c;--bouton:#1d192c;--trait:#3b3452;--fg:#f8f2e2;--soft:#b9ad90;--accent:#e9c46a;--encre:#1c1303;--titre:#e9c46a;--orbite:#8b763f}
-:root[data-skin="violet"]{--fond:#180b36;--fond-img:linear-gradient(#35146b,#140830);--carte:#2a135a;--bouton:#3d2176;--trait:#6e4fae;--fg:#fff;--soft:#d5c6f3;--accent:#f5b642;--encre:#24133f;--titre:#ffd883;--orbite:#9d7fd8}
-:root[data-skin="tapis"]{--fond:#0a3d2b;--fond-img:radial-gradient(ellipse at 50% 20%,#15684a,#08301f 80%);--carte:#0d3a29;--bouton:#155039;--trait:#3f8267;--fg:#f8f4e6;--soft:#bcdac9;--accent:#f0c75e;--encre:#142319;--titre:#f5d581;--orbite:#73a98f}
-:root[data-skin="clair"]{color-scheme:light;--fond:#f2f0f7;--fond-img:none;--carte:#fff;--bouton:#fff;--trait:#bfb6d6;--fg:#1f1438;--soft:#584e72;--accent:#5b2bbd;--encre:#fff;--titre:#4a1fa6;--orbite:#9c8fc0}
-:root{--or:#f5b642;--disp:Marcellus,'Palatino Linotype',Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);background:var(--fond)}
+:root{--or:#f5b642}:root,:root[data-skin="espace"]{--disp:Marcellus,'Palatino Linotype',Georgia,serif}:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);background:var(--fond)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--fg);font:16px/1.45 Figtree,system-ui,sans-serif}
 main{max-width:480px;margin:auto;padding:18px 16px 124px}
@@ -121,10 +117,6 @@ input::placeholder{color:var(--soft)}
 .themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
 .th{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 2px;border-radius:12px;background:var(--bouton);border:1.5px solid var(--trait);font-size:.82rem;font-weight:600}
 .th i{width:36px;height:36px;border-radius:50%;border:2px solid #8886}
-.th[data-v="espace"] i{background:linear-gradient(135deg,#06050c 50%,#e9c46a 50%)}
-.th[data-v="violet"] i{background:linear-gradient(135deg,#35146b 50%,#f5b642 50%)}
-.th[data-v="tapis"] i{background:linear-gradient(135deg,#126043 50%,#f0c75e 50%)}
-.th[data-v="clair"] i{background:linear-gradient(135deg,#fff 50%,#5b2bbd 50%)}
 .th.on{border:3px solid var(--accent);font-weight:800}
 .themes-titre{width:100%;margin:26px 0 8px}
 
@@ -164,9 +156,6 @@ nav button.on{background:var(--accent);color:var(--encre)}
 @keyframes arrive{from{scale:.4}}
 
 /* ——— Correction d’une manche : toute la page change de couleur ——— */
-:root body.correction{--fond:#075048;--carte:#043a34;--bouton:#0a5b51;--trait:#4fc7b5;--soft:#c6f1e9;--fg:#fff;--accent:#f5d06a;--encre:#1c1303;--titre:#fff;--cor:#3ee8d0;--cor-encre:#022b26}
-:root[data-skin="clair"] body.correction{--fond:#a9eadd;--carte:#e2faf5;--bouton:#f4fffd;--trait:#4fa99b;--soft:#21514a;--fg:#062e29;--accent:#06675a;--encre:#fff;--titre:#06473e;--cor:#06675a;--cor-encre:#fff}
-:root[data-skin="tapis"] body.correction{--fond:#8a3a06;--carte:#5f2701;--bouton:#96460f;--trait:#ffb066;--soft:#ffe0c4;--cor:#ff9d3c;--cor-encre:#2b1200}
 body.correction{background:var(--fond)}
 body.correction #ciel{background:var(--fond)}
 body.correction::after{content:"";position:fixed;inset:0;border:5px solid var(--cor);pointer-events:none;z-index:7}
@@ -219,9 +208,104 @@ body.correction::after{content:"";position:fixed;inset:0;border:5px solid var(--
   .vrow{flex-direction:column;gap:8px}.sq{width:min(100%,340px,45vh)}.vinfo{width:100%;flex:none}#sdern{min-height:1.4em}
   .grid button{padding:12px 0}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fx{display:none}}
+/* ——— Les mondes : chaque thème a ses couleurs, son décor et sa table ——— */
+:root,:root[data-skin="espace"]{color-scheme:dark;--fond:#06050c;--fond-img:none;--carte:#110e1c;--nav:#110e1c;--bouton:#1d192c;--trait:#3b3452;--fg:#f8f2e2;--soft:#b9ad90;--accent:#e9c46a;--encre:#1c1303;--titre:#e9c46a;--orbite:#8b763f}
+:root[data-skin="casino"]{--fond:#04241a;--fond-img:radial-gradient(ellipse 120% 80% at 50% 20%,#14795a 0%,#07432f 45%,#021a12 100%);--carte:#062b1ee6;--nav:#052216;--bouton:#0d4a34;--trait:#9c8240;--fg:#fdf4dc;--soft:#d3e2cd;--accent:#f3cb6c;--encre:#1d1504;--titre:#f8dc92;--orbite:#d9b45f;--disp:'Playfair Display',Georgia,serif;--titre-font:Limelight,'Playfair Display',Georgia,serif}
+:root[data-skin="abysses"]{--fond:#020b16;--fond-img:linear-gradient(#1288a8 0%,#08496b 26%,#052640 58%,#020d1b 100%);--carte:#04233ac9;--nav:#03192b;--bouton:#0a3b58;--trait:#2f86a3;--fg:#eefdff;--soft:#b4dfe8;--accent:#66f2d3;--encre:#022b28;--titre:#c6fcf0;--orbite:#66f2d3;--disp:Comfortaa,'Trebuchet MS',sans-serif}
+:root[data-skin="sakura"]{color-scheme:light;--fond:#fbf1e8;--fond-img:linear-gradient(#fdf7ef 0%,#fce9e6 60%,#f2d5df 100%);--carte:#fffaf6e0;--nav:#fffaf6;--bouton:#fffdfb;--trait:#d7aaa8;--fg:#2c1a33;--soft:#6a4a62;--accent:#b92a44;--encre:#fff;--titre:#a41e39;--orbite:#2c1a33;--disp:'Shippori Mincho B1','Hiragino Mincho ProN',Georgia,serif}
+:root[data-skin="neon"]{--fond:#0b0220;--fond-img:linear-gradient(#08021c 0%,#22084a 45%,#5c1170 74%,#0b0220 74.2%);--carte:#150733e3;--nav:#150733;--bouton:#23104a;--trait:#8245d8;--fg:#fdf4ff;--soft:#d3bdf2;--accent:#ff5cda;--encre:#25001d;--titre:#72f7ff;--orbite:#3df2ff;--disp:Orbitron,'Trebuchet MS',sans-serif;--titre-font:Monoton,Orbitron,sans-serif}
+h1{font-family:var(--titre-font,var(--disp))}
+nav{background:var(--nav)}
+
+#decor,#decor>*{position:absolute}
+#decor{inset:0;overflow:hidden}
+#decor svg{display:block;overflow:visible}
+body.correction #decor{display:none}
+
+/* Casino Art déco */
+#decor .eventails{inset:0;width:100%;height:100%;overflow:hidden;color:#f3cb6c;opacity:.085}
+#decor .soleil-deco{left:50%;top:-4px;width:min(130vw,760px);translate:-50% 0;color:#f3cb6c;opacity:.34}
+#decor .main-cartes{left:-14px;bottom:calc(58px + env(safe-area-inset-bottom,0px));width:min(36vw,200px);opacity:.7}
+#decor .jetons{right:-6px;bottom:calc(62px + env(safe-area-inset-bottom,0px));width:min(30vw,170px);opacity:.75}
+:root[data-skin="casino"] body:not(.correction) .table:not(.choix),:root[data-skin="casino"] body:not(.correction) .table.choix{border-radius:96px;background:radial-gradient(ellipse at 50% 45%,#178a63,#0a5239 60%,#06301f);box-shadow:inset 0 0 0 6px #4b2212,inset 0 0 0 8px #e6bf68,inset 0 0 0 11px #2a1208,inset 0 0 46px 6px #0009,0 14px 28px -12px #000}
+:root[data-skin="casino"] body:not(.correction) :is(.box,.chip,.go,.pill,.row,.rule,.card,.themes .th,nav){border-radius:6px}
+:root[data-skin="casino"] body:not(.correction) .box.tm{box-shadow:inset 0 0 0 1px #e6bf6888,inset 0 0 0 4px #04241a,inset 0 0 0 5px #e6bf6844}
+:root[data-skin="casino"] body:not(.correction) .go{box-shadow:0 0 0 3px #04241a,0 0 0 4px #e6bf68,0 10px 20px -8px #000}
+:root[data-skin="casino"] h1{font-size:3.6rem;letter-spacing:.06em;text-shadow:0 3px 0 #5a3a0c,0 0 26px #f3cb6c66}
+
+/* Abysses */
+#decor .rayon{top:-12vh;width:14vw;max-width:150px;height:82vh;background:linear-gradient(#d8fdff55,#d8fdff00 90%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);transform-origin:top;animation:rayon 9s ease-in-out infinite alternate}
+@keyframes rayon{from{opacity:.25;rotate:11deg}to{opacity:.75;rotate:19deg}}
+#decor .bulle{bottom:-24px;border-radius:50%;border:1px solid #c9fbff99;background:radial-gradient(circle at 32% 30%,#ffffffc0,#ffffff14 34%,#8ff3ff1f 70%);animation:bulle linear infinite}
+@keyframes bulle{0%{translate:0 0;opacity:0}8%{opacity:.8}50%{translate:14px -55vh}100%{translate:-6px -112vh;opacity:0}}
+#decor .poisson{left:0;width:44px;color:#8fe9f2;opacity:.34;animation:poisson linear infinite}
+@keyframes poisson{from{translate:-20vw 0}50%{translate:55vw -18px}to{translate:120vw 0}}
+#decor .fonds-marins{left:0;bottom:0;width:100%;height:250px}
+#decor .algue{transform-box:fill-box;transform-origin:50% 100%;animation:algue 5s ease-in-out infinite alternate}
+@keyframes algue{from{rotate:-6deg}to{rotate:6deg}}
+:root[data-skin="abysses"] body:not(.correction) :is(.box,.chip,.row,.rule,.card){border-radius:20px}
+:root[data-skin="abysses"] body:not(.correction) :is(.go,.pill,nav,nav button){border-radius:99px}
+:root[data-skin="abysses"] body:not(.correction) .table:not(.choix){border-radius:40px;background:repeating-radial-gradient(circle at 50% 160px,transparent 0 30px,#66f2d31f 31px 32px),radial-gradient(circle at 50% 160px,#0f6f8a,#062c47 68%,#04223a);box-shadow:inset 0 0 0 1px #8ff3ff55,inset 0 0 40px #66f2d333,0 14px 30px -14px #000}
+:root[data-skin="abysses"] body:not(.correction) .go{box-shadow:0 0 26px -4px #66f2d3}
+:root[data-skin="abysses"] h1{text-shadow:0 0 24px #66f2d399}
+
+/* Sakura */
+#decor .astre{left:50%;top:3vh;width:min(78vw,340px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,#e8485c 0%,#ee6d72 60%,#f5a09a 100%);opacity:.2}
+#decor .branche{right:-14px;top:-18px;width:min(40vw,260px)}
+#decor .paysage{left:0;bottom:0;width:100%;height:270px}
+#decor .petale{top:-24px;width:13px;height:11px;border-radius:80% 0 70% 40%;background:linear-gradient(135deg,#ffd3df,#f27f9c);opacity:.85;animation:petale linear infinite}
+@keyframes petale{0%{translate:0 0;rotate:0deg}30%{translate:34px 32vh;rotate:140deg}65%{translate:-14px 70vh;rotate:290deg}100%{translate:40px 108vh;rotate:460deg}}
+:root[data-skin="sakura"] body:not(.correction) :is(.chip,.pill,.row,.rule,.card){box-shadow:0 3px 10px -6px #7a2a3e66}
+:root[data-skin="sakura"] body:not(.correction) .chip.on{box-shadow:0 6px 14px -6px #b92a44}
+:root[data-skin="sakura"] body:not(.correction) .go{border-radius:99px;box-shadow:0 10px 22px -10px #b92a44}
+:root[data-skin="sakura"] body:not(.correction) .table:not(.choix){background:#fffaf4e8;box-shadow:inset 0 0 0 1px #d7aaa8,inset 0 0 0 7px #fffaf4,inset 0 0 0 8px #d7aaa877,0 14px 30px -18px #7a2a3e}
+:root[data-skin="sakura"] body:not(.correction) .orbite{stroke-width:9;stroke-dasharray:620 90;opacity:.17}
+:root[data-skin="sakura"] h1{letter-spacing:.08em;text-indent:0}
+
+/* Néon 80 */
+#decor .astres{left:0;top:0;width:100%;height:46%;background-image:radial-gradient(1.4px 1.4px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 31% 9%,#9ff,transparent),radial-gradient(1.6px 1.6px at 56% 31%,#fff,transparent),radial-gradient(1px 1px at 71% 13%,#fbf,transparent),radial-gradient(1.4px 1.4px at 89% 27%,#fff,transparent),radial-gradient(1px 1px at 44% 52%,#9ff,transparent),radial-gradient(1.2px 1.2px at 8% 66%,#fff,transparent),radial-gradient(1px 1px at 93% 72%,#fff,transparent)}
+#decor .couchant{left:50%;bottom:26%;width:min(62vw,320px);translate:-50% 42%;opacity:.8}
+#decor .cretes{left:0;bottom:calc(26% - 1px);width:100%;height:96px}
+#decor .sol{left:0;bottom:0;width:100%;height:26%;overflow:hidden;perspective:190px;border-top:2px solid #ff5cda;box-shadow:0 -6px 24px -4px #ff5cda}
+#decor .sol i{position:absolute;left:-90%;right:-90%;top:0;height:230%;transform-origin:50% 0;transform:rotateX(62deg);background-image:linear-gradient(90deg,#3df2ff99 1.5px,transparent 1.5px),linear-gradient(#ff5cdaaa 1.5px,transparent 1.5px);background-size:44px 44px;animation:sol 2.4s linear infinite}
+@keyframes sol{to{background-position:0 44px}}
+:root[data-skin="neon"] body:not(.correction) :is(.box,.chip,.go,.pill,.row,.rule,.card){border-radius:9px}
+:root[data-skin="neon"] body:not(.correction) :is(.chip:not([class*=" t"]),.pill,.row){box-shadow:0 0 10px -3px #8245d8,inset 0 0 10px -6px #c79bff}
+:root[data-skin="neon"] body:not(.correction) :is(.chip.on:not([class*=" t"]),.go){box-shadow:0 0 6px #ff5cda,0 0 22px #ff5cda99}
+:root[data-skin="neon"] body:not(.correction) .table:not(.choix){background:linear-gradient(#180940ee,#0e0428ee);box-shadow:inset 0 0 0 2px #ff5cda,inset 0 0 26px #ff5cda66,0 0 22px -4px #ff5cda}
+:root[data-skin="neon"] body:not(.correction) .orbite{stroke-width:3;stroke-dasharray:14 9;filter:drop-shadow(0 0 4px #3df2ff)}
+:root[data-skin="neon"] h1{font-size:3.3rem;letter-spacing:.03em;text-shadow:0 0 8px #3df2ff,0 0 26px #3df2ff,0 0 48px #ff5cda}
+:root[data-skin="neon"] h2{text-shadow:0 0 14px #3df2ffaa}
+:root[data-skin="neon"] .score strong{text-shadow:0 0 14px var(--tc)}
+
+/* Les textes posés sur un décor gardent un halo de la couleur du fond */
+:root:not([data-skin="espace"]) body:not(.correction) :is(h3,p){text-shadow:0 0 4px var(--fond),0 0 10px var(--fond)}
+h3.et::before{text-shadow:none}
+
+/* ——— Correction : une page unie d’une autre couleur ——— */
+:root body.correction{--fond:#075048;--carte:#043a34;--nav:#043a34;--bouton:#0a5b51;--trait:#4fc7b5;--soft:#c6f1e9;--fg:#fff;--accent:#f5d06a;--encre:#1c1303;--titre:#fff;--orbite:#4fc7b5;--cor:#3ee8d0;--cor-encre:#022b26}
+:root[data-skin="sakura"] body.correction{--fond:#a9eadd;--carte:#e2faf5;--nav:#e2faf5;--bouton:#f4fffd;--trait:#4fa99b;--soft:#21514a;--fg:#062e29;--accent:#06675a;--encre:#fff;--titre:#06473e;--cor:#06675a;--cor-encre:#fff}
+:root[data-skin="casino"] body.correction,:root[data-skin="abysses"] body.correction{--fond:#8a3a06;--carte:#5f2701;--nav:#5f2701;--bouton:#96460f;--trait:#ffb066;--soft:#ffe0c4;--cor:#ff9d3c;--cor-encre:#2b1200}
+
+/* ——— Vignettes de la page Réglages ——— */
+.themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.th{gap:7px;padding:6px 6px 8px;font-size:.92rem}
+.th:last-child:nth-child(odd){grid-column:1/-1}
+.th i{width:100%;height:74px;border:0;border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff30}
+.th[data-v="espace"] i{background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 22%,#e9c46a,transparent),radial-gradient(1.5px 1.5px at 84% 68%,#fff,transparent),radial-gradient(2px 2px at 36% 74%,#e9c46a,transparent),radial-gradient(circle at 50% 52%,#fff3c4 0 9px,#e9c46a 10px 15px,#e9c46a33 16px,transparent 26px),#08060f}
+.th[data-v="casino"] i{background:radial-gradient(circle at 50% 118%,transparent 0 30px,#f3cb6c 31px 33px,transparent 34px 40px,#f3cb6c 41px 42px,transparent 43px),repeating-conic-gradient(from -90deg at 50% 118%,#f3cb6c55 0 2deg,transparent 2deg 12deg),radial-gradient(ellipse at 50% 40%,#17855f,#052e1f)}
+.th[data-v="abysses"] i{background:radial-gradient(circle at 24% 60%,transparent 0 5px,#c9fbff 6px,transparent 7px),radial-gradient(circle at 33% 34%,transparent 0 3px,#c9fbff 4px,transparent 5px),radial-gradient(circle at 74% 118%,#ff7a6b 0 22px,transparent 23px),linear-gradient(105deg,transparent 46%,#d8fdff38 52% 60%,transparent 66%),linear-gradient(#1288a8,#041a30)}
+.th[data-v="sakura"] i{background:radial-gradient(circle at 70% 34%,#e8485c 0 15px,transparent 16px),radial-gradient(circle at 16% 22%,#f48ba6 0 6px,transparent 7px),radial-gradient(circle at 27% 36%,#f7a8bb 0 5px,transparent 6px),linear-gradient(155deg,transparent 62%,#8e6a94 63%),linear-gradient(205deg,transparent 58%,#a983a6 59%),linear-gradient(#fdf5ec,#f6d8de)}
+.th[data-v="neon"] i{background:linear-gradient(transparent 68%,#ff5cda 68% 71%,transparent 71%),repeating-linear-gradient(90deg,transparent 0 17px,#3df2ff88 17px 18px) bottom/100% 30% no-repeat,radial-gradient(circle at 50% 68%,#ffe36b 0,#ff5cda 24px,transparent 25px),linear-gradient(#0b0220,#4a0f68 68%,#0b0220 68%)}
+
+/* ——— Animations coupées depuis les Réglages ——— */
+:root[data-anim="0"] *,:root[data-anim="0"] *::before,:root[data-anim="0"] *::after{animation:none!important;transition:none!important}
+:root[data-anim="0"] :is(.fx,.bulle,.petale,.poisson){display:none}
+
+@media (max-width:359px){h1{font-size:2.6rem}:root[data-skin="casino"] h1{font-size:2.8rem}:root[data-skin="neon"] h1{font-size:2.4rem}}
+@media (min-width:700px){:root[data-skin] h1{font-size:2.8rem}#decor .main-cartes,#decor .jetons{bottom:8px}}
 </style>
-<div id="ciel" aria-hidden="true"><canvas></canvas></div>
+<div id="ciel" aria-hidden="true"><canvas></canvas><div id="decor"></div></div>
 <div id="corbar" role="status" hidden></div>
 <div id="badge" role="img" hidden></div>
 <main id="app"></main>
@@ -250,11 +334,57 @@ function ciel(){
 }
 ciel();addEventListener("resize",ciel);
 // Thème choisi, gardé à part des parties
-const THEMES={espace:"Espace",violet:"Violet",tapis:"Tapis vert",clair:"Clair"};
+const THEMES={espace:"Espace",casino:"Casino",abysses:"Abysses",sakura:"Sakura",neon:"Néon 80"};
 let theme="espace";
-try{const t=localStorage.getItem("belotePtsTheme");if(THEMES[t])theme=t}catch(e){}
-function poserTheme(t){theme=t;document.documentElement.dataset.skin=t;try{localStorage.setItem("belotePtsTheme",t)}catch(e){}}
+try{let t=localStorage.getItem("belotePtsTheme");t={violet:"neon",tapis:"casino",clair:"sakura"}[t]||t;if(THEMES[t])theme=t}catch(e){}
+function poserTheme(t){theme=t;document.documentElement.dataset.skin=t;decor();try{localStorage.setItem("belotePtsTheme",t)}catch(e){}}
 document.documentElement.dataset.skin=theme;
+// ——— Les décors des thèmes, dessinés derrière la page ———
+// copie le motif en miroir à gauche et à droite (zone -400 à 800)
+const miroir=m=>`${m}<g transform="scale(-1 1)">${m}</g><g transform="translate(800) scale(-1 1)">${m}</g>`;
+const DECOR={
+casino(){
+  const rayons=Array.from({length:25},(_,i)=>{const a=i*Math.PI/24;return`M${200+52*Math.cos(a)} ${52*Math.sin(a)}L${200+(i%2?150:196)*Math.cos(a)} ${(i%2?150:196)*Math.sin(a)}`}).join("");
+  const carte=(a,s,c)=>`<g transform="rotate(${a} 62 232)"><rect x="34" y="62" width="62" height="90" rx="7" fill="#fbf3df" stroke="#c9a14e" stroke-width="2"/><text x="42" y="84" font-size="20" fill="${c}">${s}</text><text x="65" y="128" font-size="38" text-anchor="middle" fill="${c}">${s}</text></g>`;
+  const pile=(x,y,n,c)=>Array.from({length:n},(_,i)=>`<g transform="translate(${x} ${y-i*9})"><path d="M-27 0v7a27 10 0 0 0 54 0V0" fill="${c}"/><path d="M-27 0v7a27 10 0 0 0 54 0V0" fill="#0004"/><ellipse rx="27" ry="10" fill="${c}"/><ellipse rx="27" ry="10" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 12"/><ellipse rx="15" ry="5.500" fill="none" stroke="#f3cb6c" stroke-width="1.500"/></g>`).join("");
+  return`<svg class="eventails"><defs><pattern id="motif" width="56" height="28" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor"><path d="M0 28a28 28 0 0 1 56 0M8 28a20 20 0 0 1 40 0M16 28a12 12 0 0 1 24 0M-28 14a28 28 0 0 1 56 0M28 14a28 28 0 0 1 56 0"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#motif)"/></svg>
+  <svg class="soleil-deco" viewBox="0 0 400 200" fill="none" stroke="currentColor"><path d="${rayons}" stroke-width="1.200"/><path d="M148 0a52 52 0 0 0 104 0M156 0a44 44 0 0 0 88 0M2 0a198 198 0 0 0 396 0" stroke-width="2"/></svg>
+  <svg class="main-cartes" viewBox="0 0 160 150">${carte(-30,"♠","#15121f")}${carte(-10,"♥","#c4173f")}${carte(10,"♣","#15121f")}${carte(30,"♦","#c4173f")}</svg>
+  <svg class="jetons" viewBox="0 0 150 120">${pile(40,100,6,"#b0203a")}${pile(96,106,3,"#1d2f8a")}${pile(116,78,1,"#17131f")}</svg>`;
+},
+abysses(r){
+  const poisson=`<path fill="currentColor" d="M4 12C14 2 30 3 36 10l8-7v18l-8-7c-6 7-22 8-32-2z"/>`;
+  const algue=(x,h,c,d)=>`<path class="algue" style="animation-delay:${d}s" d="M${x} 250q-22 -${h*.25} 0 -${h*.5}t0 -${h*.5}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>`;
+  const corail=(x,y,e,c)=>`<path transform="translate(${x} ${y}) scale(${e})" d="M0 40V4M0 22q-18-2-18-24M-10 8q-10-2-12-14M0 14q18-4 16-28M11 3q10-4 14-14M0 4q-4-14 4-26" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;
+  return[8,30,57,82].map((x,i)=>`<i class="rayon" style="left:${x}%;animation-delay:-${i*2.3}s"></i>`).join("")
+  +Array.from({length:16},()=>{const t=5+r()*15;return`<i class="bulle" style="left:${r()*100}%;width:${t}px;height:${t}px;animation-duration:${10+r()*12}s;animation-delay:-${r()*20}s"></i>`}).join("")
+  +[[17,38,0],[49,52,-17],[71,45,-31]].map(([y,s,d],i)=>`<svg class="poisson" viewBox="0 0 48 24" style="top:${y}%;animation-duration:${s}s;animation-delay:${d}s;width:${30+i*11}px"><g transform="${"translate(48 0) scale(-1 1)"}">${poisson}</g></svg>`).join("")
+  +`<svg class="fonds-marins" viewBox="-400 0 1200 250" preserveAspectRatio="xMidYMax slice">${miroir(`<path d="M0 190q60-38 130-10t130-6q70-30 140 0v76H0z" fill="#063049"/>
+  ${algue(26,150,"#14806f",0)}${algue(48,108,"#1fa184",-1.700)}${algue(352,132,"#14806f",-3)}${algue(378,170,"#0f6a63",-.8)}${algue(206,74,"#12705f",-2.200)}
+  ${corail(92,168,1.200,"#ff7a6b")}${corail(300,160,1.500,"#e8609a")}${corail(336,190,.8,"#ffb35c")}
+  <path d="M0 218q80-30 170-6t230-8v46H0z" fill="#04223a"/><path transform="translate(142 214)" d="M0-13 4-4 13-3 6 3 8 12 0 7-8 12-6 3-13-3-4-4z" fill="#ffb35c"/>`)}</svg>`;
+},
+sakura(r){
+  const fleur=(x,y,e,c)=>`<g transform="translate(${x} ${y}) scale(${e})">${[0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M0 0C-9-6-10-17-3-19L0-15 3-19C10-17 9-6 0 0z" fill="${c}"/>`).join("")}<circle r="3" fill="#c8324c"/></g>`;
+  return`<i class="astre"></i>
+  <svg class="branche" viewBox="0 0 220 180"><path d="M224 8C180 22 162 46 122 52S62 66 40 98M150 46q-6 30-34 52M188 22q-2 34 14 62M100 58Q82 40 56 40" fill="none" stroke="#5d3542" stroke-width="5" stroke-linecap="round"/>
+  ${[[40,100,1,"#f48ba6"],[58,84,.7,"#f9b9ca"],[118,100,.9,"#f7a0b7"],[134,80,.6,"#f9b9ca"],[56,40,.8,"#f7a0b7"],[82,62,.6,"#f48ba6"],[122,50,1.100,"#f9b9ca"],[150,44,.8,"#f48ba6"],[170,32,1,"#f7a0b7"],[202,86,1,"#f48ba6"],[190,62,.7,"#f9b9ca"],[196,20,1.200,"#f9b9ca"]].map(f=>fleur(...f)).join("")}</svg>
+  <svg class="paysage" viewBox="-400 0 1200 270" preserveAspectRatio="xMidYMax slice"><path d="M30 232 168 78q14-10 28 0L338 232z" fill="#8e6f9d" opacity=".55"/><path d="M168 78q14-10 28 0l34 37-17-6-12 13-15-12-16 13-10-13-23 7z" fill="#fff"/>
+  ${miroir(`<path d="M0 196q64-50 138-8t122 2q66-42 140-4v84H0z" fill="#cf93ad" opacity=".6"/><path d="M0 232q90-42 196-8t204-10v56H0z" fill="#9c5f82" opacity=".55"/>`)}
+  <g stroke="#b92a44" stroke-width="7" fill="none" opacity=".9"><path d="M316 232v-52M356 232v-52M308 192h56M300 176q36 8 72 0"/></g></svg>`
+  +Array.from({length:14},()=>`<i class="petale" style="left:${r()*100}%;scale:${.6+r()*.8};animation-duration:${11+r()*10}s;animation-delay:-${r()*20}s"></i>`).join("");
+},
+neon(){
+  return`<i class="astres"></i>
+  <svg class="couchant" viewBox="0 0 200 200"><defs><linearGradient id="soir" x2="0" y2="1"><stop offset="0" stop-color="#fff06a"/><stop offset=".55" stop-color="#ff7a9c"/><stop offset="1" stop-color="#e224c4"/></linearGradient><clipPath id="stries"><path d="M0 0h200v104H0zM0 109h200v17H0zM0 133h200v14H0zM0 156h200v11H0zM0 178h200v8H0z"/></clipPath></defs><circle cx="100" cy="100" r="96" fill="url(#soir)" clip-path="url(#stries)" opacity=".85"/></svg>
+  <svg class="cretes" viewBox="0 0 400 96" preserveAspectRatio="none"><path d="M0 96V54l34-30 26 30 22-18 44 52 30 8h90l28-22 32-44 30 40 20-16 44 36v6z" fill="#14052f" stroke="#3df2ff" stroke-width="1.500" vector-effect="non-scaling-stroke"/></svg>
+  <div class="sol"><i></i></div>`;
+}};
+function decor(){
+  let graine=11;const r=()=>(graine=graine*16807%2147483647)/2147483647;
+  document.getElementById("decor").innerHTML=DECOR[theme]?DECOR[theme](r):"";
+}
+decor();
 const themes=()=>`<h3 class="themes-titre">Thème</h3><div class="themes">${Object.entries(THEMES).map(([k,l])=>`<button class="th${theme===k?" on":""}" data-a="skin" data-v="${k}" aria-pressed="${theme===k}"><i aria-hidden="true"></i>${l}</button>`).join("")}</div>`;
 function etoiles(){
   for(let i=0;i<24;i++){const e=document.createElement("span");e.className="fx";e.textContent=i%3?"✦":"★";
@@ -263,7 +393,7 @@ function etoiles(){
 }
 const EQ=["Équipe bleue","Équipe rouge"],SUIT=["♠","♥"],TC=["#3b78ff","#ff3f5f"];
 const COL=["#2563eb","#db2777","#ea580c","#7c3aed","#dc2626","#0369a1"],AT={"♠":"♠ Pique","♥":"♥ Cœur","♦":"♦ Carreau","♣":"♣ Trèfle",SA:"Sans atout",TA:"Tout atout"};
-let cfg={n:6,names:["Kylian","Anaëlle","Yohan","Laurence","Maïté","Raymond"],target:300,dedans:true},G=null,U=[],tab="jeu",ask="",mode="coul",home=false,H=[],vu_h=null,peek=null,F;
+let cfg={n:6,names:["","","","","",""],target:300,dedans:true},G=null,U=[],tab="jeu",ask="",mode="coul",home=false,H=[],vu_h=null,peek=null,F;
 const blank=()=>F={taker:null,atout:null,side:0,pts:"",capot:null,bel:[0,0]};blank();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v){cfg=v.cfg;G=v.G;U=v.U;home=!!v.home;H=v.H||[];if(v.F)F=v.F}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cfg,G,U,home,F,H}))}catch(e){}};
@@ -314,7 +444,7 @@ function setup(){
 // Accueil : on écrit chaque nom directement à sa place autour de la table (1re partie)
 function places(){
   const o=order(0),out=teams(0)[2],pos=["haut","droite","bas","gauche"];
-  const champ=(p,l)=>`<input data-n="${p}" value="${esc(cfg.names[p]||"")}" placeholder="Joueur ${p+1}" aria-label="${l}">`;
+  const champ=(p,l)=>`<input data-n="${p}" value="${esc(cfg.names[p]||"")}" placeholder="Prénom" aria-label="${l}">`;
   return`<h3>Qui s’assoit où ?</h3><p>Écrivez chaque prénom à sa place. Même couleur = même équipe, face à face.</p><div class="table choix">${o.map((p,k)=>`<div class="seat ${pos[k]} t${k%2}">${k?"":"<em>✦ 1er donneur</em>"}<span class="eq">${SUIT[k%2]} ${EQ[k%2]}</span>${champ(p,`${EQ[k%2]}, place ${pos[k]}`)}</div>`).join("")}<div class="mid"><i>↻</i>sens de<br>la donne</div></div>${out.length?`<h3>☾ Au repos à la 1re partie</h3><div class="chips two">${out.map(p=>`<div>${champ(p,"Au repos")}</div>`).join("")}</div><p>Aux parties suivantes, les équipes changent toutes seules.</p>`:""}`;
 }
 function jeu(){
@@ -330,7 +460,7 @@ ${F.capot===null?`<h3 class="et${F.pts!==""?" fait":""}" id="etp">Points faits (
 ${maxBel()&&F.atout?`<h3>Belote-rebelote (+20 chacune)</h3>${[0,1].map(i=>`<div class="step2"><span>${ti(i)}</span>${chip("bm",i,"−")}<b>${F.bel[i]}</b>${chip("bp",i,"+")}</div>`).join("")}`:""}
 <div class="box" id="prev">${preview()}</div><button class="go" data-a="ok">${F.edit===undefined?"Valider la donne":"Enregistrer la correction"}</button>${F.edit===undefined?"":`<p><button class="pill" data-a="annuler">Annuler</button> <button class="pill stop" data-a="suppr">${ask==="suppr"?"Confirmer ?":"Supprimer cette manche"}</button></p>`}</div>`+manches();
 }
-const av=(x,t)=>`<span class="a" style="background:${t===undefined?COL[x]:TC[t]}">${nom(x)[0]}</span>`;
+const av=(x,t)=>`<span class="a" style="background:${t===undefined?COL[x]:TC[t]}">${cfg.names[x]?nom(x)[0]:x+1}</span>`;
 // Vue de dessus : la table tourne pour que le donneur soit toujours en haut. Les coéquipiers restent face à face.
 function table(T,dl){
   const o=order(G.m),nx=after(dl),pos=["haut","droite","bas","gauche"],r=o.indexOf(dl);
@@ -367,7 +497,7 @@ function stats(){
     for(const[eq,v]of[[p.g,1],[p.p,0]]){const k=[...eq].sort().join(" et ");(D[k]=D[k]||{v:0,j:0}).j++;D[k].v+=v}
     Object.entries(prises(p.d)).forEach(([n,x])=>{const y=j(n);y.n+=x.n;y.ok+=x.ok;y.dedans+=x.dedans})});
   const P=Object.values(J).sort((a,b)=>b.v-a.v||b.v/b.j-a.v/a.j),man=L.flatMap(p=>p.d),rang=x=>1+P.filter(y=>y.v>x.v).length;
-  const rond=x=>`<span class="a" style="background:${COL[Math.max(0,cfg.names.indexOf(x.nom))%6]}">${esc(x.nom[0])}</span>`,pc=x=>Math.round(100*x.v/x.j);
+  const rond=x=>`<span class="a" style="background:${COL[Math.max(0,cfg.names.indexOf(x.nom))%6]}">${esc(/^Joueur \d$/.test(x.nom)?x.nom.slice(-1):x.nom[0])}</span>`,pc=x=>Math.round(100*x.v/x.j);
   return`<div class="g1">${retour()}<h2>Stats</h2><div class="sum"><div><b>${L.length}</b>parties</div><div><b>${man.length}</b>manches</div><div><b>${man.filter(d=>d.r==="dedans").length}</b>dedans</div></div><div class="pod">${[1,0,2].filter(k=>P[k]).map(k=>`<div>${rond(P[k])}${esc(P[k].nom)}<div class="step" style="height:${[110,80,60][rang(P[k])-1]||50}px">${P[k].v}</div></div>`).join("")}</div>${P.map(x=>`<div class="box joueur"><div class="lig">${rond(x)}<b>${esc(x.nom)}</b><strong>${x.v} victoire${x.v>1?"s":""}</strong></div><div class="bar"><i class="ok" style="flex:none;width:${pc(x)}%"></i></div><small>${pc(x)} % de ${x.j} partie${x.j>1?"s":""} · ${x.n} prise${x.n>1?"s":""} : ${x.ok} gagnée${x.ok>1?"s":""}, ${x.dedans} dedans</small></div>`).join("")}</div><div class="g2"><h3>Les duos</h3>${Object.entries(D).sort((a,b)=>b[1].v-a[1].v||a[1].j-b[1].j).map(([k,x])=>`<div class="box lig"><span>${esc(k)}</span><b>${x.v} / ${x.j}</b></div>`).join("")}<p>Victoires sur parties jouées ensemble.</p></div>`;
 }
 // Cartes rangées de la plus forte à la plus faible
@@ -390,8 +520,9 @@ ${cfg.dedans?regle("Litige","=","Égalité : les points du preneur sont mis de c
 // ——— Réglages : les futurs réglages s’ajoutent ici ———
 let aideOuverte=false,anim=!matchMedia("(prefers-reduced-motion:reduce)").matches;
 try{const v=localStorage.getItem("belotePtsAnim");if(v!==null)anim=v==="1"}catch(e){}
+document.documentElement.dataset.anim=anim?1:0;
 function reglages(){
-  return`<div class="g1">${retour()}<h2>Réglages</h2>${themes()}<h3>Animation de la table</h3><div class="chips two">${chip("anim",1,"Activée",anim)}${chip("anim",0,"Désactivée",!anim)}</div></div><div class="g2"><h3>Aide</h3><button class="row pli" data-a="pli" aria-expanded="${aideOuverte}"><b>Compter les points<small>Valeur des cartes, belote, capot, dedans</small></b><span aria-hidden="true">${aideOuverte?"▲":"▼"}</span></button>${aideOuverte?aide():""}</div>`;
+  return`<div class="g1">${retour()}<h2>Réglages</h2>${themes()}<h3>Animations (table et décors)</h3><div class="chips two">${chip("anim",1,"Activée",anim)}${chip("anim",0,"Désactivée",!anim)}</div></div><div class="g2"><h3>Aide</h3><button class="row pli" data-a="pli" aria-expanded="${aideOuverte}"><b>Compter les points<small>Valeur des cartes, belote, capot, dedans</small></b><span aria-hidden="true">${aideOuverte?"▲":"▼"}</span></button>${aideOuverte?aide():""}</div>`;
 }
 // ——— Habillage : couleur de la page en correction, symbole de l’atout ———
 const FORME={
@@ -468,7 +599,7 @@ document.addEventListener("click",e=>{
   const a=b.dataset.a,v=b.dataset.v;if(a!==ask)ask="";
   if(a==="skin")poserTheme(v);
   if(a==="pli")aideOuverte=!aideOuverte;
-  if(a==="anim"){anim=v==="1";try{localStorage.setItem("belotePtsAnim",v)}catch(e){}}
+  if(a==="anim"){anim=v==="1";document.documentElement.dataset.anim=v;try{localStorage.setItem("belotePtsAnim",v)}catch(e){}}
   const snap=()=>{U.push(JSON.stringify(G));if(U.length>30)U.shift()};
   if(a==="n")cfg.n=+v;
   if(a==="target")cfg.target=+v;
