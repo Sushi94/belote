@@ -304,6 +304,22 @@ h3.et::before{text-shadow:none}
 
 @media (max-width:359px){h1{font-size:2.6rem}:root[data-skin="casino"] h1{font-size:2.8rem}:root[data-skin="neon"] h1{font-size:2.4rem}}
 @media (min-width:700px){:root[data-skin] h1{font-size:2.8rem}#decor .main-cartes,#decor .jetons{bottom:8px}}
+/* Centre de la table : l’atout choisi */
+.table:not(.choix) .mid{top:172px;width:100px;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:50%;border:2px dashed var(--orbite);line-height:1.15;color:var(--soft)}
+.table:not(.choix) .mid.plein{border:4px solid var(--or);background:#fff;color:#171127;box-shadow:0 8px 20px -4px #000a}
+.table:not(.choix) .mid svg{width:40px;height:40px;fill:currentColor}.table:not(.choix) .mid .r{fill:#d01f4e}
+.mid b{font-size:.76rem}
+.mid small{max-width:80px;padding:0 7px;border-radius:99px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--tc);color:#fff;font-size:.68rem}
+.mid.neuf{animation:medaille .45s ease-out}
+@keyframes medaille{from{scale:.3;rotate:-30deg}}
+/* Sens de la donne : des flèches sur le cercle et une étiquette sous la table */
+:root[data-skin="sakura"]{--fleche:var(--accent);--fleche-encre:#fff}
+.flux{position:absolute;width:28px;height:28px;translate:-50% -50%;display:grid;place-items:center;border-radius:50%;background:var(--nav);border:2px solid var(--fleche,var(--or));color:var(--fleche,var(--or));animation:flux 1.6s ease-in-out infinite}
+.flux svg{width:18px;height:18px;fill:currentColor}
+@keyframes flux{0%,50%,100%{scale:1;box-shadow:0 0 0 0 transparent}22%{scale:1.3;box-shadow:0 0 14px 3px var(--fleche,var(--or))}}
+p.sens{display:flex;align-items:center;gap:8px;width:max-content;margin:0 auto 10px;padding:4px 16px 4px 5px;border-radius:99px;background:var(--carte);border:1.5px solid var(--fleche,var(--or));color:var(--fg);font-weight:800;font-size:.88rem;text-shadow:none}
+.sens span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--fleche,var(--or));color:var(--fleche-encre,#1c1303);font-size:1.15rem;line-height:1}
+@media (max-width:359px){.table:not(.choix) .mid{width:90px;height:90px}.table:not(.choix) .mid svg{width:34px;height:34px}.flux{width:24px;height:24px}.flux svg{width:14px;height:14px}}
 </style>
 <div id="ciel" aria-hidden="true"><canvas></canvas><div id="decor"></div></div>
 <div id="corbar" role="status" hidden></div>
@@ -462,9 +478,20 @@ ${maxBel()&&F.atout?`<h3>Belote-rebelote (+20 chacune)</h3>${[0,1].map(i=>`<div 
 }
 const av=(x,t)=>`<span class="a" style="background:${t===undefined?COL[x]:TC[t]}">${cfg.names[x]?nom(x)[0]:x+1}</span>`;
 // Vue de dessus : la table tourne pour que le donneur soit toujours en haut. Les coéquipiers restent face à face.
+// Quatre flèches sur le cercle : elles s’allument l’une après l’autre dans le sens de la donne
+function fleches(){
+  return[-52,52,128,232].map((d,k)=>{const t=d*Math.PI/180;
+    return`<i class="flux" aria-hidden="true" style="left:${(50+36*Math.cos(t)).toFixed(1)}%;top:${Math.round(160+102*Math.sin(t))}px;rotate:${Math.round(Math.atan2(102*Math.cos(t),-122*Math.sin(t))*180/Math.PI)}deg;animation-delay:-${((4-k)*.4).toFixed(1)}s"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8 4-8z"/></svg></i>`}).join("");
+}
+// Au centre de la table : la couleur choisie et le preneur
+let centreVu=null;
+function medaillon(T){
+  const a=F.atout,p=F.taker,neuf=a&&a!==centreVu;centreVu=a;
+  return`<div class="mid${a?" plein":""}${neuf?" neuf":""}">${a?`${embleme(a)}<b>${AT[a].replace(/^[♠♥♦♣] /,"")}</b>`:"<b>Atout ?</b>"}${p!==null?`<small class="t${T[0].includes(p)?0:1}">${nom(p)}</small>`:""}</div>`;
+}
 function table(T,dl){
   const o=order(G.m),nx=after(dl),pos=["haut","droite","bas","gauche"],r=o.indexOf(dl);
-  return`<div class="table" data-dl="${dl}"><svg class="orbite" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>${o.map((p,k)=>`<div class="seat ${pos[(k-r+4)%4]} t${k%2}${p===dl?" dl":""}" data-p="${p}">${p===dl?'<em>Distribue</em>':p===nx?'<em class="nx">Ensuite</em>':""}${av(p,k%2)}<span>${nom(p)}</span></div>`).join("")}<div class="mid"><i>↻</i>sens de<br>la donne</div></div>${T[2].length?`<p class="out">☾ Au repos : <b>${noms(T[2])}</b></p>`:""}`;
+  return`<div class="table" data-dl="${dl}"><svg class="orbite" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>${o.map((p,k)=>`<div class="seat ${pos[(k-r+4)%4]} t${k%2}${p===dl?" dl":""}" data-p="${p}">${p===dl?'<em>Distribue</em>':p===nx?'<em class="nx">Ensuite</em>':""}${av(p,k%2)}<span>${nom(p)}</span></div>`).join("")}${fleches()}${medaillon(T)}</div><p class="sens"><span aria-hidden="true">↻</span>Sens de la donne</p>${T[2].length?`<p class="out">☾ Au repos : <b>${noms(T[2])}</b></p>`:""}`;
 }
 // ——— Manches, historique et statistiques ———
 const litAvant=i=>i===undefined?G.lit:i?G.donnes[i-1].lit||0:0;
