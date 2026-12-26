@@ -389,6 +389,28 @@ label.chip.fichier{display:grid;place-items:center;cursor:pointer;text-align:cen
 
 .th[data-v="ski"] i{background:radial-gradient(circle at 82% 24%,#fff6b8 0 10px,transparent 11px),linear-gradient(35deg,transparent 0),conic-gradient(from 135deg at 34% 34%,#fff 0 90deg,transparent 0) 0 0/100% 100% no-repeat,linear-gradient(#6db9ec,#dff1fc)}
 .th[data-v="noel"] i{background:radial-gradient(circle at 14% 16%,#ffd166 0 4px,transparent 5px),radial-gradient(circle at 34% 28%,#52d681 0 4px,transparent 5px),radial-gradient(circle at 66% 28%,#5fb4ff 0 4px,transparent 5px),radial-gradient(circle at 86% 16%,#ff9de2 0 4px,transparent 5px),conic-gradient(from 150deg at 50% 26%,#1d7a4d 0 60deg,transparent 0),radial-gradient(circle at 50% 20%,#ffd166 0 6px,transparent 7px),linear-gradient(transparent 80%,#f4f8ff 80%),linear-gradient(#a8192c,#3a060d)}
+/* Menu principal */
+#app.menu,#app.regles{display:block;max-width:560px;margin-left:auto;margin-right:auto}
+.modes{display:grid;gap:12px}
+.row.tuile{margin:0;min-height:104px;padding:14px 14px 14px 10px;gap:12px;border-width:2px}
+.row.tuile svg{width:80px;height:66px;flex:none}
+.row.tuile b{font-family:var(--disp);font-size:1.55rem;line-height:1.15}
+.row.tuile small{font:400 .9rem/1.35 Figtree,system-ui,sans-serif;margin-top:3px}
+.row.tuile>span{font-size:1.8rem;color:var(--accent)}
+.raccourcis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.raccourcis .row{margin:0;flex-direction:column;justify-content:center;gap:6px;min-height:80px;text-align:center;font-weight:600}
+.raccourcis .ico{width:26px;height:26px;color:var(--accent)}
+.retour{text-align:left;margin:0}
+.box.texte{text-align:left}
+.box.texte p{margin:0;text-align:left;text-shadow:none}
+.box.texte p+p{margin-top:9px}
+#app.regles .row.pli{margin-top:8px}
+/* Prénoms proposés */
+#sugg{position:absolute;z-index:60;overflow:hidden;border-radius:12px;background:var(--nav);border:2px solid var(--accent);box-shadow:0 14px 28px -8px #000c}
+#sugg div{display:flex;align-items:center;min-height:48px;padding:0 4px 0 14px;font-weight:700;cursor:pointer;text-align:left}
+#sugg div+div{border-top:1px solid var(--trait)}
+#sugg span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sugg i{font-style:normal;align-self:stretch;display:grid;place-items:center;min-width:40px;color:var(--soft);font-weight:400}
 </style>
 <div id="ciel" aria-hidden="true"><canvas></canvas><div id="decor"></div></div>
 <div id="corbar" role="status" hidden></div>
@@ -400,6 +422,7 @@ label.chip.fichier{display:grid;place-items:center;cursor:pointer;text-align:cen
 const KEY="belotePts",S=[[[2,5],[3,4],[0,1]],[[0,5],[1,4],[2,3]],[[0,1],[2,3],[4,5]],[[0,5],[2,4],[1,3]],[[0,1],[3,5],[2,4]],[[1,3],[2,4],[0,5]],[[0,4],[3,5],[1,2]],[[1,5],[2,3],[0,4]],[[0,4],[1,2],[3,5]],[[0,3],[2,5],[1,4]],[[1,2],[4,5],[0,3]],[[0,3],[1,4],[2,5]],[[0,2],[1,5],[3,4]],[[1,3],[4,5],[0,2]],[[0,2],[3,4],[1,5]]];
 // ——— Icônes et ciel étoilé ———
 const ICO={
+  regles:'<path d="M12 6C10 4.500 7 4 3.500 4.500v14C7 18 10 18.500 12 20c2-1.500 5-2 8.500-1.500v-14C17 4 14 4.500 12 6zM12 6v14"/>',
   jeu:'<rect x="9" y="4" width="11" height="15" rx="2" transform="rotate(10 14 11)"/><rect x="4" y="5" width="11" height="15" rx="2" transform="rotate(-9 9 12)"/><path d="m9.3 9.5 2 3-2 3-2-3z"/>',
   hist:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
   stats:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.500 4.500 3.500 4.500M17 6h3c0 3-1.500 4.500-3.500 4.500M12 14v4M8 20h8M9.500 18h5"/>',
@@ -509,9 +532,10 @@ function etoiles(){
 }
 const EQ=["Équipe bleue","Équipe rouge"],SUIT=["♠","♥"],TC=["#3b78ff","#ff3f5f"];
 const COL=["#2563eb","#db2777","#ea580c","#7c3aed","#dc2626","#0369a1"],AT={"♠":"♠ Pique","♥":"♥ Cœur","♦":"♦ Carreau","♣":"♣ Trèfle",SA:"Sans atout",TA:"Tout atout"};
-const DEF={n:6,names:["","","","","",""],target:300,dedans:true,ann:false,coi:false,compte:"faits",arrondi:true,capotAnn:500,vals:{t:20,c:50,q:100,cv:200,c9:150,ca:100}};
+const DEF={n:6,names:["","","","","",""],target:300,dedans:true,ann:false,coi:false,compte:"faits",arrondi:true,capotAnn:500,vals:{t:20,c:50,q:100,cv:200,c9:150,ca:100},jeu:"belote",buts:{belote:300,coinche:1000}};
 // Complète une configuration ancienne avec les nouvelles options
-const complet=c=>({...DEF,...c,names:[...((c&&c.names)||DEF.names)],vals:{...DEF.vals,...(c&&c.vals)}});
+// (avant le menu, la coinche était une simple option : on en déduit le jeu)
+const complet=c=>({...DEF,...c,jeu:(c&&c.jeu)||(c&&c.coi&&c.compte!=="double"?"coinche":"belote"),buts:{...DEF.buts,...(c&&c.buts)},names:[...((c&&c.names)||DEF.names)],vals:{...DEF.vals,...(c&&c.vals)}});
 let cfg=complet(),G=null,U=[],tab="jeu",ask="",mode="coul",home=false,H=[],vu_h=null,peek=null,F;
 const blank=()=>F={taker:null,atout:null,side:0,pts:"",capot:null,bel:[0,0],ct:null,co:1,an:{side:null,n:[0,0,0,0,0,0]}};blank();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v){cfg=complet(v.cfg);G=v.G;U=v.U;home=!!v.home;H=v.H||[];if(v.F)F={...blank(),...v.F}}}catch(e){}
@@ -542,19 +566,21 @@ const maxBel=()=>F.atout==="TA"?4:F.atout==="SA"?0:1;
 const VN=[["t","Tierce","3 cartes qui se suivent",4],["c","Cinquante","4 cartes qui se suivent",3],["q","Cent","5 cartes qui se suivent",2],["cv","Carré de Valets","4 Valets",1],["c9","Carré de 9","4 neufs",1],["ca","Autre carré","As, 10, Rois ou Dames",4]];
 const CONTRATS=[80,90,100,110,120,130,140,150,160,"capot"];
 // Coinche avec contrats (enchères) ?
-const contrats=()=>cfg.coi&&cfg.compte!=="double";
+const contrats=()=>cfg.jeu==="coinche";
+// la coinche (×2, ×4) est toujours là en coinche, et en option à la belote
+const coinchable=()=>contrats()||cfg.coi;
 const annonces=f=>{const p=[0,0],a=f.an;if(cfg.ann&&a&&a.side!==null)p[a.side]=VN.reduce((s,[k],i)=>s+(a.n[i]||0)*cfg.vals[k],0);return p};
 const etiquette=f=>!f?"":[f.ct?(f.ct==="capot"?"capot annoncé":"à "+f.ct):"",f.co>1?"×"+f.co:""].filter(Boolean).join(" ");
 function calcul(F,litIn){
   if(F.taker===null||!F.atout)return null;
-  const T=teams(G.m),t=T[0].includes(F.taker)?0:1,d=1-t,enc=contrats(),co=cfg.coi?F.co||1:1,fois=co===4?"Surcoinché ×4":"Coinché ×2";
+  const T=teams(G.m),t=T[0].includes(F.taker)?0:1,d=1-t,enc=contrats(),co=coinchable()?F.co||1:1,fois=co===4?"Surcoinché ×4":"Coinché ×2";
   if(enc&&!F.ct)return null;
   const annonce=enc&&F.ct==="capot",base=[0,0];
   if(F.capot!==null)base[F.capot]=252;
   else if(!annonce){const p=Number(F.pts);if(F.pts===""||!Number.isInteger(p)||p<0||p>162)return null;base[F.side]=p;base[1-F.side]=162-p}
   const B=F.bel.map(x=>x*20),A=annonces(F),tot=A[0]+A[1],fait=[base[0]+B[0]+A[0],base[1]+B[1]+A[1]];
   if(enc){
-    const val=annonce?cfg.capotAnn:F.ct,faits=cfg.compte==="faits",rond=faits&&cfg.arrondi,arr=x=>rond?Math.round(x/10)*10:x;
+    const val=annonce?cfg.capotAnn:F.ct,faits=cfg.compte!=="contrat",rond=faits&&cfg.arrondi,arr=x=>rond?Math.round(x/10)*10:x;
     const reussi=F.capot===t||(!annonce&&F.capot===null&&fait[t]>=val),w=reussi?t:d,s=[...B];
     // la belote reste à son équipe ; les annonces passent à la défense si le contrat chute
     if(reussi){s[0]+=A[0];s[1]+=A[1]}else s[d]+=tot;
@@ -590,27 +616,44 @@ const ouinon=(a,val)=>`<div class="chips two">${chip(a,0,"Non",!val)}${chip(a,1,
 let valsOuvert=false;
 function regles(){
   const V=cfg.vals;
-  return(contrats()?"":`<h3>Règle du « dedans »</h3><div class="chips">${chip("dedans",1,"Activée",cfg.dedans)}${chip("dedans",0,"Désactivée",!cfg.dedans)}</div>`)
-  +`<h3>Jouer avec les annonces ?</h3>${ouinon("ann",cfg.ann)}`
-  +(cfg.ann?`<button class="row pli" data-a="pvals" aria-expanded="${valsOuvert}"><b>Valeur des annonces<small>${valsOuvert?"Touchez un nombre pour le changer":`Tierce ${V.t}, cinquante ${V.c}, cent ${V.q}, carrés ${V.cv}, ${V.c9} et ${V.ca}`}</small></b><span aria-hidden="true">${valsOuvert?"▲":"▼"}</span></button>${valsOuvert?`<div class="valeurs">${VN.map(([k,l])=>`<label><span>${l}</span><input type="number" inputmode="numeric" min="0" data-val="${k}" value="${V[k]}"></label>`).join("")}</div>`:""}`:"")
-  +`<h3>Jouer avec la coinche et la surcoinche ?</h3>${ouinon("coi",cfg.coi)}`
-  +(cfg.coi?`<p>Comment comptez-vous ?</p><div class="chips un">${Object.entries(FACONS).map(([k,[l]])=>chip("compte",k,l,cfg.compte===k)).join("")}</div><p>${FACONS[cfg.compte][1]}</p>`
-    +(cfg.compte==="faits"?`<h3>Arrondir à la dizaine ?</h3>${ouinon("arrondi",cfg.arrondi)}`:"")
-    +(contrats()?`<h3>Le capot annoncé vaut</h3><div class="chips two">${[250,500].map(n=>chip("capann",n,n,cfg.capotAnn===n)).join("")}</div>`:""):"");
+  const annonces=`<h3>Jouer avec les annonces ?</h3>${ouinon("ann",cfg.ann)}`
+  +(cfg.ann?`<button class="row pli" data-a="pvals" aria-expanded="${valsOuvert}"><b>Valeur des annonces<small>${valsOuvert?"Touchez un nombre pour le changer":`Tierce ${V.t}, cinquante ${V.c}, cent ${V.q}, carrés ${V.cv}, ${V.c9} et ${V.ca}`}</small></b><span aria-hidden="true">${valsOuvert?"▲":"▼"}</span></button>${valsOuvert?`<div class="valeurs">${VN.map(([k,l])=>`<label><span>${l}</span><input type="number" inputmode="numeric" min="0" data-val="${k}" value="${V[k]}"></label>`).join("")}</div>`:""}`:"");
+  if(!contrats())return`<h3>Règle du « dedans »</h3><div class="chips">${chip("dedans",1,"Activée",cfg.dedans)}${chip("dedans",0,"Désactivée",!cfg.dedans)}</div>${annonces}<h3>Autoriser la coinche et la surcoinche ?</h3>${ouinon("coi",cfg.coi)}${cfg.coi?`<p>${FACONS.double[1]}</p>`:""}`;
+  const f=cfg.compte==="contrat"?"contrat":"faits";
+  return`<h3>Comment comptez-vous ?</h3><div class="chips un">${["faits","contrat"].map(k=>chip("compte",k,FACONS[k][0],f===k)).join("")}</div><p>${FACONS[f][1]}</p>`
+  +(f==="faits"?`<h3>Arrondir à la dizaine ?</h3>${ouinon("arrondi",cfg.arrondi)}`:"")
+  +`<h3>Le capot annoncé vaut</h3><div class="chips two">${[250,500].map(n=>chip("capann",n,n,cfg.capotAnn===n)).join("")}</div>${annonces}`;
+}
+const NOMJEU={belote:"Belote",coinche:"Coinche"},BUTS={belote:[300,501,1000,1500],coinche:[1000,1500,2000,3000]};
+// Chaque jeu garde son propre total à atteindre
+function choisir(j){
+  if(cfg.jeu!==j){cfg.buts={...cfg.buts,[cfg.jeu]:cfg.target};cfg.target=cfg.buts[j];cfg.jeu=j}
+  if(cfg.compte==="double")cfg.compte="faits";
+  peek="setup";
+}
+const carte=(x,a,v,s,c)=>`<g transform="rotate(${a} ${x+15} 62)"><rect x="${x}" y="8" width="30" height="44" rx="4" fill="#fffaf0" stroke="#00000055"/><text x="${x+4}" y="21" font-size="12" font-weight="800" fill="${c}">${v}</text><text x="${x+15}" y="43" font-size="21" text-anchor="middle" fill="${c}">${s}</text></g>`;
+const DESSIN={
+  belote:`<svg viewBox="0 0 76 62" aria-hidden="true">${carte(12,-14,"V","♠","#15121f")}${carte(34,12,"9","♥","#c4173f")}</svg>`,
+  coinche:`<svg viewBox="0 0 76 62" aria-hidden="true">${carte(8,-14,"A","♦","#c4173f")}${carte(26,6,"V","♣","#15121f")}<circle cx="61" cy="47" r="13.500" fill="#d91f45" stroke="#fff" stroke-width="2.500"/><text x="61" y="52" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">×2</text></svg>`};
+const tuile=(j,texte)=>`<button class="row tuile" data-a="choisir" data-v="${j}">${DESSIN[j]}<b>${NOMJEU[j]}<small>${texte}</small></b><span aria-hidden="true">›</span></button>`;
+function menu(){
+  const s=G&&total(),jeu=G&&NOMJEU[complet(G.cfg||cfg).jeu];
+  return`<h1>Belote</h1><p>Le compteur de points</p>${G?`<button class="go" data-a="resume">▶ Reprendre la partie<small>${jeu}, partie ${G.m+1} : ${s[0]} à ${s[1]}</small></button>`:""}
+<h3>Nouvelle partie</h3><div class="modes">${tuile("belote","On retourne une carte : on prend ou on passe")}${tuile("coinche","Enchères et contrats, coinche et surcoinche")}</div>
+<div class="raccourcis">${[["regles","regles","Règles du jeu"],["peek","hist","Historique"],["peek","stats","Statistiques"],["peek","reglages","Réglages"]].map(([a,v,l])=>`<button class="row" data-a="${a}" data-v="${v==="regles"?"":v}">${ico(v)}<span>${l}</span></button>`).join("")}</div>`;
 }
 function setup(){
-  const s=G&&total();
-  return`<div class="g1"><h1>Belote</h1>${G?`<button class="go" data-a="resume">▶ Reprendre la partie<small>Partie ${G.m+1} · ${s[0]} à ${s[1]}</small></button><p>Ou préparez une nouvelle table</p>`:"<p>Préparez la table</p>"}<h3>Nombre de joueurs</h3><div class="chips">${[4,5,6].map(n=>chip("n",n,n,cfg.n===n)).join("")}</div><h3>Points pour gagner une partie</h3><div class="chips">${[300,501,1000,1500].map(n=>chip("target",n,n,cfg.target===n)).join("")}</div><input type="number" inputmode="numeric" id="target" value="${cfg.target}" aria-label="Autre total"></div><div class="g2">${places()}</div><div class="g3">${regles()}<button class="go" data-a="start">${G?(ask==="start"?"Confirmer ? L’ancienne sera effacée":"Nouvelle partie"):"Commencer"}</button><p class="liens">${tout().length?'<button class="pill" data-a="peek" data-v="hist">'+ico("hist")+' Historique</button> <button class="pill" data-a="peek" data-v="stats">'+ico("stats")+' Stats</button> ':""}<button class="pill" data-a="peek" data-v="reglages">${ico("reglages")} Réglages</button></p></div>`;
+  return`<div class="g1">${retour()}<h2>${NOMJEU[cfg.jeu]}</h2><p>Préparez la table</p><h3>Nombre de joueurs</h3><div class="chips">${[4,5,6].map(n=>chip("n",n,n,cfg.n===n)).join("")}</div><h3>Points pour gagner une partie</h3><div class="chips">${BUTS[cfg.jeu].map(n=>chip("target",n,n,cfg.target===n)).join("")}</div><input type="number" inputmode="numeric" id="target" value="${cfg.target}" aria-label="Autre total"></div><div class="g2">${places()}</div><div class="g3">${regles()}<button class="go" data-a="start">${G?(ask==="start"?"Confirmer ? L’ancienne sera effacée":`Commencer la ${cfg.jeu}`):`Commencer la ${cfg.jeu}`}</button></div>`;
 }
 // Accueil : on écrit chaque nom directement à sa place autour de la table (1re partie)
 function places(){
   const o=order(0),out=teams(0)[2],pos=["haut","droite","bas","gauche"];
-  const champ=(p,l)=>`<input data-n="${p}" value="${esc(cfg.names[p]||"")}" placeholder="Prénom" aria-label="${l}">`;
+  const champ=(p,l)=>`<input data-n="${p}" value="${esc(cfg.names[p]||"")}" placeholder="Prénom" aria-label="${l}" autocomplete="off" autocapitalize="words" spellcheck="false">`;
   return`<h3>Qui s’assoit où ?</h3><p>Écrivez chaque prénom à sa place. Même couleur = même équipe, face à face.</p><div class="table choix">${o.map((p,k)=>`<div class="seat ${pos[k]} t${k%2}">${k?"":"<em>✦ 1er donneur</em>"}<span class="eq">${SUIT[k%2]} ${EQ[k%2]}</span>${champ(p,`${EQ[k%2]}, place ${pos[k]}`)}</div>`).join("")}<div class="mid"><i>↻</i>sens de<br>la donne</div></div>${out.length?`<h3>☾ Au repos à la 1re partie</h3><div class="chips two">${out.map(p=>`<div>${champ(p,"Au repos")}</div>`).join("")}</div><p>Aux parties suivantes, les équipes changent toutes seules.</p>`:""}`;
 }
 // Contrat et coinche, seulement si l’option est activée
 function enchere(){
-  if(!cfg.coi)return"";
+  if(!coinchable())return"";
   return(contrats()?`<h3 class="et${F.ct?" fait":""}">Quel contrat ?</h3><div class="chips five">${CONTRATS.map(c=>chip("ct",c,c==="capot"?"Capot":c,F.ct===c)).join("")}</div>`:"")+`<h3>Coinche ?</h3><div class="chips three">${[[1,"Non"],[2,"Coinché ×2"],[4,"Surcoinché ×4"]].map(([v,l])=>chip("co",v,l,(F.co||1)===v)).join("")}</div>`;
 }
 function saisieAnnonces(){
@@ -620,7 +663,7 @@ function saisieAnnonces(){
 }
 function jeu(){
   const T=teams(G.m),s=total(),w=winner(),dl=dealer();
-  const score=`<div class="score">${[0,1].map(i=>`<div class="box tm t${i}"><span class="tn">${SUIT[i]} ${EQ[i]}</span><div class="noms">${noms(T[i])}</div><strong>${s[i]}</strong><div class="bar"><i class="ok" style="flex:none;width:${Math.min(100,s[i]/cfg.target*100)}%"></i></div><small class="reste">${s[i]<cfg.target?`Il manque <b>${cfg.target-s[i]}</b>`:"Total atteint"}</small></div>`).join("")}</div><p>Partie ${G.m+1} en ${cfg.target}</p>`;
+  const score=`<div class="score">${[0,1].map(i=>`<div class="box tm t${i}"><span class="tn">${SUIT[i]} ${EQ[i]}</span><div class="noms">${noms(T[i])}</div><strong>${s[i]}</strong><div class="bar"><i class="ok" style="flex:none;width:${Math.min(100,s[i]/cfg.target*100)}%"></i></div><small class="reste">${s[i]<cfg.target?`Il manque <b>${cfg.target-s[i]}</b>`:"Total atteint"}</small></div>`).join("")}</div><p>${NOMJEU[cfg.jeu]} : partie ${G.m+1} en ${cfg.target}</p>`;
   if(w!==null&&F.edit===undefined)return score+`<div class="gloire"><span>${ico("stats")}</span></div><h2>${EQ[w]} gagne !</h2><p>${noms(T[w])}</p><button class="go" data-a="next">Partie suivante</button>`+manches();
   const ti=i=>`${SUIT[i]} ${EQ[i]}`,team=(a,v,i,l,on)=>chip(a,v,l,on).replace('class="chip',`class="chip t${i}`);
   return`<div class="g1">`+score+(F.edit===undefined?table(T,dl)+`<button class="pill wide" data-a="pass">Tout le monde passe, donneur suivant</button><button class="pill wide fausse${ask==="fausse"?" sur":""}" data-a="fausse">${ask==="fausse"?`Confirmer : +162 pour l’${EQ[1-T[0].includes(dl)?0:1].toLowerCase()}`:"Fausse donne (+162 à l’adversaire)"}</button>`:"")+`
@@ -663,7 +706,7 @@ const ISSUE={fausse:'<span class="res ko">Fausse donne</span>',ok:'<span class="
 const brut=i=>cfg.names[i]||"Joueur "+(i+1),ln=a=>a.map(esc).join(" et ");
 function fiche(){
   const T=teams(G.m),s=total(),w=winner(),v=T[w].map(brut);
-  return{tid:G.id,m:G.m,date:Date.now(),g:v,p:T[1-w].map(brut),sg:s[w],sp:s[1-w],d:G.donnes.map(x=>({n:brut(x.t),a:x.a,c:etiquette(x.f),r:issue(x),s:[x.s[w],x.s[1-w]]}))};
+  return{tid:G.id,m:G.m,j:cfg.jeu,date:Date.now(),g:v,p:T[1-w].map(brut),sg:s[w],sp:s[1-w],d:G.donnes.map(x=>({n:brut(x.t),a:x.a,c:etiquette(x.f),r:issue(x),s:[x.s[w],x.s[1-w]]}))};
 }
 // Partie gagnée mais pas encore rangée (bouton « Partie suivante » pas touché)
 function enCours(){if(!G)return null;const garde=cfg;cfg=G.cfg&&home?G.cfg:cfg;const f=winner()!==null?fiche():null;cfg=garde;return f}
@@ -673,20 +716,24 @@ function manches(){
   return`<div class="hm"><h3>Manches de la partie</h3><p>Touchez une ligne pour la corriger.</p>${G.donnes.map((d,i)=>d.fd?`<button class="row man" data-a="delfd" data-v="${i}"><span class="num">${i+1}</span><b>${nom(d.t)}<small>${ask==="delfd"&&fdSuppr===i?"Touchez encore pour supprimer":`<span class="t0">♠ ${d.s[0]}</span> &nbsp; <span class="t1">♥ ${d.s[1]}</span>`}</small></b>${ISSUE.fausse}<span aria-label="Supprimer">✕</span></button>`:`<button class="row man${F.edit===i?" cur":""}" data-a="edit" data-v="${i}"><span class="num">${i+1}</span><b>${nom(d.t)} · ${AT[d.a]} ${etiquette(d.f)}<small><span class="t0">♠ ${d.s[0]}</span> &nbsp; <span class="t1">♥ ${d.s[1]}</span></small></b>${ISSUE[issue(d)]}${ico("crayon")}</button>`).reverse().join("")}</div>`;
 }
 const prises=liste=>{const o={};liste.forEach(d=>{if(d.r==="fausse")return;const x=o[d.n]||(o[d.n]={n:0,ok:0,dedans:0,litige:0});x.n++;x[d.r]++});return o};
-const retour=()=>peek?'<p><button class="pill" data-a="peek" data-v="">‹ Retour</button></p>':"";
+const retour=()=>peek?'<p class="retour"><button class="pill" data-a="peek" data-v="">‹ Menu</button></p>':"";
+let filtre="";
+const aCoinche=()=>tout().some(p=>p.j==="coinche");
+const filtres=()=>aCoinche()?`<div class="chips three">${[["","Tout"],["belote","Belote"],["coinche","Coinche"]].map(([k,l])=>chip("filtre",k,l,filtre===k)).join("")}</div>`:"";
+const choisies=()=>filtre&&aCoinche()?tout().filter(p=>(p.j||"belote")===filtre):tout();
 function hist(){
-  const L=tout();
-  return`<div class="g1">${retour()}<h2>Historique</h2>${L.map((p,i)=>{const o=prises(p.d);return`<button class="row" data-a="voir" data-v="${i}" aria-expanded="${vu_h===i}"><span class="num">${i+1}</span><b>${ico("stats")} ${ln(p.g)}<small>contre ${ln(p.p)} · ${new Date(p.date).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</small></b><strong>${p.sg}–${p.sp}</strong><span>${vu_h===i?"▲":"▼"}</span></button>`+(vu_h!==i?"":p.d.length?`<div class="box"><b>Qui a pris ?</b>${Object.entries(o).sort((a,b)=>b[1].n-a[1].n).map(([n,x])=>`<div class="lig"><span>${esc(n)}</span><span>${x.n} prise${x.n>1?"s":""} · ${x.ok} gagnée${x.ok>1?"s":""} · ${x.dedans} dedans${x.litige?` · ${x.litige} litige`:""}</span></div>`).join("")}</div><div class="box"><b>Manche par manche</b>${p.d.map((d,k)=>`<div class="lig"><span>${k+1}. ${esc(d.n)} ${d.r==="fausse"?"":d.a==="SA"||d.a==="TA"?AT[d.a]:d.a} ${esc(d.c||"")}</span><span>${d.s[0]}–${d.s[1]} ${ISSUE[d.r]}</span></div>`).join("")}</div>`:'<div class="box">Détail non enregistré pour cette ancienne partie.</div>')}).reverse().join("")||"<p>Aucune partie terminée pour l’instant.</p>"}</div><div class="g2">${H.length?reset("vider","Effacer tout l’historique"):""}</div>`;
+  const L=choisies();
+  return`<div class="g1">${retour()}<h2>Historique</h2>${filtres()}${L.map((p,i)=>{const o=prises(p.d);return`<button class="row" data-a="voir" data-v="${i}" aria-expanded="${vu_h===i}"><span class="num">${i+1}</span><b>${ico("stats")} ${ln(p.g)}<small>contre ${ln(p.p)} · ${p.j==="coinche"?"coinche · ":""}${new Date(p.date).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</small></b><strong>${p.sg}–${p.sp}</strong><span>${vu_h===i?"▲":"▼"}</span></button>`+(vu_h!==i?"":p.d.length?`<div class="box"><b>Qui a pris ?</b>${Object.entries(o).sort((a,b)=>b[1].n-a[1].n).map(([n,x])=>`<div class="lig"><span>${esc(n)}</span><span>${x.n} prise${x.n>1?"s":""} · ${x.ok} gagnée${x.ok>1?"s":""} · ${x.dedans} dedans${x.litige?` · ${x.litige} litige`:""}</span></div>`).join("")}</div><div class="box"><b>Manche par manche</b>${p.d.map((d,k)=>`<div class="lig"><span>${k+1}. ${esc(d.n)} ${d.r==="fausse"?"":d.a==="SA"||d.a==="TA"?AT[d.a]:d.a} ${esc(d.c||"")}</span><span>${d.s[0]}–${d.s[1]} ${ISSUE[d.r]}</span></div>`).join("")}</div>`:'<div class="box">Détail non enregistré pour cette ancienne partie.</div>')}).reverse().join("")||"<p>Aucune partie terminée pour l’instant.</p>"}</div><div class="g2">${H.length?reset("vider","Effacer tout l’historique"):""}</div>`;
 }
 function stats(){
-  const L=tout();if(!L.length)return'<div class="g1">'+retour()+'<h2>Stats</h2><p>Les statistiques apparaîtront après la première partie terminée.</p></div>';
+  const L=choisies();if(!L.length)return'<div class="g1">'+retour()+'<h2>Stats</h2>'+filtres()+'<p>Les statistiques apparaîtront après la première partie terminée.</p></div>';
   const J={},D={},j=n=>J[n]||(J[n]={nom:n,v:0,j:0,n:0,ok:0,dedans:0});
   L.forEach(p=>{p.g.forEach(n=>{j(n).v++;j(n).j++});p.p.forEach(n=>j(n).j++);
     for(const[eq,v]of[[p.g,1],[p.p,0]]){const k=[...eq].sort().join(" et ");(D[k]=D[k]||{v:0,j:0}).j++;D[k].v+=v}
     Object.entries(prises(p.d)).forEach(([n,x])=>{const y=j(n);y.n+=x.n;y.ok+=x.ok;y.dedans+=x.dedans})});
   const P=Object.values(J).sort((a,b)=>b.v-a.v||b.v/b.j-a.v/a.j),man=L.flatMap(p=>p.d).filter(d=>d.r!=="fausse"),rang=x=>1+P.filter(y=>y.v>x.v).length;
   const rond=x=>`<span class="a" style="background:${COL[Math.max(0,cfg.names.indexOf(x.nom))%6]}">${esc(/^Joueur \d$/.test(x.nom)?x.nom.slice(-1):x.nom[0])}</span>`,pc=x=>Math.round(100*x.v/x.j);
-  return`<div class="g1">${retour()}<h2>Stats</h2><div class="sum"><div><b>${L.length}</b>parties</div><div><b>${man.length}</b>manches</div><div><b>${man.filter(d=>d.r==="dedans").length}</b>dedans</div></div><div class="pod">${[1,0,2].filter(k=>P[k]).map(k=>`<div>${rond(P[k])}${esc(P[k].nom)}<div class="step" style="height:${[110,80,60][rang(P[k])-1]||50}px">${P[k].v}</div></div>`).join("")}</div>${P.map(x=>`<div class="box joueur"><div class="lig">${rond(x)}<b>${esc(x.nom)}</b><strong>${x.v} victoire${x.v>1?"s":""}</strong></div><div class="bar"><i class="ok" style="flex:none;width:${pc(x)}%"></i></div><small>${pc(x)} % de ${x.j} partie${x.j>1?"s":""} · ${x.n} prise${x.n>1?"s":""} : ${x.ok} gagnée${x.ok>1?"s":""}, ${x.dedans} dedans</small></div>`).join("")}</div><div class="g2"><h3>Les duos</h3>${Object.entries(D).sort((a,b)=>b[1].v-a[1].v||a[1].j-b[1].j).map(([k,x])=>`<div class="box lig"><span>${esc(k)}</span><b>${x.v} / ${x.j}</b></div>`).join("")}<p>Victoires sur parties jouées ensemble.</p></div>`;
+  return`<div class="g1">${retour()}<h2>Stats</h2>${filtres()}<div class="sum"><div><b>${L.length}</b>parties</div><div><b>${man.length}</b>manches</div><div><b>${man.filter(d=>d.r==="dedans").length}</b>dedans</div></div><div class="pod">${[1,0,2].filter(k=>P[k]).map(k=>`<div>${rond(P[k])}${esc(P[k].nom)}<div class="step" style="height:${[110,80,60][rang(P[k])-1]||50}px">${P[k].v}</div></div>`).join("")}</div>${P.map(x=>`<div class="box joueur"><div class="lig">${rond(x)}<b>${esc(x.nom)}</b><strong>${x.v} victoire${x.v>1?"s":""}</strong></div><div class="bar"><i class="ok" style="flex:none;width:${pc(x)}%"></i></div><small>${pc(x)} % de ${x.j} partie${x.j>1?"s":""} · ${x.n} prise${x.n>1?"s":""} : ${x.ok} gagnée${x.ok>1?"s":""}, ${x.dedans} dedans</small></div>`).join("")}</div><div class="g2"><h3>Les duos</h3>${Object.entries(D).sort((a,b)=>b[1].v-a[1].v||a[1].j-b[1].j).map(([k,x])=>`<div class="box lig"><span>${esc(k)}</span><b>${x.v} / ${x.j}</b></div>`).join("")}<p>Victoires sur parties jouées ensemble.</p></div>`;
 }
 // Cartes rangées de la plus forte à la plus faible
 const ORDRE_A=["Valet","9","As","10","Roi","Dame","8","7"],ORDRE_N=["As","10","Roi","Dame","Valet","9","8","7"];
@@ -718,25 +765,104 @@ function aideAnnonces(){
 <h3>Qui les marque ?</h3><p>Une seule équipe : celle qui a la plus forte annonce. Un carré bat un cent, qui bat un cinquante, qui bat une tierce. À égalité, la suite la plus haute l’emporte, puis celle à l’atout. La belote-rebelote compte toujours, en plus.</p><p>Si le preneur est dedans, les annonces vont à la défense.</p>`;
 }
 function aideCoinche(){
-  const rond=cfg.compte==="faits"&&cfg.arrondi,plein=rond?160:162;
-  let l=`<p><b>${FACONS[cfg.compte][0]}.</b> ${FACONS[cfg.compte][1]}</p>${regleLigne("Coinche","×2","La défense pense que le preneur va chuter.")}${regleLigne("Surcoinche","×4","Le preneur répond qu’il va réussir.")}`;
+  const faits=cfg.compte!=="contrat",rond=faits&&cfg.arrondi,plein=rond?160:162,[nomF,txtF]=FACONS[contrats()?(faits?"faits":"contrat"):"double"];
+  let l=`<p><b>${nomF}.</b> ${txtF}</p>${regleLigne("Coinche","×2","La défense pense que le preneur va chuter.")}${regleLigne("Surcoinche","×4","Le preneur répond qu’il va réussir.")}`;
   if(!contrats())return l+`<p>Donne coinchée : l’équipe qui fait le plus de points marque 162 (252 si capot) ×2 ou ×4, l’autre ne marque rien. À égalité, le preneur a perdu. La belote${cfg.ann?" et les annonces ne sont pas multipliées":" n’est pas multipliée"}.</p>`;
   l+=`<h3>Le contrat est réussi si</h3><p>le preneur fait au moins le nombre annoncé, belote${cfg.ann?" et annonces":""} comprises.</p><h3>Ce qu’on marque</h3>`;
-  if(cfg.compte==="faits")l+=regleLigne("Réussi","+",`Preneur : ses points + le contrat. Défense : ses points.${rond?" Arrondis à la dizaine (85 donne 90).":""}`)+regleLigne("Chuté",plein,`La défense marque ${plein} + le contrat, le preneur rien.`)+regleLigne("Coinché","×",`Le gagnant marque (${plein} + le contrat) ×2 ou ×4, l’autre rien.`);
+  if(faits)l+=regleLigne("Réussi","+",`Preneur : ses points + le contrat. Défense : ses points.${rond?" Arrondis à la dizaine (85 donne 90).":""}`)+regleLigne("Chuté",plein,`La défense marque ${plein} + le contrat, le preneur rien.`)+regleLigne("Coinché","×",`Le gagnant marque (${plein} + le contrat) ×2 ou ×4, l’autre rien.`);
   else l+=regleLigne("Réussi","+","Le preneur marque le contrat.")+regleLigne("Chuté","−","La défense marque le contrat.")+regleLigne("Coinché","×","Le contrat est multiplié par 2 ou 4.");
   return l+regleLigne("Capot annoncé",cfg.capotAnn,"Multiplié aussi en cas de coinche.")+`<p>La belote reste toujours à son équipe, sans être multipliée.</p>`;
 }
 const pliant=(id,titre,sous,contenu)=>`<button class="row pli" data-a="pli" data-v="${id}" aria-expanded="${aideOuverte===id}"><b>${titre}<small>${sous}</small></b><span aria-hidden="true">${aideOuverte===id?"▲":"▼"}</span></button>${aideOuverte===id?contenu():""}`;
 const installee=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
 function reglages(){
-  return`<div class="g1">${retour()}<h2>Réglages</h2>${themes()}<h3>Animations (table et décors)</h3><div class="chips two">${chip("anim",1,"Activée",anim)}${chip("anim",0,"Désactivée",!anim)}</div></div><div class="g2"><h3>Aide</h3>${pliant("pts","Compter les points","Valeur des cartes, belote, capot",aide)}${cfg.ann?pliant("ann","Les annonces","Tierce, cinquante, cent, carrés",aideAnnonces):""}${cfg.coi?pliant("coi","La coinche","Contrats, coinche, surcoinche",aideCoinche):""}
+  return`<div class="g1">${retour()}<h2>Réglages</h2>${themes()}<h3>Animations (table et décors)</h3><div class="chips two">${chip("anim",1,"Activée",anim)}${chip("anim",0,"Désactivée",!anim)}</div></div><div class="g2"><h3>Aide</h3><button class="row pli" data-a="regles" data-v=""><b>Règles du jeu<small>Belote et coinche</small></b><span aria-hidden="true">›</span></button>${pliant("pts","Compter les points","Valeur des cartes, belote, capot",aide)}${cfg.ann?pliant("ann","Les annonces","Tierce, cinquante, cent, carrés",aideAnnonces):""}${coinchable()?pliant("coi","La coinche","Contrats, coinche, surcoinche",aideCoinche):""}
 <h3>Sauvegarde</h3><p>Gardez une copie de vos parties dans un fichier, pour ne rien perdre en changeant de téléphone.</p><div class="chips two"><button class="chip" data-a="export">Sauvegarder</button><label class="chip fichier" tabindex="0">Restaurer<input type="file" id="imp" accept=".json,application/json" hidden></label></div>${info?`<div class="box" role="status">${info}</div>`:""}
 ${installee()?"":`<h3>Application</h3>${pliant("app","Installer sur le téléphone","Une icône sur l’écran d’accueil",()=>regleLigne("iPhone","1","Ouvrez le site dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».")+regleLigne("Android","2","Ouvrez le site dans Chrome, menu ⋮, puis « Installer l’application » ou « Ajouter à l’écran d’accueil »."))}`}</div>`;
 }
-// ——— Sauvegarde de l’historique dans un fichier ———
+// ——— Prénoms déjà utilisés, proposés pendant la saisie ———
+const lireListe=k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch(e){return[]}};
+const ecrire=()=>{try{localStorage.setItem("belotePtsNoms",JSON.stringify(connus));localStorage.setItem("belotePtsOublies",JSON.stringify(oublies))}catch(e){}};
+let connus=lireListe("belotePtsNoms"),oublies=lireListe("belotePtsOublies");
+// sans majuscules ni accents : « an » retrouve « Anaïs »
+const plat=s=>String(s||"").trim().toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function tousNoms(){
+  const vus=new Set(oublies);
+  return[...connus,...H.flatMap(p=>[...p.g,...p.p]),...((G&&G.cfg&&G.cfg.names)||[])].filter(n=>{const k=plat(n);if(!k||vus.has(k)||/^joueur \d+$/.test(k))return false;vus.add(k);return true});
+}
+function retenir(noms){
+  const nv=noms.filter(n=>typeof n==="string"&&n.trim()).map(n=>n.trim()),k=new Set(nv.map(plat));
+  connus=[...nv,...connus.filter(n=>!k.has(plat(n)))].slice(0,100);oublies=oublies.filter(x=>!k.has(x));ecrire();
+}
+function cacher(){const s=document.getElementById("sugg");if(s)s.remove()}
+function proposer(champ){
+  cacher();
+  const i=champ.dataset.n,q=plat(champ.value);if(i===undefined||!q)return;
+  // on ne repropose pas quelqu’un déjà assis à la table
+  const pris=new Set(cfg.names.slice(0,cfg.n).filter((_,k)=>k!==+i).map(plat));
+  const liste=tousNoms().filter(n=>plat(n).startsWith(q)&&n!==champ.value&&!pris.has(plat(n))).slice(0,4);
+  if(!liste.length)return;
+  const s=document.createElement("div");s.id="sugg";s.setAttribute("role","listbox");s.setAttribute("aria-label","Prénoms déjà utilisés");
+  s.innerHTML=liste.map(n=>`<div role="option" data-nom="${esc(n)}"><span>${esc(n)}</span><i role="button" aria-label="Oublier ce prénom">✕</i></div>`).join("");
+  s.onmousedown=s.onpointerdown=e=>e.preventDefault();
+  s.onclick=e=>{const o=e.target.closest("[data-nom]");if(!o)return;const n=o.dataset.nom;
+    if(e.target.tagName==="I"){oublies.push(plat(n));connus=connus.filter(x=>plat(x)!==plat(n));ecrire();proposer(champ);return}
+    champ.value=n;cfg.names[i]=n;save();cacher()};
+  document.body.appendChild(s);
+  const r=champ.getBoundingClientRect(),w=Math.max(r.width,180);
+  s.style.width=w+"px";s.style.top=r.bottom+scrollY+4+"px";
+  s.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,document.documentElement.clientWidth-w-8))+scrollX+"px";
+  degager();
+}
+// le clavier du téléphone ne doit pas cacher la liste : on fait défiler la page si besoin
+function degager(){
+  const s=document.getElementById("sugg");if(!s)return;
+  const v=window.visualViewport,bas=v?v.offsetTop+v.height:innerHeight,manque=s.getBoundingClientRect().bottom+10-bas;
+  if(manque>0)scrollBy({top:manque,behavior:"instant"});
+}
+if(window.visualViewport)visualViewport.addEventListener("resize",degager);
+document.addEventListener("focusin",e=>{if(e.target.dataset&&e.target.dataset.n!==undefined)proposer(e.target)});
+document.addEventListener("focusout",e=>{const t=e.target;if(t.dataset&&t.dataset.n!==undefined)setTimeout(()=>{if(document.activeElement===document.body||!document.activeElement.dataset.n)cacher()},200)});
+
+// ——— Les règles du jeu ———
+let onglet="belote";
+const texte=(...l)=>`<div class="box texte">${l.map(x=>`<p>${x}</p>`).join("")}</div>`;
+function livret(){
+  // les tableaux de points suivent le jeu de l’onglet, avec vos réglages
+  const garde=cfg;cfg={...cfg,jeu:onglet,compte:cfg.compte==="contrat"?"contrat":"faits"};
+  const commun=[
+    ["jouer","Jouer les plis","Fournir, couper, monter",()=>texte(
+      "Le joueur placé après le donneur ouvre le premier pli. Ensuite, celui qui remporte un pli commence le suivant.",
+      "<b>Fournir :</b> on joue la couleur demandée si on en a.",
+      "<b>À l’atout :</b> il faut monter, c’est-à-dire jouer plus fort que les atouts déjà posés, quand c’est possible.",
+      "<b>Couper :</b> sans la couleur demandée, on joue un atout si un adversaire est maître du pli. Si votre partenaire est maître, vous jouez ce que vous voulez.",
+      "<b>Surcouper :</b> si un adversaire a coupé, jouez un atout plus fort quand vous le pouvez. Sinon, beaucoup de tables obligent à poser un atout plus petit : mettez-vous d’accord avant.")]];
+  const fin=[
+    ["points","Compter les points","Valeur des cartes, dix de der, belote",()=>texte("À l’atout, de la plus forte à la plus faible : Valet, 9, As, 10, Roi, Dame, 8, 7. Dans les autres couleurs : As, 10, Roi, Dame, Valet, 9, 8, 7.","La <b>belote-rebelote</b> : avoir le Roi et la Dame d’atout vaut 20 points. On dit « belote » en jouant la première carte et « rebelote » à la seconde.")+aide()],
+    ["annonces","Les annonces","Si vous jouez avec",()=>texte("On annonce au premier pli et on montre ses cartes au deuxième.")+aideAnnonces()]];
+  const debut=onglet==="belote"?[
+    ["but","Le jeu","32 cartes, 2 équipes",()=>texte("32 cartes, du 7 à l’As, et 4 joueurs en 2 équipes, partenaires face à face. À 5 ou 6, les autres se reposent à tour de rôle.","Une équipe « prend » : elle doit marquer plus de points que l’autre. La première équipe à atteindre le total choisi gagne la partie.")],
+    ["donne","La distribution","5 cartes, puis on retourne",()=>texte("Le donneur fait couper, puis donne 5 cartes à chacun, en 3 puis 2 (ou 2 puis 3).","Il retourne ensuite la carte suivante au milieu de la table.")],
+    ["prise","La prise","Prendre ou passer",()=>texte("<b>Premier tour :</b> chacun à son tour prend la couleur de la carte retournée, ou passe.","<b>Deuxième tour :</b> si tout le monde a passé, on peut prendre à une autre couleur. Certaines tables ajoutent Sans atout et Tout atout.","Le preneur reçoit la carte retournée et 2 autres cartes, les autres en reçoivent 3 : tout le monde a 8 cartes.","Si tout le monde passe encore, le joueur suivant distribue.")]]:[
+    ["but","Le jeu","Des enchères et un contrat",()=>texte("32 cartes et 4 joueurs en 2 équipes, partenaires face à face. À 5 ou 6, les autres se reposent à tour de rôle.","Avant de jouer, les équipes enchérissent : celle qui annonce le plus doit réaliser son contrat.")],
+    ["donne","La distribution","8 cartes d’un coup",()=>texte("Le donneur fait couper, puis distribue les 8 cartes à chacun en trois fois (3, 2 puis 3 par exemple). Aucune carte n’est retournée.")],
+    ["prise","Les enchères","De 80 à capot",()=>texte("Chacun à son tour annonce un contrat et une couleur (« 80 à cœur »), ou passe. Il faut annoncer plus que l’enchère précédente, de 10 en 10, jusqu’au capot.","Les enchères s’arrêtent après trois « je passe » de suite. Si les quatre joueurs passent d’entrée, le joueur suivant distribue.","<b>Coinche :</b> à son tour, un adversaire peut coincher le contrat (×2). L’équipe qui l’a annoncé peut alors surcoincher (×4). Les enchères sont terminées.")]];
+  const marque=onglet==="belote"?
+    [["marque","Qui marque quoi ?","Dedans, litige, coinche",()=>texte(
+      "Le preneur fait plus de points que la défense : chaque équipe marque les siens.",
+      "<b>Dedans :</b> il en fait moins, la défense marque 162 et le preneur seulement sa belote.",
+      "<b>Litige :</b> égalité. Les points du preneur attendent le gagnant de la donne suivante.",
+      "<b>Capot :</b> une équipe prend tous les plis et marque 252.",
+      "<b>Fausse donne :</b> l’appli donne 162 à l’équipe adverse du donneur.",
+      "<b>Coinche (si vous l’autorisez) :</b> celui qui remporte la donne marque 162 ×2 ou ×4, l’autre rien.")]]:
+    [["marque","Qui marque quoi ?","Contrat réussi ou chuté",()=>aideCoinche()+texte("<b>Fausse donne :</b> l’appli donne 162 à l’équipe adverse du donneur.")]];
+  const liste=[...debut,...commun,...marque,...fin];
+  const html=`<div class="g1">${peek?retour():'<p class="retour"><button class="pill" data-a="tab" data-v="reglages">‹ Retour</button></p>'}<h2>Règles du jeu</h2><div class="chips two">${["belote","coinche"].map(k=>chip("onglet",k,NOMJEU[k],onglet===k)).join("")}</div>${liste.map(([id,t,s,c])=>pliant("r-"+id,t,s,c)).join("")}<p>Les règles varient d’une table à l’autre : mettez-vous d’accord avant de commencer.</p></div>`;
+  cfg=garde;return html;
+}
 async function exporter(){
   const nomF=`belote-sauvegarde-${new Date().toISOString().slice(0,10)}.json`;
-  const data=JSON.stringify({app:"belote",version:1,H,G:G&&!home?{...G,cfg}:G,cfg,F});
+  const data=JSON.stringify({app:"belote",version:1,noms:tousNoms(),H,G:G&&!home?{...G,cfg}:G,cfg,F});
   const f=new File([data],nomF,{type:"application/json"});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=nomF;document.body.append(a);a.click();a.remove();
@@ -751,6 +877,7 @@ function restaurer(texte){
   // on ajoute les parties absentes : rien n’est effacé
   v.H.filter(valide).forEach(p=>{if(!deja.has(cle(p))&&!(G&&p.tid===G.id&&p.m>=G.m)){H.push(p);deja.add(cle(p));n++}});
   H.sort((a,b)=>a.date-b.date);
+  if(Array.isArray(v.noms))retenir(v.noms);
   if(!G){
     cfg=complet(v.cfg);
     if(v.G&&Array.isArray(v.G.donnes)){G=v.G;G.cfg=complet(G.cfg||v.cfg);home=true;U=[];blank();partie=true}
@@ -815,19 +942,20 @@ function tourner(avant){
   t.querySelector(".seat.dl .a").animate([{scale:1},{scale:1.35},{scale:1}],{duration:500,delay:attente+duree,easing:"ease-out"});
 }
 function draw(){
-  document.getElementById("app").innerHTML=!G||home?(peek?({hist,stats,reglages})[peek]():setup()):({jeu,hist,stats,reglages})[tab]();
+  cacher();
+  document.getElementById("app").innerHTML=!G||home?(peek?({setup,hist,stats,reglages,regles:livret})[peek]():menu()):({jeu,hist,stats,reglages,regles:livret})[tab]();
   const n=document.getElementById("nav");n.hidden=!G||home;
-  document.getElementById("app").className=!G||home?(peek||"setup"):tab==="jeu"&&winner()!==null&&F.edit===undefined?"fin":tab;
+  document.getElementById("app").className=!G||home?(peek||"menu"):tab==="jeu"&&winner()!==null&&F.edit===undefined?"fin":tab;
   n.innerHTML=[["jeu","Partie"],["hist","Historique"],["stats","Stats"],["reglages","Réglages"]].map(([k,l])=>`<button class="${tab===k?"on":""}" data-a="tab" data-v="${k}">${ico(k)}<span>${l}</span></button>`).join("");
   ambiance();
 }
 function extras(){
   if(!G||home||tab!=="jeu"||F.edit!==undefined)return;
-  document.getElementById("app").insertAdjacentHTML("beforeend",'<div class="act">'+(U.length?'<p><button class="pill" data-a="undo">↩ Annuler la dernière action</button></p>':"")+'<p><button class="pill stop" data-a="stop">⏹ Arrêter et revenir à l’accueil</button></p></div>');
+  document.getElementById("app").insertAdjacentHTML("beforeend",'<div class="act">'+(U.length?'<p><button class="pill" data-a="undo">↩ Annuler la dernière action</button></p>':"")+'<p><button class="pill" data-a="stop">‹ Menu principal (la partie est gardée)</button></p></div>');
 }
 document.addEventListener("input",e=>{
   const t=e.target;
-  if(t.dataset.n)cfg.names[t.dataset.n]=t.value;
+  if(t.dataset.n){cfg.names[t.dataset.n]=t.value;proposer(t)}
   if(t.id==="target")cfg.target=Math.max(1,+t.value||300);
   if(t.dataset.val)cfg.vals[t.dataset.val]=t.value===""?DEF.vals[t.dataset.val]:Math.min(1000,Math.max(0,Math.round(+t.value)||0));
   if(t.id==="pts"){F.pts=t.value;document.getElementById("etp").classList.toggle("fait",t.value!=="");document.getElementById("prev").innerHTML=preview()}
@@ -856,16 +984,20 @@ document.addEventListener("click",e=>{
   if(a==="n")cfg.n=+v;
   if(a==="target")cfg.target=+v;
   if(a==="dedans")cfg.dedans=v==="1";
-  if(a==="stop"){G.cfg=JSON.parse(JSON.stringify(cfg));home=true;scrollTo(0,0)}
-  if(a==="resume"){cfg=complet(JSON.parse(JSON.stringify(G.cfg)));home=false;tab="jeu";fix();blank();scrollTo(0,0)}
+  if(a==="stop"){G.cfg=JSON.parse(JSON.stringify(cfg));home=true;peek=null;scrollTo(0,0)}
+  if(a==="resume"){cfg=complet(JSON.parse(JSON.stringify(G.cfg)));home=false;peek=null;tab="jeu";fix();blank();scrollTo(0,0)}
   if(a==="edit"){const d=G.donnes[+v];F={...blank(),...(d.f?JSON.parse(JSON.stringify(d.f)):{taker:d.t,atout:d.a})};F.edit=+v;scrollTo(0,0)}
   if(a==="annuler"){blank();scrollTo(0,0)}
   if(a==="suppr"){if(ask!=="suppr")ask="suppr";else{snap();G.donnes.splice(F.edit,1);if(!G.donnes.length)G.lit=0;recalc();ask="";blank();scrollTo(0,0)}}
   if(a==="voir")vu_h=vu_h===+v?null:+v;
   if(a==="peek"){peek=v||null;vu_h=null;scrollTo(0,0)}
+  if(a==="choisir"){choisir(v);scrollTo(0,0)}
+  if(a==="regles"){onglet=cfg.jeu;aideOuverte="";if(!G||home)peek="regles";else tab="regles";scrollTo(0,0)}
+  if(a==="onglet"){onglet=v;aideOuverte=""}
+  if(a==="filtre"){filtre=v;vu_h=null}
   if(a==="vider"){if(ask!=="vider")ask="vider";else{H=[];vu_h=null;ask="";if(G)G.parties=[]}}
   if(a==="start"&&G&&ask!=="start")ask="start";
-  else if(a==="start"){const f=enCours();if(f)H.push(f);home=false;ask="";G={id:Date.now(),m:0,lit:0,donnes:[],parties:[]};G.dl=firstFrom(0);U=[];tab="jeu";blank();scrollTo(0,0)}
+  else if(a==="start"){const f=enCours();if(f)H.push(f);retenir(cfg.names.slice(0,cfg.n));home=false;peek=null;ask="";G={id:Date.now(),m:0,lit:0,donnes:[],parties:[]};G.dl=firstFrom(0);U=[];tab="jeu";blank();scrollTo(0,0)}
   if(a==="tab"){tab=v;scrollTo(0,0)}
   if(a==="mode")mode=v;
   if(a==="taker")F.taker=+v;
@@ -878,7 +1010,7 @@ document.addEventListener("click",e=>{
   if(a==="fausse"){if(ask!=="fausse")ask="fausse";else{snap();fausseDonne();advance();blank();ask=""}}
   if(a==="delfd"){if(ask!=="delfd"||fdSuppr!==+v){ask="delfd";fdSuppr=+v}else{snap();G.donnes.splice(+v,1);if(!G.donnes.length)G.lit=0;recalc();ask="";blank()}}
   if(a==="ok"){const c=calc();if(!c){document.getElementById("prev").innerHTML=`Il manque le preneur, l’atout${contrats()?", le contrat":""} ou des points entre 0 et 162.`;return}
-    snap();const e=F.edit,d={t:F.taker,a:F.atout,s:c.s,note:c.note,lit:c.lit,r:c.r,f:{taker:F.taker,atout:F.atout,side:F.side,pts:F.pts,capot:F.capot,bel:[...F.bel],ct:contrats()?F.ct:null,co:cfg.coi?F.co:1,an:{side:F.an.side,n:[...F.an.n]}}};
+    snap();const e=F.edit,d={t:F.taker,a:F.atout,s:c.s,note:c.note,lit:c.lit,r:c.r,f:{taker:F.taker,atout:F.atout,side:F.side,pts:F.pts,capot:F.capot,bel:[...F.bel],ct:contrats()?F.ct:null,co:coinchable()?F.co:1,an:{side:F.an.side,n:[...F.an.n]}}};
     if(e===undefined){G.donnes.push(d);G.lit=c.lit;advance()}else{G.donnes[e]=d;recalc()}blank();scrollTo(0,0)}
   if(a==="next"){snap();H.push(fiche());const w=winner(),T=teams(G.m),s=total();G.parties.push({g:T[w],p:T[1-w],sg:s[w],sp:s[1-w]});G.m++;G.donnes=[];G.lit=0;const x=G.last??G.dl;G.dl=order(G.m).includes(x)?after(x):firstFrom((x+1)%cfg.n);blank();scrollTo(0,0)}
   if(a==="undo"&&U.length){G=JSON.parse(U.pop());fix();H=H.filter(x=>x.tid!==G.id||x.m<G.m);blank()}
@@ -1209,7 +1341,7 @@ if(G&&!home&&F.scan&&F.scan.open&&F.atout)ouvrir();
 
 function ajuster(){
   const app=document.getElementById("app");app.style.zoom="";
-  if(innerWidth<700||["hist","stats","reglages","setup"].includes(app.className))return;
+  if(innerWidth<700||["hist","stats","reglages","setup","menu","regles"].includes(app.className))return;
   const n=document.getElementById("nav"),dispo=innerHeight-(n.hidden?0:n.offsetHeight+14),hm=app.querySelector(".hm"),h=app.parentElement.offsetHeight-72-(hm?hm.offsetHeight:0);
   if(h>dispo)app.style.zoom=Math.max(.75,dispo/h);
 }
