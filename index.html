@@ -956,11 +956,38 @@ function decor(){
   document.getElementById("decor").innerHTML=DECOR[theme]?DECOR[theme](r):"";
 }
 const semer=(r,n,style,anim,d)=>Array.from({length:n},()=>`<i style="position:absolute;pointer-events:none;left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;${style(r)};animation:${anim} ${(d+r()*d).toFixed(1)}s ease-in-out -${(r()*d).toFixed(1)}s infinite"></i>`).join("");
+const dk=(st,vb,c,fit="xMidYMax slice")=>`<svg viewBox="${vb}" preserveAspectRatio="${fit}" style="position:absolute;pointer-events:none;${st}">${c}</svg>`,
+dklan=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="22" ry="22" fill="#ff8a2a" opacity=".18"/><path d="M0-22V-14" stroke="#ffcf7a" stroke-width="2"/><ellipse cy="2" rx="13" ry="16" fill="#e8451f"/><path d="M0-14V18M-7-12Q-13 2-7 16M7-12Q13 2 7 16" stroke="#ffc96b" fill="none"/><path d="M-7-14H7v4H-7zM-7 16H7v4H-7z" fill="#ffc96b"/><path d="M-3 20v10M0 20v13M3 20v10" stroke="#ffc96b"/></g>`,
+dkpoly=(p,f,o=1)=>`<path d="${p}" fill="${f}" opacity="${o}" stroke="#0d0910" stroke-width="3" stroke-linejoin="round"/>`,
+dkbas="left:0;bottom:0;width:100%;height:42%",
+DKC=["#c0264b","#2456c9","#f2b233","#7a2fa8","#1d8fb8","#e2622b"];
 Object.assign(DECOR,{
-  lanternes:r=>semer(r,16,r=>{const t=12+r()*22;return`width:${t}px;height:${t*1.35}px;border-radius:45%;background:radial-gradient(#ffe7a3,#ff8a2a 60%,#b8340f);box-shadow:0 0 ${t}px #ff8a2a`},"dk-monte",12),
-  vitrail:r=>semer(r,14,r=>`width:${60+r()*90}px;height:${60+r()*90}px;clip-path:polygon(50% 0,100% 40%,70% 100%,0 70%);background:hsl(${r()*360} 80% 55% / .22)`,"dk-lueur",5),
-  volcan:r=>semer(r,40,r=>{const t=2+r()*5;return`width:${t}px;height:${t}px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px #ff4d00`},"dk-monte",5),
-  plan:r=>semer(r,14,r=>`font:${30+r()*50}px serif;color:#ffffff24;rotate:${r()*40-20}deg;--x:"${"♠♥♦♣"[r()*4|0]}"`,"dk-lueur",6).replace(/><\/i>/g,' class="dk-signe"></i>')
+lanternes:r=>dk("right:6%;top:4%;width:110px;height:110px","-55 -55 110 110",`<circle r="52" fill="#ffe9b8" opacity=".12"/><circle r="34" fill="#ffeec4"/><circle cx="-10" cy="-8" r="7" fill="#e8cf9a"/><circle cx="11" cy="10" r="4" fill="#e8cf9a"/>`)
++dk("left:0;top:0;width:100%;height:150px","0 0 400 150",[0,1].map(k=>`<path d="M-10 ${8+k*34}Q200 ${70+k*44} 410 ${4+k*40}" stroke="#c99a6a" fill="none" opacity=".7"/>`+[60,140,230,320].map((x,i)=>dklan(x+k*25,38+k*44+(i%3?12:0),k?.55:.8)).join("")).join(""),"none")
++dk(dkbas,"0 0 400 220",`<path d="M0 150L30 130H20L55 105H40L75 80L110 105H95L130 130H120L150 150V220H0Z" fill="#160c30"/><path d="M230 160Q260 150 270 130Q300 150 330 130Q340 150 370 160H355V220H245V160Z" fill="#160c30"/><path d="M130 185Q200 140 270 185" stroke="#a8432f" stroke-width="9" fill="none"/><path d="M0 190H400V220H0Z" fill="#241650"/>`+Array.from({length:22},()=>`<rect x="${20+r()*110|0}" y="${135+r()*45|0}" width="5" height="7" fill="#ffc96b" opacity="${.4+r()*.6}"/>`).join("")+Array.from({length:14},()=>`<path d="M${r()*380|0} ${194+r()*22|0}h${8+r()*22|0}" stroke="#ff9a4a" opacity=".55"/>`).join(""))
++semer(r,12,r=>{const t=9+r()*14;return`width:${t}px;height:${t*1.35}px;border-radius:45%;background:radial-gradient(#ffe7a3,#ff8a2a 60%,#b8340f);box-shadow:0 0 ${t}px #ff8a2a`},"dk-monte",12),
+vitrail:r=>dk("left:50%;top:-90px;translate:-50% 0;width:420px;height:420px;opacity:.75","-110 -110 220 220",Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30})">${dkpoly("M0-30C16-50 18-72 0-88-18-72-16-50 0-30Z",DKC[i%6])}${dkpoly("M0-88L22-84 14-64Z",DKC[(i+2)%6])}<circle cy="-97" r="8" fill="${DKC[(i+4)%6]}" stroke="#0d0910" stroke-width="3"/></g>`).join("")+`<circle r="30" fill="#f2b233" stroke="#0d0910" stroke-width="4"/><text y="11" text-anchor="middle" font-size="32" fill="#4a0d22">♠</text><circle r="108" fill="none" stroke="#d9a93a" stroke-width="3"/>`)
++[0,1].map(k=>dk(`${k?"right":"left"}:0;bottom:0;width:90px;height:300px;opacity:.8`,"0 0 90 300",dkpoly("M5 300V80Q8 30 45 5Q82 30 85 80V300Z","#2456c9")+Array.from({length:6},(_,i)=>dkpoly(`M45 ${50+i*40}L80 ${75+i*40}L45 ${100+i*40}L10 ${75+i*40}Z`,DKC[(i+k*3)%6])).join(""))).join("")
++semer(r,8,()=>`width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 5px #ffe08a`,"dk-lueur",4),
+volcan:r=>semer(r,7,r=>{const t=60+r()*90;return`width:${t}px;height:${t}px;border-radius:50%;background:radial-gradient(#8a6a6444,#0000 70%)`},"dk-lueur",7)
++dk(dkbas,"0 0 400 220",`<path d="M0 220L60 140 90 165 150 60 178 74 200 62 225 76 250 60 310 160 345 130 400 200V220Z" fill="#1d0c09"/><ellipse cx="200" cy="66" rx="50" ry="9" fill="#ffb02e"/><g stroke="#ff5a0a" fill="none" stroke-linecap="round"><path d="M178 72Q170 110 140 130T110 220" stroke-width="9"/><path d="M215 70Q225 120 255 140T270 220" stroke-width="7"/><path d="M200 70Q195 105 205 150" stroke-width="4"/></g><path d="M178 72Q170 110 140 130T110 220M215 70Q225 120 255 140T270 220" stroke="#ffd45a" stroke-width="2" fill="none"/><path d="M200 60Q160 30 190 0M200 60Q240 25 215 0" stroke="#ff7b1c" stroke-width="3" fill="none" opacity=".6"/><path d="M0 208Q50 196 100 210T200 208T300 212T400 206V220H0Z" fill="#ff5a0a"/>`)
++semer(r,30,r=>{const t=2+r()*5;return`width:${t}px;height:${t}px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px #ff4d00`},"dk-monte",5),
+plan:r=>dk("left:0;top:0;width:100%;height:100%","0 0 400 800",`<g stroke="#cfe4ff" fill="none" opacity=".35"><circle cx="330" cy="90" r="58"/><circle cx="330" cy="90" r="44" stroke-dasharray="3 5"/><path d="M330 20L340 90 330 160 320 90ZM260 90L330 80 400 90 330 100Z"/><path d="M20 300V560M12 300H28M12 560H28"/><g transform="translate(300 560) rotate(12)"><rect width="70" height="104" rx="8"/><path d="M0 0L70 104M70 0L0 104M-14 0V104M0 118H70"/></g><g transform="translate(40 620) rotate(-14)"><rect width="70" height="104" rx="8" stroke-dasharray="6 4"/><circle cx="35" cy="52" r="26"/></g><path d="M40 210A110 110 0 0 1 180 130M110 170l8 14M75 190l12 10M145 145l3 16"/><rect x="200" y="720" width="190" height="60"/><path d="M200 740H390M290 740V780"/></g><g fill="#cfe4ff" opacity=".55" font-family="monospace" font-size="11"><text x="30" y="430" transform="rotate(-90 30 430)">162 POINTS</text><text x="208" y="734">PLAN N° 32 · BELOTE</text><text x="208" y="764">ÉCH. 1:1</text><text x="298" y="764">V = 20</text><text x="326" y="30">N</text></g><g transform="translate(95 80) rotate(-12)" stroke="#ff6b6b" fill="none" opacity=".75"><rect x="-70" y="-17" width="140" height="34" stroke-width="3"/><text y="6" text-anchor="middle" font-family="monospace" font-size="17" font-weight="bold" fill="#ff6b6b" stroke="none">TOP SECRET</text></g>`,"xMidYMid slice")
+});
+const dkc=[["left:14px;top:14px",0],["right:14px;top:14px",90],["right:14px;bottom:14px",180],["left:14px;bottom:14px",270]],
+dkan=(n,d,i=0)=>`animation:${n} ease-in-out infinite alternate;${an(d,i,d*2)}`;
+Object.assign(SCENE,{
+lanternes:()=>objet("left:0;top:6px;width:100%",360,70,"0 0 360 70",`<path d="M0 4Q90 44 180 16T360 4" stroke="#ffc96b" fill="none"/>`,"width:100%")
++[["left:22px",0],["left:78px",1],["right:78px",2],["right:22px",3]].map(([p,i])=>objet(`${p};top:${i%3?30:18}px`,34,54,"-20 -24 40 62",dklan(0,0,1),`transform-origin:50% 0;${dkan("dk-balance",1.8+i*.3,i)}`)).join("")
++repete(3,i=>`<i style="left:calc(50% - 80px);top:92px;width:160px;height:160px;border-radius:50%;border:1.5px solid #ffc96b;opacity:0;animation:onde ease-out infinite;${an(6,i*2)}"></i>`)
++dkc.slice(2).map(([p,a])=>objet(p,70,70,"-35 -35 70 70",`<g transform="rotate(${a})">${[0,72,144,216,288].map(t=>`<ellipse cy="-13" rx="8" ry="13" fill="#ffb7c9" transform="rotate(${t})"/>`).join("")}<circle r="6" fill="#ffc96b"/></g>`)).join(""),
+vitrail:()=>dkc.map(([p,a],i)=>objet(p.replace(/14px/g,"6px"),92,92,"0 0 92 92",`<g transform="rotate(${a} 46 46)">${dkpoly("M0 0H86L44 32Z",DKC[i])}${dkpoly("M0 0L44 32 30 84Z",DKC[i+1])}${dkpoly("M86 0L70 38 44 32Z",DKC[i+2])}${dkpoly("M0 0L30 84 0 60Z",DKC[(i+4)%6])}</g>`,dkan("dk-lueur",2+i*.4,i))).join("")
++objet("left:50%;top:172px;translate:-50% -50%",190,190,"-95 -95 190 190",Array.from({length:16},(_,i)=>`<path d="M-7-66L0-92 7-66Z" fill="${DKC[i%6]}" stroke="#e5b84b" transform="rotate(${i*22.5})"/>`).join(""),"animation:dk-tour 60s linear infinite"),
+volcan:()=>dkc.map(([p,a],i)=>objet(p.replace(/14px/g,"0"),120,110,"0 0 120 110",`<g transform="rotate(${a} 60 55)" fill="none" stroke-linejoin="round"><path d="M0 8L30 26 40 50 72 58 84 90M30 26L62 16 96 26M40 50L22 74 30 100" stroke="#ff4d00" stroke-width="5"/><path d="M0 8L30 26 40 50 72 58 84 90M30 26L62 16 96 26M40 50L22 74 30 100" stroke="#ffd45a" stroke-width="1.5"/></g>`,dkan("dk-lueur",1.6+i*.5,i))).join("")
++repete(9,i=>`<i style="left:${8+i*10.5}%;bottom:-6px;width:${4+i%3*2}px;height:${4+i%3*2}px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px #ff4d00;animation:dk-braise ease-out infinite;${an(3+i%4*.6,i*.7)}"></i>`),
+plan:()=>objet("left:50%;top:172px;translate:-50% -50%",250,250,"-125 -125 250 250",`<g stroke="#cfe4ff" fill="none" opacity=".5"><circle r="88"/><circle r="120" stroke-dasharray="4 6"/><path d="M-125 0H-70M70 0H125M0-125V-70M0 70V125"/></g>`)
++`<i style="left:calc(50% - 110px);top:62px;width:220px;height:220px;border-radius:50%;background:conic-gradient(#0000 300deg,#bfe0ff55);animation:dk-tour linear infinite;${an(5)}"></i>`
++dkc.map(([p,a])=>objet(p,44,44,"0 0 44 44",`<g transform="rotate(${a} 22 22)" stroke="#fff" fill="none"><path d="M2 40V2H40M2 14H9M2 26H9M14 2V9M26 2V9"/><circle cx="17" cy="17" r="6"/><path d="M17 7V27M7 17H27"/></g>`)).join("")
 });
 decor();
 const themes=()=>`<h3 class="themes-titre">Thème</h3><div class="themes">${Object.entries(THEMES).map(([k,l])=>`<button class="th${theme===k?" on":""}" data-a="skin" data-v="${k}" aria-pressed="${theme===k}"><i aria-hidden="true"></i>${l}</button>`).join("")}</div>`;
@@ -2241,6 +2268,7 @@ function dessin(){
   const b=(a,v,t,on)=>`<button data-c="${a}" data-v="${v}" class="${on?"on":""}">${t}</button>`;
   let h=`<div class="cb-tete"><h2>Coach ${mode}</h2>${b("fermer",0,"✕ Quitter le coach")}</div>
   <div class="cb-ligne cb-choix">${b("mode",0,"🂡 Belote",mode=="belote")}${b("mode",1,"🔨 Coinche",mode=="coinche")}</div>
+  <div class="cb-ligne">${b("atoi",0,"🎮 À toi de jouer (jeux cachés)",1)}</div>
   <p>${mode=="coinche"?"Saisis les 8 cartes de chacun, puis lance les annonces.":phase==1?"Étape 1 : les 5 cartes de chacun et la retourne.":"Étape 2 : ajoute les 3 cartes reçues ("+N[preneur]+" a déjà la retourne, il en reste 2)."}</p>
   <details><summary>✏️ Renommer les joueurs</summary>${["Toi (en bas)","À gauche","En face","À droite"].map((t,i)=>`<label class="cb-nom">${t}<input data-nom="${i}" maxlength="12" placeholder="${DEF[i]}" value="${N[i]==DEF[i]?"":N[i]}"></label>`).join("")}${b("noms",0,"✓ Valider les noms")}</details>
   <p class="cb-titre">Qui distribue ?</p><div class="cb-ligne cb-choix">${N.map((n,i)=>b("donneur",i,n,donneur==i)).join("")}</div>`;
@@ -2261,7 +2289,7 @@ function dessin(){
     <p class="cb-titre">Qui prend ?</p><div class="cb-ligne cb-choix">${N.map((n,i)=>b("preneur",i,n,preneur===i)).join("")}</div>
     <p class="cb-titre">À quel atout ?</p><div class="cb-ligne cb-choix">${[0,1,2,3,4,5].map(s=>b("atout",s,s<4?C[s]+" "+["Pique","Cœur","Carreau","Trèfle"][s]:C[s],atout===s)).join("")}</div>
     <p class="cb-titre">Quel contrat ?</p><div class="cb-ligne">${[80,90,100,110,120,130,140,150,160,250].map(n=>b("contrat",n,n==250?"Capot":n,contrat===n)).join("")}</div><p class="cb-titre">Coinche ?</p><div class="cb-ligne">${[1,2,4].map(n=>b("fois",n,n==1?"Non":n==2?"Coinché ×2":"Surcoinché ×4",fois===n)).join("")}</div>`;
-  if(complet()&&phase==2)h+=`<div class="cb-ligne">${b("simuler",0,"▶ Lancer la partie",1)}</div>`;
+  if(complet()&&phase==2)h+=`<div class="cb-ligne">${b("simuler",0,"▶ Regarder le coach jouer",1)}${b("jouer",0,"🎮 Jouer cette donne moi-même")}</div>`;
   el.innerHTML=h+`<div id="res">${sortie}</div>`;
   agencer();
 }
@@ -2397,6 +2425,50 @@ async function annoncer(){
   avis=`<div class="cb-bloc"><h3>${best?`${N[best.q]} : ${lib(best.n)} à ${C[best.T]}${fois==4?" surcoinché":fois==2?" coinché":""}`:"Tout le monde passe"}</h3><ul>${log.join("")}</ul>${best?"":'<button data-c="suivante" class="on">➡ Passer à la donne suivante</button>'}<small>Chacun n'utilise que ses 8 cartes et les annonces entendues. Il annonce ce qu'il réussit dans 70 % de ${ech(32,48,typeof T=="number"?T:0)} donnes imaginées.</small></div>`;
   dessin();
 }
+let humain=false,cachee=false,choisir=null;
+const SUITS=["♠ Pique","♥ Cœur","♦ Carreau","♣ Trèfle","Sans atout","Tout atout"];
+// toutes les cartes autorisées par les règles
+function legales(m,T,main,t){
+  if(!t.length)return main;
+  const s=t[0]>>3,w=m.maitre(t),b=t[w],meme=main&(255<<s*8),at=T<4?main&(255<<T*8):0;
+  if(meme)return s==T||T==5?(meme&m.plus(b))||meme:meme;
+  return at&&t.length-w!=2?(b>>3==T?(at&m.plus(b))||at:at):main;
+}
+// nouvelle donne cachée : tu ne vois que ton jeu
+async function aToi(){
+  const moi=++essai,coinche=mode=="coinche";let infos="";
+  const demander=(titre,boutons)=>new Promise(res=>{choisir=res;
+    el.innerHTML=`<div class="cb-tete"><button data-c="retour">← Retour</button><h3>À toi de jouer</h3></div>${infos}<p><b>Tes cartes</b></p><p style="font-size:1.6rem;line-height:2">${[...mains[0]].sort((x,y)=>x-y).map(carte).join(" ")}</p>${!coinche&&ret>=0?`<p style="font-size:1.4rem">Retourne : ${carte(ret)}</p>`:""}<p class="cb-titre">${titre}</p><div class="cb-ligne cb-choix">${boutons.map(([v,l])=>`<button data-c="joue" data-v="${v}">${l}</button>`).join("")}</div>`;el.scrollTop=0});
+  for(;;){
+    zero();cachee=true;
+    const d=[...Array(32).keys()].sort(()=>Math.random()-.5),R=d[20]>>3;
+    if(coinche)mains=[0,1,2,3].map(i=>d.slice(i*8,i*8+8));
+    else{mains=[0,1,2,3].map(i=>d.slice(i*5,i*5+5));ret=d[20]}
+    let pre,T;
+    for(const tour of coinche?[2]:[1,2]){
+      for(const p of [1,2,3,4].map(i=>(donneur+i)&3)){
+        const choix=coinche?[0,1,2,3,4,5]:tour==1?[R]:[0,1,2,3,4,5].filter(s=>s!=R);
+        let s;
+        if(p==0){s=await demander("Tu prends ?",[...choix.map(x=>[x,SUITS[x]]),[-1,"Je passe"]]);if(moi!=essai)return;if(s<0)s=undefined}
+        else s=choix.find(x=>x<4&&!coinche?jeuSuffisant(mains[p],ret,x):jeuCoinche(coinche?mains[p]:[...mains[p],ret],x,false));
+        if(p)infos+=`<p>${N[p]} : ${s===undefined?"passe":"prend à "+SUITS[s]}</p>`;
+        if(s!==undefined){pre=p;T=s;break}
+      }
+      if(pre!==undefined)break;
+    }
+    if(pre!==undefined){preneur=pre;atout=T;break}
+    infos="<p><i>Tout le monde a passé : nouvelle donne.</i></p>";donneur=(donneur+1)&3;
+  }
+  fois=1;
+  if(coinche){
+    contrat=80;
+    if(preneur==0){contrat=await demander(`Ton contrat à ${SUITS[atout]} ?`,[80,90,100,110,120,130,140,150,160,250].map(n=>[n,n==250?"Capot":n]));if(moi!=essai)return}
+  }else{
+    const reste=[...Array(32).keys()].filter(c=>c!=ret&&!mains.some(x=>x.includes(c))).sort(()=>Math.random()-.5);
+    donne=ret;mains[preneur].push(ret);mains.forEach(x=>{while(x.length<8)x.push(reste.pop())});ret=-1;phase=2;
+  }
+  humain=true;return simuler();
+}
 async function simuler(){
   const T=atout,m=moteur(T),h=mains.map(x=>masque(x,T)),moi=++essai,interdit=[0,0,0,0];
   const connue=mode=="belote"?{q:preneur,c:vers(donne,T)}:null,
@@ -2407,6 +2479,7 @@ async function simuler(){
   <div class="cb-table">${h.map((x,p)=>[...Array(32).keys()].filter(c=>x&1<<c).reverse().map((c,k)=>face(depuis(c,T),`data-k="${c}"`,...XY(p,k,8))).join("")+siege(p,N[p]+(preneur==p?" ★":""),`id="s${p}"`)).join("")}</div>
   <p id="etat"></p><div class="cb-bloc" id="coup">La partie commence.</div><p id="pts"></p><details class="cb-bloc"><summary>Tous les plis</summary><div id="res"></div></details>`;
   agencer();el.scrollTop=0;
+  if(humain)h.forEach((x,p)=>{for(let c=0;c<32;c++)if(x&1<<c){const e=el.querySelector(`[data-k="${c}"]`);if(p)e.classList.add("cb-retourne");else{e.dataset.c="joue";e.dataset.v=c}}});
   const q=x=>el.querySelector(x),montrer=()=>q("#res").innerHTML=out,
   poser=(c,x,y)=>{const e=q(`[data-k="${c}"]`);e.style.zIndex=++z;e.style.left=x;e.style.top=y;return e},
   attendre=async ms=>{do await pause(ms);while(enPause&&moi==essai);return moi==essai};
@@ -2439,13 +2512,30 @@ async function simuler(){
     let g,x,pli;
     for(let i=0;i<4;i++){
       const p=(l+i)&3,signe=p&1?-1:1;
+      let mien;
+      if(humain&&p==0){
+        const L=legales(m,T,h[0],t),miennes=[...el.querySelectorAll('[data-c="joue"]')];
+        miennes.forEach(e=>e.style.opacity=L&1<<e.dataset.v?1:.4);
+        q("#etat").textContent="👉 À toi de jouer : touche une de tes cartes.";
+        mien=await new Promise(res=>choisir=c=>{if(L&1<<c){choisir=null;res(c)}});
+        if(moi!=essai)return;
+        miennes.forEach(e=>e.style.opacity=1);
+      }
       attente=true;q("#etat").textContent=etat||`Pli ${n} : ${N[p]} réfléchit…`;
       const reflexion=await suite;
       if(!reflexion||moi!=essai)return;
       attente=false;etat="";q("#etat").textContent="";
       const{cartes,inconnues,W}=reflexion,total=cartes.map(()=>0);
       W.forEach(v=>v.forEach((x,j)=>total[j]+=x));const N_=W.length;
-      const moy=total.map(x=>signe*x/(N_||1)),best=Math.max(...moy),i0=moy.indexOf(best),as=!t.length&&T!=5&&cartes[i0]>>3!=T&&(cartes[i0]&7)==6?cartes.indexOf(cartes[i0]+1):-1,ouvreAs=as>=0&&best-moy[as]<1.5,c=cartes[ouvreAs?as:i0],pire=Math.min(...moy),w=t.length?m.maitre(t):-1;
+      let moy=total.map(x=>signe*x/(N_||1)),best=Math.max(...moy),i0=moy.indexOf(best),as=!t.length&&T!=5&&cartes[i0]>>3!=T&&(cartes[i0]&7)==6?cartes.indexOf(cartes[i0]+1):-1,ouvreAs=as>=0&&best-moy[as]<1.5,c=cartes[ouvreAs?as:i0],pire=Math.min(...moy),w=t.length?m.maitre(t):-1;
+      let verdict="",pourquoi="";
+      if(mien!==undefined){
+        const j=cartes.indexOf(cartes.includes(mien)?mien:Math.min(...cartes.filter(x=>x>>3==mien>>3&&x>mien))),perte=j<0?0:best-moy[j];
+        if(cartes.length==1)verdict="pas vraiment le choix";
+        else if(perte<1.5)verdict="✅ Bon choix";
+        else{verdict=`⚠️ Le coach aurait joué ${nom(depuis(c,T))} : environ ${Math.round(perte)} pts de mieux`;pourquoi=astuce(m,T,h[p],t,p,c,inconnues,preneur,true,cartes)}
+        c=mien;
+      }
       let quoi;
       if(!t.length)quoi=c>>3==T?"ouvre à l'atout":inconnues&m.plus(c)?"ouvre":"ouvre avec la carte maîtresse";
       else if(m.bat(c,t[w]))quoi=c>>3==T&&t[0]>>3!=T?"coupe":"prend la main";
@@ -2455,7 +2545,8 @@ async function simuler(){
       let tip=astuce(m,T,h[p],t,p,c,inconnues,preneur,cartes.length>1&&best-pire>=2,cartes);
       if((c>>3==T||T==5)&&mains[p].includes((c>>3)*8+5)&&mains[p].includes((c>>3)*8+6)&&(c&7)>1&&(c&7)<4)tip="Belote / rebelote : annoncer le Roi et la Dame d'atout rapporte 20 pts. "+tip;
       if(ouvreAs)tip="Avec l'As et le 10, mieux vaut ouvrir de l'As : le partenaire sait que tu l'as, et le 10 devient maître.";
-      const ligne=`<p>${N[p]} : ${carte(depuis(c,T))} ${quoi}<small>${note}</small>${tip?`<small class="cb-tip">💡 ${tip}</small>`:""}</p>`;out+=ligne;
+      if(humain){if(p==0){tip=verdict.startsWith("⚠")?pourquoi:tip}else tip=""}
+      const ligne=`<p>${N[p]} : ${carte(depuis(c,T))} ${quoi}<small>${humain?verdict:note}</small>${tip?`<small class="cb-tip">💡 ${tip}</small>`:""}</p>`;out+=ligne;
       deduire(m,T,t,p,c,interdit);h[p]^=1<<c;joues[p]|=1<<c;t.push(c);
       if(i==3){
         g=(l+m.maitre(t))&3;x=t.reduce((a,c)=>a+m.pts(c),n==8?10:0);
@@ -2463,7 +2554,7 @@ async function simuler(){
       }
       if(i<3||n<8)suite=reflechir(i==3?n+1:n,i==3?l:(p+1)&3,l,f);
       if(!await attendre(cartes.length<2?300:20))return;
-      poser(c,...CENTRE[p]);q("#coup").innerHTML=ligne;montrer();
+      {const e=poser(c,...CENTRE[p]);e.classList.remove("cb-retourne");delete e.dataset.c}q("#coup").innerHTML=ligne;montrer();
       if(!await attendre(tip?2500:650))return;
     }
     out+=`<p><i>Pli pour ${N[g]} (+${x})</i></p></div>`;montrer();
@@ -2488,11 +2579,13 @@ el.onclick=e=>{
   if(a=="pause"){enPause=!enPause;x.textContent=enPause?"▶ Reprendre":"⏸ Mettre en pause";return}
   if(a=="conseil")return conseil();
   if(a=="annoncer")return annoncer();
-  if(a=="simuler"){
+  if(a=="joue"){choisir&&choisir(v);return}
+  if(a=="atoi")return aToi();
+  if(a=="simuler"||a=="jouer"){
     if(mode=="coinche"&&(preneur===undefined||atout===undefined||contrat===undefined)){sortie="<p>Choisis d'abord le preneur, l'atout et le contrat.</p>";return dessin()}
-    return simuler();
+    humain=a=="jouer";return simuler();
   }
-  essai++;sortie="";if(avis.includes('id="etat"'))avis="";
+  essai++;choisir=null;if(cachee){cachee=false;zero();preneur=atout=undefined}sortie="";if(avis.includes('id="etat"'))avis="";
   if(a=="donneur"){donneur=v;avis=""}
   if(a=="mode"){mode=v?"coinche":"belote";zero();preneur=atout=undefined}
   if(a=="contrat")contrat=v;
@@ -2539,5 +2632,32 @@ document.addEventListener("click",e=>{if(e.target.closest('[data-a="coach"]')){e
 .raccourcis .ico{width:38px;height:38px}
 @media (min-width:700px){main{max-width:min(1180px,96vw)}.chip{min-height:66px}.raccourcis{grid-template-columns:repeat(5,1fr)}.raccourcis .row:nth-child(5){grid-column:auto}.themes{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 @media (max-width:699px){nav button{min-height:58px}}
+</style>
+<style>
+:root[data-skin="lanternes"]{--feutre:radial-gradient(ellipse at 50% 40%,#4a3590,#1b1040 70%,#100928);--rebord:#a8432f;--lisere:#ffc96b;--forme:44px;--titre-font:'Shippori Mincho B1',Georgia,serif}
+:root[data-skin="lanternes"] h1{text-shadow:0 0 18px var(--accent),0 3px 0 #0008;letter-spacing:.05em}
+:root[data-skin="lanternes"] #coach .cb-table{background:var(--feutre);border:9px solid var(--rebord);box-shadow:inset 0 0 0 2px var(--lisere),0 12px 24px #0008}
+:root[data-skin="lanternes"] body:not(.correction) :is(.box,.chip,.go,.pill,.row,.rule,.card){border-radius:20px 6px;box-shadow:inset 0 3px 0 #ffa53b66}
+:root[data-skin="vitrail"]{--feutre:radial-gradient(circle,#0000 30%,#0b0612cc),conic-gradient(from 15deg,#5b1b6e,#1b3f8f,#8d1f45,#96701a,#1f5f8f,#5b1b6e);--rebord:#1c1420;--lisere:#e5b84b;--forme:120px 120px 22px 22px;--titre-font:Limelight,'Playfair Display',serif}
+:root[data-skin="vitrail"] h1{text-shadow:0 0 18px var(--accent),0 3px 0 #0008;letter-spacing:.05em}
+:root[data-skin="vitrail"] #coach .cb-table{background:var(--feutre);border:9px solid var(--rebord);box-shadow:inset 0 0 0 2px var(--lisere),0 12px 24px #0008}
+:root[data-skin="vitrail"] body:not(.correction) :is(.box,.chip,.go,.pill,.row,.rule,.card){border-radius:18px 18px 4px 4px;border:3px double var(--accent)}
+:root[data-skin="volcan"]{--feutre:radial-gradient(ellipse at 50% 50%,#6a1d0a,#2a0e09 55%,#0e0504);--rebord:#3a2e2a;--lisere:#ff6a1a;--forme:46px 70px 40px 66px;--titre-font:Orbitron,sans-serif}
+:root[data-skin="volcan"] h1{text-shadow:0 0 18px var(--accent),0 3px 0 #0008;letter-spacing:.05em}
+:root[data-skin="volcan"] #coach .cb-table{background:var(--feutre);border:9px solid var(--rebord);box-shadow:inset 0 0 0 2px var(--lisere),0 12px 24px #0008}
+:root[data-skin="volcan"] body:not(.correction) :is(.box,.chip,.go,.pill,.row,.rule,.card){border-radius:4px 18px 6px 14px;box-shadow:inset 0 -3px 0 #ff6a1a88}
+:root[data-skin="plan"]{--feutre:repeating-linear-gradient(0deg,#ffffff1f 0 1px,#0000 1px 20px),repeating-linear-gradient(90deg,#ffffff1f 0 1px,#0000 1px 20px),#0e4282;--rebord:#e8f1ff;--lisere:#0a2c58;--forme:8px;--titre-font:'Courier New',monospace}
+:root[data-skin="plan"] h1{text-shadow:0 0 18px var(--accent),0 3px 0 #0008;letter-spacing:.05em}
+:root[data-skin="plan"] #coach .cb-table{background:var(--feutre);border:9px solid var(--rebord);box-shadow:inset 0 0 0 2px var(--lisere),0 12px 24px #0008}
+:root[data-skin="plan"] body:not(.correction) :is(.box,.chip,.go,.pill,.row,.rule,.card){border-radius:2px;border:1.5px dashed var(--trait)}
+@keyframes dk-balance{from{rotate:-9deg}to{rotate:9deg}}
+@keyframes dk-tour{to{rotate:1turn}}
+@keyframes dk-braise{from{translate:0 0;opacity:1}to{translate:8px -110px;opacity:0}}
+</style>
+<style>
+/* score, barre et « il manque » alignés d’une case à l’autre */
+.score{align-items:stretch}
+.score .box.tm{display:flex;flex-direction:column;text-align:center}
+.score .box.tm .noms{flex:1}
 </style>
 </body></html>
