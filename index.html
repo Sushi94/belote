@@ -676,7 +676,7 @@ function ciel(){
 }
 ciel();addEventListener("resize",ciel);
 // Thème choisi, gardé à part des parties
-const THEMES={espace:"Espace",casino:"Casino",abysses:"Abysses",sakura:"Sakura",neon:"Néon 80",ski:"Ski",noel:"Noël",baroque:"Baroque",coeur:"Cœur",basket:"Basket",gouter:"Goûter pastel",recre:"Récré 2000",vampire:"Vampire",bal:"Bal vampire",hante:"Noël hanté",encre:"Noël noir et blanc"};
+const THEMES={espace:"Espace",casino:"Casino",abysses:"Abysses",sakura:"Sakura",neon:"Néon 80",ski:"Ski",noel:"Noël",baroque:"Baroque",coeur:"Cœur",basket:"Basket",gouter:"Goûter pastel",recre:"Récré 2000",vampire:"Vampire",bal:"Bal vampire",hante:"Noël hanté",encre:"Noël noir et blanc",lanternes:"Nuit des lanternes",vitrail:"Vitrail",volcan:"Volcan",plan:"Plan secret"};
 let theme="espace";
 try{let t=localStorage.getItem("belotePtsTheme");t={violet:"neon",tapis:"casino",clair:"sakura"}[t]||t;if(THEMES[t])theme=t}catch(e){}
 function poserTheme(t){theme=t;document.documentElement.dataset.skin=t;decor();try{localStorage.setItem("belotePtsTheme",t)}catch(e){}}
@@ -955,6 +955,13 @@ function decor(){
   let graine=11;const r=()=>(graine=graine*16807%2147483647)/2147483647;
   document.getElementById("decor").innerHTML=DECOR[theme]?DECOR[theme](r):"";
 }
+const semer=(r,n,style,anim,d)=>Array.from({length:n},()=>`<i style="position:absolute;pointer-events:none;left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;${style(r)};animation:${anim} ${(d+r()*d).toFixed(1)}s ease-in-out -${(r()*d).toFixed(1)}s infinite"></i>`).join("");
+Object.assign(DECOR,{
+  lanternes:r=>semer(r,16,r=>{const t=12+r()*22;return`width:${t}px;height:${t*1.35}px;border-radius:45%;background:radial-gradient(#ffe7a3,#ff8a2a 60%,#b8340f);box-shadow:0 0 ${t}px #ff8a2a`},"dk-monte",12),
+  vitrail:r=>semer(r,14,r=>`width:${60+r()*90}px;height:${60+r()*90}px;clip-path:polygon(50% 0,100% 40%,70% 100%,0 70%);background:hsl(${r()*360} 80% 55% / .22)`,"dk-lueur",5),
+  volcan:r=>semer(r,40,r=>{const t=2+r()*5;return`width:${t}px;height:${t}px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px #ff4d00`},"dk-monte",5),
+  plan:r=>semer(r,14,r=>`font:${30+r()*50}px serif;color:#ffffff24;rotate:${r()*40-20}deg;--x:"${"♠♥♦♣"[r()*4|0]}"`,"dk-lueur",6).replace(/><\/i>/g,' class="dk-signe"></i>')
+});
 decor();
 const themes=()=>`<h3 class="themes-titre">Thème</h3><div class="themes">${Object.entries(THEMES).map(([k,l])=>`<button class="th${theme===k?" on":""}" data-a="skin" data-v="${k}" aria-pressed="${theme===k}"><i aria-hidden="true"></i>${l}</button>`).join("")}</div>`;
 function etoiles(){
@@ -1277,11 +1284,17 @@ function relancer(tid,melange){
   jouer();
   retenir(cfg.names.slice(0,cfg.n));
 }
+function courbe(){
+  if(!G.donnes.length)return"";
+  const c=[[0],[0]];G.donnes.forEach(d=>[0,1].forEach(i=>c[i].push(c[i][c[i].length-1]+d.s[i])));
+  const n=G.donnes.length,max=Math.max(but(),...c[0],...c[1]),X=k=>8+k*304/n,Y=v=>118-v*108/max;
+  return`<div class="box"><h3>Courbe des scores</h3><svg viewBox="0 0 320 126" style="width:100%;display:block" role="img" aria-label="Évolution des scores"><path d="M8 ${Y(but())}H312" stroke="var(--soft)" stroke-dasharray="4 5" fill="none"/>${[0,1].map(i=>`<polyline fill="none" stroke="${TC[i]}" stroke-width="3" stroke-linejoin="round" points="${c[i].map((v,k)=>X(k)+","+Y(v)).join(" ")}"/>${c[i].map((v,k)=>`<circle cx="${X(k)}" cy="${Y(v)}" r="3" fill="${TC[i]}"/>`).join("")}`).join("")}</svg><small>${[0,1].map(i=>`<span style="color:${TC[i]}">●</span> ${duo(i)} `).join("")}· pointillés : objectif</small></div>`;
+}
 function jeu(){
   const T=teams(G.m),s=total(),w=winner(),dl=dealer();
   const score=barreJeu()+`<div class="score">${[0,1].map(i=>`<div class="box tm t${i}"><div class="noms"><span class="tn">${SUIT[i]}</span> ${duo(i)}</div><strong>${s[i]}</strong><div class="bar"><i class="ok" style="flex:none;width:${Math.min(100,s[i]/but()*100)}%"></i></div><small class="reste">${s[i]<but()?`Il manque <b>${but()-s[i]}</b>`:"Total atteint"}</small></div>`).join("")}</div>`;
-  if(w!==null&&F.edit===undefined)return score+finDePartie(w,T)+manches();
-  return`<div class="g1">`+score+(F.edit===undefined?table(T,dl)+coups(T,dl):"")+`
+  if(w!==null&&F.edit===undefined)return score+courbe()+finDePartie(w,T)+manches();
+  return`<div class="g1">`+score+courbe()+(F.edit===undefined?table(T,dl)+coups(T,dl):"")+`
 </div><div class="g2"><h3 class="et${F.taker!==null?" fait":""}">Qui prend ?</h3><div class="chips two">${[0,1].map(k=>[0,1].map(i=>team("taker",T[i][k],i,`${SUIT[i]} ${nom(T[i][k])}`,F.taker===T[i][k])).join("")).join("")}</div>
 <h3 class="et${F.atout?" fait":""}">À quoi ?</h3><div class="chips three">${Object.entries(AT).map(([k,l])=>chip("atout",k,l,F.atout===k)).join("")}</div>
 ${enchere()}${finPlis()}</div><div class="g3">
@@ -2028,18 +2041,18 @@ ajuster();
 </style>
 <script>
 (()=>{
-const F=["7","8","9","10","V","D","R","A"],C="♠♥♦♣",PL=["7","8","9","V","D","R","10","A"],TR=["7","8","D","R","10","A","9","V"],
+const F=["7","8","9","10","V","D","R","A"],C=["♠","♥","♦","♣","Sans atout","Tout atout"],PL=["7","8","9","V","D","R","10","A"],TR=["7","8","D","R","10","A","9","V"],
 V=[[0,0,0,2,3,4,10,11],[0,0,3,4,10,11,14,20]],N=["Moi","À gauche","Partenaire","À droite"];
 const nom=c=>F[c&7]+C[c>>3],col=c=>(c>>3)%3?"r":"";
 function moteur(T){
-  const tt=new Map(),PT=new Uint8Array(32);for(let c=0;c<32;c++)PT[c]=V[c>>3==T?1:0][c&7];
+  const tt=new Map(),PT=new Uint8Array(32);for(let c=0;c<32;c++)PT[c]=T==4?[0,0,0,2,3,4,10,19][c&7]:T==5?[0,0,1,3,5,6,9,14][c&7]:V[c>>3==T?1:0][c&7];
   const pts=c=>PT[c],bat=(c,b)=>c>>3==b>>3?c>b:c>>3==T,
   plus=c=>(255<<(c>>3)*8)&~((2<<c)-1),
   maitre=t=>{let w=0;for(let i=1;i<t.length;i++)if(bat(t[i],t[w]))w=i;return w};
   function coups(h,t,p){
     let m=h[p];const w=t.length?maitre(t):0;
-    if(t.length){const s=t[0]>>3,b=t[w],meme=m&(255<<s*8),at=m&(255<<T*8);
-      if(meme)m=s==T?(meme&plus(b))||meme:meme;
+    if(t.length){const s=t[0]>>3,b=t[w],meme=m&(255<<s*8),at=T<4?m&(255<<T*8):0;
+      if(meme)m=s==T||T==5?(meme&plus(b))||meme:meme;
       else if(at&&t.length-w!=2)m=b>>3==T?(at&plus(b))||at:at}
     let autres=(h[0]|h[1]|h[2]|h[3])&~h[p];for(let i=0;i<t.length;i++)autres|=1<<t[i];
     const L=[],O=[];let prec=-1;
@@ -2086,7 +2099,7 @@ function moteur(T){
 // X = solveur compilé (WebAssembly), même calcul que moteur() en bien plus rapide ; moteur() sert de secours
 function resoudre(d,X){
   let g=80;
-  if(X){
+  if(X&&d.T<4){
     const h=d.g,t=d.t||[];
     X.nouveau(d.T);X.position(h[0],h[1],h[2],h[3],t.length,t[0]|0,t[1]|0,t[2]|0,d.l,d.f|0);
     return d.cartes?d.cartes.map(c=>g=X.exact(c,g)):X.valeur(g);
@@ -2095,24 +2108,38 @@ function resoudre(d,X){
   return d.cartes?d.cartes.map(c=>g=m.exact(d.g,d.t,d.l,d.f,d.p,c,g)):m.valeur(d.g,d.l);
 }
 // couleur d'atout T : cartes réelles <-> cartes classées par force
-const vers=(c,T)=>(c>>3)*8+(c>>3==T?TR:PL).indexOf(F[c&7]),
-depuis=(c,T)=>(c>>3)*8+F.indexOf((c>>3==T?TR:PL)[c&7]),
+const vers=(c,T)=>(c>>3)*8+(c>>3==T||T==5?TR:PL).indexOf(F[c&7]),
+depuis=(c,T)=>(c>>3)*8+F.indexOf((c>>3==T||T==5?TR:PL)[c&7]),
 masque=(m,T)=>m.reduce((x,c)=>x|1<<vers(c,T),0),
-belote=(mains,T)=>mains.findIndex(m=>m.includes(T*8+5)&&m.includes(T*8+6));
+belote=(mains,T)=>[0,1].map(e=>20*[0,1,2,3].filter(x=>(x==T||T==5)&&[e,e+2].some(p=>mains[p].includes(x*8+5)&&mains[p].includes(x*8+6))).length);
 function score(mains,T,preneur,v){
-  const s=[Math.max(0,v),Math.max(0,162-v)],b=belote(mains,T);if(b>=0)s[b&1]+=20;
-  return{s,ok:s[preneur&1]>s[1-(preneur&1)]};
+  const B=belote(mains,T),s=[Math.max(0,v)+B[0],Math.max(0,162-v)+B[1]];
+  return{s,B,ok:s[preneur&1]>s[1-(preneur&1)]};
+}
+function marque(r,f,preneur,enchere,contrat,fois){
+  const t=preneur&1,d=1-t,tout=f==1?0:f==2?1:-1,base=[r.s[0]-r.B[0],r.s[1]-r.B[1]],m=[...r.B],
+  app=typeof cfg!="undefined"?cfg:{},faits=app.compte!=="contrat",rond=faits&&app.arrondi,arr=x=>rond?Math.round(x/10)*10:x;
+  if(enchere){const w=r.ok?t:d;
+    if(!faits||contrat==250)m[w]+=contrat*fois;
+    else if(fois>1)m[w]+=((rond?160:162)+contrat)*fois;
+    else if(tout==t)m[w]+=(rond?250:252)+contrat;
+    else if(!r.ok)m[d]+=(rond?160:162)+contrat;
+    else{m[t]+=arr(base[t])+contrat;m[d]+=arr(base[d])}
+  }else if(tout>=0||fois>1)m[tout>=0?tout:r.ok?t:d]+=(tout>=0?252:162)*fois;
+  else if(r.ok)return r.s;
+  else m[d]+=162;
+  return m;
 }
 // ce que vaut une fin de donne pour « Moi + Partenaire » (v = leurs points de cartes) :
 // moitié points de cartes, moitié points réellement marqués (chute, belote, contrat)
 function valeurDonne(v,g,joues,{T,preneur,contrat,fois}){
-  const cartes=[Math.max(0,v),Math.max(0,162-v)],kq=(3<<T*8+2)>>>0,
-  b=[0,1,2,3].findIndex(q=>(((g[q]|joues[q])&kq)>>>0)==kq),bel=[0,0];
-  if(b>=0)bel[b&1]=20;
+  const cartes=[Math.max(0,v),Math.max(0,162-v)],bel=[0,0];
+  for(let x=0;x<4;x++)if(x==T||T==5){const kq=(3<<x*8+2)>>>0;for(let q=0;q<4;q++)if((((g[q]|joues[q])&kq)>>>0)==kq)bel[q&1]+=20}
   const s=[cartes[0]+bel[0],cartes[1]+bel[1]],a=preneur&1,z=1-a,o=[0,0],
   ok=contrat==250?cartes[a]==252:s[a]>s[z]&&s[a]>=(contrat||0);
   if(contrat===undefined){
-    if(ok){o[a]=s[a];o[z]=s[z]}else{o[a]=bel[a];o[z]=(cartes[z]>162?252:162)+bel[z]}
+    if(fois>1){const w=ok?a:z;o[w]=162*fois+bel[w];o[1-w]=bel[1-w]}
+    else if(ok){o[a]=s[a];o[z]=s[z]}else{o[a]=bel[a];o[z]=(cartes[z]>162?252:162)+bel[z]}
   }else{
     const g_=ok?a:z;
     if(ok&&fois==1){o[a]=s[a]+contrat;o[z]=s[z]}
@@ -2139,8 +2166,8 @@ function imaginer(main,p,inconnues,nb,interdit,connue){
 function deduire(m,T,t,p,c,interdit){
   if(!t.length)return;
   const s=t[0]>>3,w=m.maitre(t),b=t[w],couleur=x=>(255<<x*8);
-  if(c>>3!=s){interdit[p]|=couleur(s);if(s!=T&&t.length-w!=2){if(c>>3!=T)interdit[p]|=couleur(T);else if(b>>3==T&&c<b)interdit[p]|=m.plus(b)}}
-  else if(s==T&&c<b)interdit[p]|=m.plus(b);
+  if(c>>3!=s){interdit[p]|=couleur(s);if(T<4&&s!=T&&t.length-w!=2){if(c>>3!=T)interdit[p]|=couleur(T);else if(b>>3==T&&c<b)interdit[p]|=m.plus(b)}}
+  else if((s==T||T==5)&&c<b)interdit[p]|=m.plus(b);
 }
 // prudence d'un joueur : ses 5 cartes + la retourne, rien d'autre
 function jeuSuffisant(main,ret,T){
@@ -2156,6 +2183,8 @@ function donneImaginee(main,ret,p){
 }
 // ——— Coinche : chacun ne voit que ses 8 cartes et les annonces ———
 function jeuCoinche(main,T,soutien){
+  if(T>3){const h=r=>main.filter(c=>(c&7)==r).length,x=h(T==4?7:4),y=T==4?main.filter(c=>(c&7)==3&&main.includes(c+4)).length:h(2);
+    return soutien?x>=(T==4?2:1):x>=3||x>=(T==4?2:1)&&y>=(T==4?1:2)}
   const a=main.filter(c=>c>>3==T).map(c=>c&7),n=a.length,as=main.filter(c=>c>>3!=T&&(c&7)==7).length;
   return soutien?n>=1||as>=2:n>=4||n>=3&&(a.includes(4)||a.includes(2))||n==2&&a.includes(4)&&as>=2;
 }
@@ -2165,7 +2194,7 @@ function donneCoinche(main,p,ann){
     for(let i=reste.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[reste[i],reste[j]]=[reste[j],reste[i]]}
     const m=[0,1,2,3].map(i=>i==p?main:reste.splice(0,8));
     // celui qui a ouvert une couleur en a au moins 3, avec le Valet ou le 9
-    if(k>200||ann.every(a=>{const x=m[a.q].filter(c=>c>>3==a.T);return x.length>=3&&x.some(c=>(c&7)==4||(c&7)==2)}))return m;
+    if(k>200||ann.every(a=>{if(a.T>3)return m[a.q].filter(c=>(c&7)==(a.T==4?7:4)).length>=2;const x=m[a.q].filter(c=>c>>3==a.T);return x.length>=3&&x.some(c=>(c&7)==4||(c&7)==2)}))return m;
   }
 }
 function resume(m,T,p,v){
@@ -2182,14 +2211,14 @@ function niveau(R){
   const v=R.map(x=>x.nous>x.eux?x.nous:0).sort((a,b)=>a-b)[Math.floor(.3*R.length)];
   return v<80?0:Math.min(160,Math.floor(v/10)*10);
 }
-if(typeof document=="undefined"){module.exports={valeurDonne,resoudre,essayer,niveau,jeuCoinche,jeuSuffisant,donneImaginee,moteur,masque,score,imaginer,deduire};return}
+if(typeof document=="undefined"){module.exports={marque,score,valeurDonne,resoudre,essayer,niveau,jeuCoinche,jeuSuffisant,donneImaginee,moteur,masque,score,imaginer,deduire};return}
 
 const WASM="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",
 octets=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 let X=null;
 try{WebAssembly.instantiate(octets(WASM)).then(r=>X=r.instance.exports).catch(()=>{})}catch(e){}
 // avec le solveur rapide, on imagine davantage de donnes
-const ech=(lent,rapide)=>X?rapide:lent;
+const ech=(lent,rapide,T)=>X&&!(T>3)?rapide:lent;
 
 let mode="belote",contrat,fois=1,donne,mains,ret,cible,phase,preneur,atout,donneur=3,avis="",sortie="",essai=0;
 const el=document.createElement("div");el.id="coach";el.hidden=true;
@@ -2227,11 +2256,11 @@ function dessin(){
   if(complet()&&phase==1){
     h+=`<div class="cb-ligne">${b("conseil",0,"🤔 Qui doit prendre ?",1)}</div>${avis}
     <p class="cb-titre">Qui prend ?</p><div class="cb-ligne cb-choix">${N.map((n,i)=>b("preneur",i,n,preneur===i)).join("")}</div>
-    <p class="cb-titre">À quel atout ?</p><div class="cb-ligne cb-choix">${[0,1,2,3].map(s=>b("atout",s,C[s]+" "+["Pique","Cœur","Carreau","Trèfle"][s],atout===s)).join("")}</div><div class="cb-ligne">${b("etape2",0,"🃏 Distribuer les 3 dernières cartes",1)}</div>`}
+    <p class="cb-titre">À quel atout ?</p><div class="cb-ligne cb-choix">${[0,1,2,3,4,5].map(s=>b("atout",s,s<4?C[s]+" "+["Pique","Cœur","Carreau","Trèfle"][s]:C[s],atout===s)).join("")}</div><p class="cb-titre">Coinche ?</p><div class="cb-ligne">${[1,2,4].map(n=>b("fois",n,n==1?"Non":n==2?"Coinché ×2":"Surcoinché ×4",fois===n)).join("")}</div><div class="cb-ligne">${b("etape2",0,"🃏 Distribuer les 3 dernières cartes",1)}</div>`}
   if(complet()&&mode=="coinche")h+=`<div class="cb-ligne">${b("annoncer",0,"📣 Faire les annonces",1)}</div>${avis}
     <p class="cb-titre">Qui prend ?</p><div class="cb-ligne cb-choix">${N.map((n,i)=>b("preneur",i,n,preneur===i)).join("")}</div>
-    <p class="cb-titre">À quel atout ?</p><div class="cb-ligne cb-choix">${[0,1,2,3].map(s=>b("atout",s,C[s]+" "+["Pique","Cœur","Carreau","Trèfle"][s],atout===s)).join("")}</div>
-    <p class="cb-titre">Quel contrat ?</p><div class="cb-ligne">${[80,90,100,110,120,130,140,150,160,250].map(n=>b("contrat",n,n==250?"Capot":n,contrat===n)).join("")}</div>`;
+    <p class="cb-titre">À quel atout ?</p><div class="cb-ligne cb-choix">${[0,1,2,3,4,5].map(s=>b("atout",s,s<4?C[s]+" "+["Pique","Cœur","Carreau","Trèfle"][s]:C[s],atout===s)).join("")}</div>
+    <p class="cb-titre">Quel contrat ?</p><div class="cb-ligne">${[80,90,100,110,120,130,140,150,160,250].map(n=>b("contrat",n,n==250?"Capot":n,contrat===n)).join("")}</div><p class="cb-titre">Coinche ?</p><div class="cb-ligne">${[1,2,4].map(n=>b("fois",n,n==1?"Non":n==2?"Coinché ×2":"Surcoinché ×4",fois===n)).join("")}</div>`;
   if(complet()&&phase==2)h+=`<div class="cb-ligne">${b("simuler",0,"▶ Lancer la partie",1)}</div>`;
   el.innerHTML=h+`<div id="res">${sortie}</div>`;
   agencer();
@@ -2288,15 +2317,17 @@ async function conseil(){
     const res=[];
     for(const p of ordre){
       const force=s=>mains[p].reduce((x,c)=>x+(c>>3==s?V[1][TR.indexOf(F[c&7])]+8:(c&7)==7?7:0),0);
-      const T=(tour==1?[R]:[0,1,2,3].filter(s=>s!=R).sort((a,b)=>force(b)-force(a))).find(s=>jeuSuffisant(mains[p],ret,s));
-      if(T===undefined){res.push({p});continue}
-      const r=await tester(p,T,ech(48,80),moi);if(!r)return;res.push(r);if(r.ok>=60){choix=r;break}
+      let r=null;
+      for(const T of tour==1?[R]:[0,1,2,3,4,5].filter(x=>x!=R&&(x<4?jeuSuffisant(mains[p],ret,x):jeuCoinche([...mains[p],ret],x)))){
+        if(tour==1&&!jeuSuffisant(mains[p],ret,T))continue;
+        const e=await tester(p,T,ech(48,80,T),moi);if(!e)return;if(!r||e.ok>r.ok)r=e}
+      res.push(r||{p});if(r&&r.ok>=60){choix=r;break}
     }
     tous.push(`<p>Tour ${tour}</p><ul>${res.map(r=>r.ok===undefined?passe(r.p):ligne(r)).join("")}</ul>`);
     if(choix)break;
   }
   if(choix){preneur=choix.p;atout=choix.T}
-  avis=`<div class="cb-bloc"><h3>${choix?N[choix.p]+" doit prendre à "+C[choix.T]:"Tout le monde devrait passer"}</h3>${tous.join("")}${choix?"":'<button data-c="suivante" class="on">➡ Passer à la donne suivante</button>'}<small>Chacun décide avec ses 5 cartes et la retourne seulement, dans l'ordre du tour (${ech(48,80)} donnes imaginées). Conseil de prendre à partir de 60 % de réussite.</small></div>`;
+  avis=`<div class="cb-bloc"><h3>${choix?N[choix.p]+" doit prendre à "+C[choix.T]:"Tout le monde devrait passer"}</h3>${tous.join("")}${choix?"":'<button data-c="suivante" class="on">➡ Passer à la donne suivante</button>'}<small>Chacun décide avec ses 5 cartes et la retourne seulement, dans l'ordre du tour (${ech(48,80,typeof T=="number"?T:0)} donnes imaginées). Conseil de prendre à partir de 60 % de réussite.</small></div>`;
   dessin();
 }
 function astuce(m,T,main,t,p,c,inc,preneur,compte,cartes){
@@ -2305,14 +2336,14 @@ function astuce(m,T,main,t,p,c,inc,preneur,compte,cartes){
     if(!compte)return "";
     if(s==T)return (p&1)==(preneur&1)&&inc&(255<<T*8)?"Faire tomber les atouts : les adversaires pourront moins couper les cartes fortes ensuite.":"";
     if(!(inc&m.plus(c)))return "Aucune carte encore cachée de cette couleur n'est plus forte : mieux vaut l'encaisser tôt, avant qu'elle soit coupée.";
-    if(r<6&&main&(1<<s*8+6)&&inc&(1<<s*8+7))return "Petite carte pour faire sortir l'As : le 10 gardé en main pourra ensuite devenir maître.";
+    if(T!=5&&r<6&&main&(1<<s*8+6)&&inc&(1<<s*8+7))return "Petite carte pour faire sortir l'As : le 10 gardé en main pourra ensuite devenir maître.";
     return P(c)?"":"Ouvrir avec une carte sans points : rien à perdre si le pli échappe.";
   }
   const w=m.maitre(t),b=t[w],ami=t.length-w==2,led=t[0]>>3;
   if(s==T&&led!=T&&!ami)return m.bat(c,b)?`Plus de ${C[led]} : on coupe pour prendre le pli.`:"Obligé de mettre un atout, même s'il ne gagne pas.";
   if(!compte)return "";
   if(ami){
-    if(s!=led&&s!=T&&main&(255<<T*8))return "Pas besoin de couper : le partenaire tient déjà le pli.";
+    if(s!=led&&s!=T&&T<4&&main&(255<<T*8))return "Pas besoin de couper : le partenaire tient déjà le pli.";
     if(P(c)>=4)return t.length==3?"Dernier à jouer et le partenaire gagne : c'est le moment de lui donner des points.":"Le partenaire a de bonnes chances de garder le pli : on y ajoute des points.";
     return t.length<3&&cartes.some(x=>P(x)>=4)?"Le pli n'est pas encore sûr pour le partenaire : on évite d'y risquer des points.":"";
   }
@@ -2331,8 +2362,8 @@ async function annoncer(){
   const evaluer=async(q,T)=>{
     const info=ann.filter(a=>a.q!=q&&a.ouvre),cle=q+" "+T+JSON.stringify(info);
     if(!cache[cle]){
-      const D=Array.from({length:ech(32,48)},()=>donneCoinche(mains[q],q,info));
-      const W=await calculer(D.map(m=>({T,g:m.map(x=>masque(x,T)),l:(donneur+1)&3})),moi,k=>el.querySelector("#etat").textContent=`${N[q]} évalue son jeu à ${C[T]} (${k}/${ech(32,48)})`);
+      const D=Array.from({length:ech(32,48,typeof T=="number"?T:0)},()=>donneCoinche(mains[q],q,info));
+      const W=await calculer(D.map(m=>({T,g:m.map(x=>masque(x,T)),l:(donneur+1)&3})),moi,k=>el.querySelector("#etat").textContent=`${N[q]} évalue son jeu à ${C[T]} (${k}/${ech(32,48,typeof T=="number"?T:0)})`);
       if(!W)return null;
       cache[cle]=D.map((m,i)=>resume(m,T,q,W[i]))}
     return cache[cle];
@@ -2351,7 +2382,7 @@ async function annoncer(){
       }
     }
     let choix=null;
-    for(const T of [0,1,2,3]){
+    for(const T of [0,1,2,3,4,5]){
       const soutien=ann.some(a=>a.q==((p+2)&3)&&a.T==T);
       if(!jeuCoinche(mains[p],T,soutien))continue;
       const R=await evaluer(p,T);if(!R)return;
@@ -2363,13 +2394,13 @@ async function annoncer(){
     p=(p+1)&3;
   }
   if(best){preneur=best.q;atout=best.T;contrat=best.n}
-  avis=`<div class="cb-bloc"><h3>${best?`${N[best.q]} : ${lib(best.n)} à ${C[best.T]}${fois==4?" surcoinché":fois==2?" coinché":""}`:"Tout le monde passe"}</h3><ul>${log.join("")}</ul>${best?"":'<button data-c="suivante" class="on">➡ Passer à la donne suivante</button>'}<small>Chacun n'utilise que ses 8 cartes et les annonces entendues. Il annonce ce qu'il réussit dans 70 % de ${ech(32,48)} donnes imaginées.</small></div>`;
+  avis=`<div class="cb-bloc"><h3>${best?`${N[best.q]} : ${lib(best.n)} à ${C[best.T]}${fois==4?" surcoinché":fois==2?" coinché":""}`:"Tout le monde passe"}</h3><ul>${log.join("")}</ul>${best?"":'<button data-c="suivante" class="on">➡ Passer à la donne suivante</button>'}<small>Chacun n'utilise que ses 8 cartes et les annonces entendues. Il annonce ce qu'il réussit dans 70 % de ${ech(32,48,typeof T=="number"?T:0)} donnes imaginées.</small></div>`;
   dessin();
 }
 async function simuler(){
   const T=atout,m=moteur(T),h=mains.map(x=>masque(x,T)),moi=++essai,interdit=[0,0,0,0];
   const connue=mode=="belote"?{q:preneur,c:vers(donne,T)}:null,
-  titre=mode=="coinche"?` · ${contrat==250?"capot":contrat}${fois==4?" surcoinché":fois==2?" coinché":""}`:"";
+  titre=(mode=="coinche"?` · ${contrat==250?"capot":contrat}`:"")+(fois==4?" surcoinché":fois==2?" coinché":"");
   let l=(donneur+1)&3,f=0,pts=[0,0],out="",z=10;
   enPause=false;const joues=[0,0,0,0];
   el.innerHTML=`<div class="cb-tete"><button data-c="retour">← Retour aux cartes</button><h3>${N[preneur]} à ${C[T]}${titre}</h3><button data-c="pause">⏸ Mettre en pause</button></div>
@@ -2386,8 +2417,8 @@ async function simuler(){
     const cartes=m.coups(h,t,p),inconnues=(h[0]|h[1]|h[2]|h[3])&~h[p],nb=[0,0,0,0];
     // nombre de cartes de chacun (public)
     h.forEach((x,q)=>nb[q]=(x>>>0).toString(2).replace(/0/g,"").length);
-    const max=cartes.length<2?0:n==1?ech(36,60):n==2?ech(48,80):ech(60,100),W=[],
-    probable=g=>{const x=(g[preneur]|joues[preneur])&(255<<T*8);let v=x,k=0;while(v){v&=v-1;k++}return k>=3&&x&(3<<T*8+6)};
+    const max=cartes.length<2?0:n==1?ech(36,60,typeof T=="number"?T:0):n==2?ech(48,80,typeof T=="number"?T:0):ech(60,100,typeof T=="number"?T:0),W=[],
+    probable=g=>{if(T>3)return true;const x=(g[preneur]|joues[preneur])&(255<<T*8);let v=x,k=0;while(v){v&=v-1;k++}return k>=3&&x&(3<<T*8+6)};
     while(W.length<max){
       const lot=Array.from({length:Math.min(12,max-W.length)},()=>{let g,k=0;
         do g=imaginer(h[p],p,inconnues,nb,interdit,connue);while(p!=preneur&&!probable(g)&&++k<30&&Math.random()<.9);
@@ -2395,7 +2426,7 @@ async function simuler(){
       const r=await calculer(lot,moi,k=>{etat=`Pli ${n} : ${N[p]} réfléchit (${W.length+k}/${max})`;if(attente)q("#etat").textContent=etat});
       if(!r)return null;
       W.push(...r.map((v,k)=>v.map(x=>valeurDonne(pts[0]+x,lot[k].g,joues,enjeu))));
-      if(W.length>=ech(24,36)){
+      if(W.length>=ech(24,36,typeof T=="number"?T:0)){
         const signe=p&1?-1:1,som=cartes.map((c,j)=>signe*W.reduce((a,v)=>a+v[j],0)),b=som.indexOf(Math.max(...som));
         if(cartes.every((c,j)=>{if(j==b)return true;const d=W.map(v=>signe*(v[b]-v[j])),mo=d.reduce((a,x)=>a+x,0)/d.length,
           e=2*Math.sqrt(d.reduce((a,x)=>a+(x-mo)**2,0)/d.length/d.length);return mo>e||mo+e<1.5}))break}
@@ -2414,7 +2445,7 @@ async function simuler(){
       attente=false;etat="";q("#etat").textContent="";
       const{cartes,inconnues,W}=reflexion,total=cartes.map(()=>0);
       W.forEach(v=>v.forEach((x,j)=>total[j]+=x));const N_=W.length;
-      const moy=total.map(x=>signe*x/(N_||1)),best=Math.max(...moy),i0=moy.indexOf(best),as=!t.length&&cartes[i0]>>3!=T&&(cartes[i0]&7)==6?cartes.indexOf(cartes[i0]+1):-1,ouvreAs=as>=0&&best-moy[as]<1.5,c=cartes[ouvreAs?as:i0],pire=Math.min(...moy),w=t.length?m.maitre(t):-1;
+      const moy=total.map(x=>signe*x/(N_||1)),best=Math.max(...moy),i0=moy.indexOf(best),as=!t.length&&T!=5&&cartes[i0]>>3!=T&&(cartes[i0]&7)==6?cartes.indexOf(cartes[i0]+1):-1,ouvreAs=as>=0&&best-moy[as]<1.5,c=cartes[ouvreAs?as:i0],pire=Math.min(...moy),w=t.length?m.maitre(t):-1;
       let quoi;
       if(!t.length)quoi=c>>3==T?"ouvre à l'atout":inconnues&m.plus(c)?"ouvre":"ouvre avec la carte maîtresse";
       else if(m.bat(c,t[w]))quoi=c>>3==T&&t[0]>>3!=T?"coupe":"prend la main";
@@ -2422,7 +2453,7 @@ async function simuler(){
       else quoi=c>>3==t[0]>>3?"fournit":"se défausse";
       const note=cartes.length==1?"pas vraiment le choix":best-pire<2?"les autres choix se valent":`à éviter : ${nom(depuis(cartes[moy.indexOf(pire)],T))} (environ −${Math.round(best-pire)} pts en moyenne)`;
       let tip=astuce(m,T,h[p],t,p,c,inconnues,preneur,cartes.length>1&&best-pire>=2,cartes);
-      if(belote(mains,T)==p&&c>>3==T&&(c&7)>1&&(c&7)<4)tip="Belote / rebelote : annoncer le Roi et la Dame d'atout rapporte 20 pts. "+tip;
+      if((c>>3==T||T==5)&&mains[p].includes((c>>3)*8+5)&&mains[p].includes((c>>3)*8+6)&&(c&7)>1&&(c&7)<4)tip="Belote / rebelote : annoncer le Roi et la Dame d'atout rapporte 20 pts. "+tip;
       if(ouvreAs)tip="Avec l'As et le 10, mieux vaut ouvrir de l'As : le partenaire sait que tu l'as, et le 10 devient maître.";
       const ligne=`<p>${N[p]} : ${carte(depuis(c,T))} ${quoi}<small>${note}</small>${tip?`<small class="cb-tip">💡 ${tip}</small>`:""}</p>`;out+=ligne;
       deduire(m,T,t,p,c,interdit);h[p]^=1<<c;joues[p]|=1<<c;t.push(c);
@@ -2446,7 +2477,8 @@ async function simuler(){
   }
   const v=f==1?252:f==2?-90:pts[0],r=score(mains,T,preneur,v);
   if(mode=="coinche"){const a=preneur&1;r.ok=contrat==250?f==1<<a:r.s[a]>=contrat&&r.s[a]>r.s[1-a]}
-  out=`<div class="cb-bloc"><h3>${N[preneur]} à ${C[T]}${titre} : contrat ${r.ok?"réussi":"chuté"}</h3><p>${N[0]} + ${N[2]} : ${r.s[0]}<br>${N[1]} + ${N[3]} : ${r.s[1]}</p><small>Points des cartes avec 10 de der, belote et capot inclus.</small></div>`;
+  const M=marque(r,f,preneur,mode=="coinche",contrat,fois);
+  out=`<div class="cb-bloc"><h3>${N[preneur]} à ${C[T]}${titre} : contrat ${r.ok?"réussi":"chuté"}</h3><p><b>Score marqué</b><br>${N[0]} + ${N[2]} : ${M[0]}<br>${N[1]} + ${N[3]} : ${M[1]}</p><small>Points faits aux cartes : ${r.s[0]} contre ${r.s[1]} (10 de der et belote compris).</small></div>`;
   q("#etat").innerHTML="";q("#coup").innerHTML=out;
 }
 el.onclick=e=>{
@@ -2464,6 +2496,7 @@ el.onclick=e=>{
   if(a=="donneur"){donneur=v;avis=""}
   if(a=="mode"){mode=v?"coinche":"belote";zero();preneur=atout=undefined}
   if(a=="contrat")contrat=v;
+  if(a=="fois")fois=v;
   if(a=="contrat"||a=="atout"||a=="preneur")fois=1;
   if(a=="cible")cible=v;
   if(a=="preneur")preneur=v;
@@ -2486,4 +2519,25 @@ el.onclick=e=>{
 document.addEventListener("click",e=>{if(e.target.closest('[data-a="coach"]')){e.stopPropagation();e.preventDefault();el.hidden=false;dessin()}},true);
 })();
 </script>
+<style>
+:root[data-skin="lanternes"]{--fond:#100a2a;--fond-img:linear-gradient(#0b0724,#2a1550 60%,#6b2a4a);--carte:#1c1240e0;--nav:#140c30;--bouton:#2c1d58;--trait:#8a5a7c;--fg:#fff3e0;--soft:#d8bfd8;--accent:#ffa53b;--encre:#2a1200;--titre:#ffcf7a;--orbite:#ffa53b}
+.th[data-v="lanternes"] i{background:radial-gradient(#ffd27a,#ff7a1a 55%,#2a1550)}
+:root[data-skin="vitrail"]{--fond:#140a1e;--fond-img:repeating-conic-gradient(from 8deg at 50% 0,#3a1152 0 14deg,#0e2a5c 0 28deg,#5c1230 0 42deg);--carte:#160b22ee;--nav:#12081c;--bouton:#2b1440;--trait:#d9a93a;--fg:#fff8ea;--soft:#e3cfa9;--accent:#ffce4a;--encre:#231500;--titre:#ffe08a;--orbite:#ffce4a}
+.th[data-v="vitrail"] i{background:conic-gradient(#c0264b,#f2b233,#2456c9,#7a2fa8,#c0264b)}
+:root[data-skin="volcan"]{--fond:#120605;--fond-img:radial-gradient(ellipse 120% 60% at 50% 105%,#ff5a0a 0,#8a1c06 30%,#1a0705 70%);--carte:#1f0b08e6;--nav:#160706;--bouton:#34120c;--trait:#a3421c;--fg:#fff0e6;--soft:#e8b9a0;--accent:#ff7b1c;--encre:#1f0800;--titre:#ffb066;--orbite:#ff7b1c}
+.th[data-v="volcan"] i{background:linear-gradient(#1a0705 45%,#ff5a0a)}
+:root[data-skin="plan"]{--fond:#0d3b73;--fond-img:repeating-linear-gradient(0deg,#ffffff14 0 1px,#0000 1px 28px),repeating-linear-gradient(90deg,#ffffff14 0 1px,#0000 1px 28px),linear-gradient(#10468a,#0a2c58);--carte:#0c3568ee;--nav:#092b56;--bouton:#13498c;--trait:#cfe4ff;--fg:#f4f9ff;--soft:#bfd8f7;--accent:#ffffff;--encre:#0a2c58;--titre:#ffffff;--orbite:#cfe4ff;--disp:'Courier New',monospace}
+.th[data-v="plan"] i{background:repeating-linear-gradient(45deg,#10468a 0 6px,#cfe4ff 6px 8px)}
+@keyframes dk-monte{0%{translate:0 40vh;opacity:0}25%,70%{opacity:.9}100%{translate:18px -55vh;opacity:0}}
+@keyframes dk-lueur{0%,100%{opacity:.25}50%{opacity:1}}
+.dk-signe::after{content:var(--x);font-style:normal}
+/* boutons qui remplissent mieux l'écran */
+.chip{min-height:58px;font-size:1.05rem}
+.go{width:100%;min-height:66px;font-size:1.2rem}
+.raccourcis{gap:12px}
+.raccourcis .row{min-height:120px;font-size:1.1rem}
+.raccourcis .ico{width:38px;height:38px}
+@media (min-width:700px){main{max-width:min(1180px,96vw)}.chip{min-height:66px}.raccourcis{grid-template-columns:repeat(5,1fr)}.raccourcis .row:nth-child(5){grid-column:auto}.themes{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+@media (max-width:699px){nav button{min-height:58px}}
+</style>
 </body></html>
