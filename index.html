@@ -1993,7 +1993,19 @@ function deduire(m,T,t,p,c,interdit){
   if(c>>3!=s){interdit[p]|=couleur(s);if(s!=T&&t.length-w!=2){if(c>>3!=T)interdit[p]|=couleur(T);else if(b>>3==T&&c<b)interdit[p]|=m.plus(b)}}
   else if(s==T&&c<b)interdit[p]|=m.plus(b);
 }
-if(typeof document=="undefined"){module.exports={moteur,masque,score,imaginer,deduire};return}
+// prudence d'un joueur : ses 5 cartes + la retourne, rien d'autre
+function jeuSuffisant(main,ret,T){
+  const jeu=[...main,ret],atouts=jeu.filter(c=>c>>3==T).map(c=>c&7),n=atouts.length,as=jeu.filter(c=>c>>3!=T&&(c&7)==7).length,
+  // « le jeu suit » : les As, plus les 10 accompagnés de leur As
+  fort=as+jeu.filter(c=>c>>3!=T&&(c&7)==3&&jeu.includes(c+4)).length;
+  return n>=1&&(fort>=4||fort>=3&&(atouts.includes(4)||atouts.includes(2)))||n>=4||atouts.includes(4)&&(n>=3||n==2&&as>=2)||atouts.includes(2)&&n>=3&&as>=1;
+}
+function donneImaginee(main,ret,p){
+  const reste=[...Array(32).keys()].filter(c=>c!==ret&&!main.includes(c));
+  for(let i=reste.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[reste[i],reste[j]]=[reste[j],reste[i]]}
+  return [0,1,2,3].map(i=>i==p?[...main,ret,...reste.splice(0,2)]:reste.splice(0,8));
+}
+if(typeof document=="undefined"){module.exports={jeuSuffisant,donneImaginee,moteur,masque,score,imaginer,deduire};return}
 
 let donne,mains,ret,cible,phase,preneur,atout,donneur=3,avis="",sortie="",essai=0;
 const el=document.createElement("div");el.id="coach";el.hidden=true;
@@ -2044,12 +2056,11 @@ let enPause=false;
 const CENTRE=[[50,62],[38,50],[50,38],[62,50]],PILE=[[89,91],[11,9]],
 XY=(p,k,n)=>{const e=(k-(n-1)/2)*8;return p==0?[50+e,90]:p==2?[50+e,10]:[p==1?9:91,50+e*.8]},
 face=(c,attr,x,y)=>`<div class="cb-c ${col(c)}" ${attr} style="left:${x}%;top:${y}%"><div><span>${F[c&7]}<br>${C[c>>3]}</span><i>${C[c>>3]}</i></div><div class="cb-dos"></div></div>`,
-siege=(i,texte,attr="",on)=>{const [x,y]=i<4?[[50,76],[23,50],[50,24],[77,50]][i]:[50,37];return `<button class="cb-s${on?" on":""}" ${attr} style="left:${x}%;top:${y}%;max-width:${i%2?17:40}cqw">${texte}</button>`};
+siege=(i,texte,attr="",on)=>{const [x,y]=i<4?[[50,76],[24,50],[50,24],[76,50]][i]:[50,37];return `<button class="cb-s${on?" on":""}" ${attr} style="left:${x}%;top:${y}%;max-width:${i%2?17:40}cqw">${texte}</button>`};
 async function tester(p,T,n,moi){
   let ok=0,tot=0;
   for(let k=0;k<n;k++){
-    const reste=[...Array(32).keys()].filter(c=>c!==ret&&!mains[p].includes(c)).sort(()=>Math.random()-.5);
-    const m=mains.map((x,i)=>i==p?[...x,ret,...reste.splice(0,2)]:[...x,...reste.splice(0,3)]);
+    const m=donneImaginee(mains[p],ret,p);
     const v=moteur(T).val(m.map(x=>masque(x,T)),[],(donneur+1)&3,0,-999,999),r=score(m,T,p,v);
     ok+=r.ok;tot+=r.s[p&1];
     el.querySelector("#etat").textContent=`Calcul en cours… ${N[p]} à ${C[T]} (${k+1}/${n})`;
@@ -2060,20 +2071,21 @@ async function tester(p,T,n,moi){
 async function conseil(){
   const moi=++essai,ordre=[1,2,3,4].map(i=>(donneur+i)&3),R=ret>>3;
   avis=`<p id="etat">Calcul en cours…</p>`;dessin();
-  const ligne=r=>`<li>${N[r.p]} à ${C[r.T]} : réussit ${r.ok} % (environ ${r.moy} pts)</li>`;
+  const ligne=r=>`<li>${N[r.p]} à ${C[r.T]} : réussit ${r.ok} % (environ ${r.moy} pts)</li>`,passe=p=>`<li>${N[p]} : passe (pas assez de jeu)</li>`;
   let tous=[],choix;
   for(const tour of [1,2]){
     const res=[];
     for(const p of ordre){
       const force=s=>mains[p].reduce((x,c)=>x+(c>>3==s?V[1][TR.indexOf(F[c&7])]+8:(c&7)==7?7:0),0);
-      const T=tour==1?R:[0,1,2,3].filter(s=>s!=R).sort((a,b)=>force(b)-force(a))[0];
-      const r=await tester(p,T,24,moi);if(!r)return;res.push(r);if(r.ok>=60){choix=r;break}
+      const T=(tour==1?[R]:[0,1,2,3].filter(s=>s!=R).sort((a,b)=>force(b)-force(a))).find(s=>jeuSuffisant(mains[p],ret,s));
+      if(T===undefined){res.push({p});continue}
+      const r=await tester(p,T,32,moi);if(!r)return;res.push(r);if(r.ok>=60){choix=r;break}
     }
-    tous.push(`<p>Tour ${tour}</p><ul>${res.map(ligne).join("")}</ul>`);
+    tous.push(`<p>Tour ${tour}</p><ul>${res.map(r=>r.ok===undefined?passe(r.p):ligne(r)).join("")}</ul>`);
     if(choix)break;
   }
   if(choix){preneur=choix.p;atout=choix.T}
-  avis=`<div class="cb-bloc"><h3>${choix?N[choix.p]+" doit prendre à "+C[choix.T]:"Tout le monde devrait passer"}</h3>${tous.join("")}${choix?"":'<button data-c="suivante" class="on">Donne suivante →</button>'}<small>Chacun décide avec ses 5 cartes et la retourne seulement, dans l'ordre du tour (24 donnes imaginées). Conseil de prendre à partir de 60 % de réussite.</small></div>`;
+  avis=`<div class="cb-bloc"><h3>${choix?N[choix.p]+" doit prendre à "+C[choix.T]:"Tout le monde devrait passer"}</h3>${tous.join("")}${choix?"":'<button data-c="suivante" class="on">Donne suivante →</button>'}<small>Chacun décide avec ses 5 cartes et la retourne seulement, dans l'ordre du tour (32 donnes imaginées). Conseil de prendre à partir de 60 % de réussite.</small></div>`;
   dessin();
 }
 function astuce(m,T,main,t,p,c,inc,preneur,compte,cartes){
