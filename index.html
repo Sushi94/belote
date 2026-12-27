@@ -2436,11 +2436,11 @@ function legales(m,T,main,t){
 }
 // nouvelle donne cachée : tu ne vois que ton jeu
 async function aToi(){
-  const moi=++essai,coinche=mode=="coinche";let infos="";
+  const coinche=mode=="coinche";let infos="",moi;
   const demander=(titre,boutons)=>new Promise(res=>{choisir=res;
     el.innerHTML=`<div class="cb-tete"><button data-c="retour">← Retour</button><h3>À toi de jouer</h3></div>${infos}<p><b>Tes cartes</b></p><p style="font-size:1.6rem;line-height:2">${[...mains[0]].sort((x,y)=>x-y).map(carte).join(" ")}</p>${!coinche&&ret>=0?`<p style="font-size:1.4rem">Retourne : ${carte(ret)}</p>`:""}<p class="cb-titre">${titre}</p><div class="cb-ligne cb-choix">${boutons.map(([v,l])=>`<button data-c="joue" data-v="${v}">${l}</button>`).join("")}</div>`;el.scrollTop=0});
   for(;;){
-    zero();cachee=true;
+    zero();moi=essai;cachee=true;
     const d=[...Array(32).keys()].sort(()=>Math.random()-.5),R=d[20]>>3;
     if(coinche)mains=[0,1,2,3].map(i=>d.slice(i*8,i*8+8));
     else{mains=[0,1,2,3].map(i=>d.slice(i*5,i*5+5));ret=d[20]}
