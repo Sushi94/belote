@@ -518,6 +518,71 @@ label.chip.fichier{display:grid;place-items:center;cursor:pointer;text-align:cen
 .th[data-v="bal"] i{background:radial-gradient(ellipse 7px 13px at 50% 36%,#fff3c4 0 45%,#ffb84d 70%,#0000 100%),radial-gradient(circle at 50% 38%,#ffb84d55 0 18px,#0000 26px),linear-gradient(#efe3d3,#efe3d3) 50% 100%/10px 46% no-repeat,radial-gradient(ellipse at 50% 30%,#4a1c70,#0c0414)}
 /* 14 thèmes : trois par ligne sur tablette pour que les réglages restent courts */
 @media (min-width:700px){.themes{grid-template-columns:repeat(3,minmax(0,1fr))}.th i{height:56px}}
+/* ——— Les boutons importants : un contour de couleur propre à chaque thème ——— */
+:root,:root[data-skin="espace"]{--contour:#7fd8ff}
+:root[data-skin="casino"]{--contour:#fff6d6}
+:root[data-skin="abysses"]{--contour:#ffd166}
+:root[data-skin="sakura"]{--contour:#d99a1e}
+:root[data-skin="neon"]{--contour:#3df2ff}
+:root[data-skin="ski"]{--contour:#0c2340}
+:root[data-skin="noel"]{--contour:#fff}
+:root[data-skin="baroque"]{--contour:#f2d999}
+:root[data-skin="coeur"]{--contour:#fff}
+:root[data-skin="basket"]{--contour:#fff}
+:root[data-skin="gouter"]{--contour:#7a3fd0}
+:root[data-skin="vampire"]{--contour:#f0eaf0}
+:root[data-skin="recre"]{--contour:#0e93a5}
+:root[data-skin="bal"]{--contour:#ff6f9f}
+:root[data-skin] body:not(.correction) #app .go{box-shadow:0 0 0 2px var(--fond),0 0 0 5px var(--contour),0 8px 24px -2px var(--contour)}
+:root[data-skin] body:not(.correction) #app .row.tuile{border:2.500px solid var(--contour);box-shadow:0 6px 18px -8px var(--contour)}
+.go.pret{animation:pret 1.4s ease-in-out infinite}
+@keyframes pret{50%{box-shadow:0 0 0 2px var(--fond),0 0 0 8px var(--contour),0 8px 32px 4px var(--contour)}}
+.go:disabled{animation:none}
+
+/* Menu principal : en haut, à part, couleurs inversées */
+.barre{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;margin:0 0 10px}
+.barre p{margin:0;grid-column:2}
+.maison{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:99px;border:0;background:var(--fg);color:var(--fond);font-weight:800;box-shadow:0 4px 10px -4px #000a}
+.maison svg{width:20px;height:20px}
+
+/* Passer : pointillés, on saute son tour. Fausse donne : alerte rouge. */
+.coups{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.coups button,.cam{display:flex;align-items:center;gap:9px;min-height:60px;text-align:left;line-height:1.2;font-weight:800}
+.coups small,.cam small{display:block;font-weight:600;font-size:.76rem;opacity:.85}
+.coups b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:1.25rem;line-height:1}
+.passe{padding:8px 10px;border-radius:99px;border:2.500px dashed var(--orbite);background:var(--carte);color:var(--fg)}
+.passe b{background:var(--orbite);color:var(--fond);padding-bottom:3px}
+.faute{padding:8px 10px;border-radius:8px;border:2.500px solid #e8344f;background:#3a0b12;color:#fff}
+.faute b{background:#ffcc33;color:#3a0b12;border-radius:8px}
+.faute.sur{background:#d91f45;border-color:#fff}
+@media (max-width:400px){.coups{gap:8px}.coups button{font-size:.86rem;gap:6px}.coups b{width:24px;height:24px;font-size:1rem}}
+
+/* Caméra : un écran noir avec les coins d’un viseur */
+.cam{width:100%;justify-content:center;margin:2px 0 12px;padding:10px 16px;border:0;border-radius:6px;color:#fff;
+  --v:var(--contour);background:linear-gradient(var(--v) 0 0) 0 0/20px 4px,linear-gradient(var(--v) 0 0) 0 0/4px 20px,linear-gradient(var(--v) 0 0) 100% 0/20px 4px,linear-gradient(var(--v) 0 0) 100% 0/4px 20px,linear-gradient(var(--v) 0 0) 0 100%/20px 4px,linear-gradient(var(--v) 0 0) 0 100%/4px 20px,linear-gradient(var(--v) 0 0) 100% 100%/20px 4px,linear-gradient(var(--v) 0 0) 100% 100%/4px 20px,#111118;background-repeat:no-repeat;box-shadow:0 6px 16px -8px #000c}
+:root:is([data-skin="ski"],[data-skin="gouter"],[data-skin="recre"]) .cam{--v:#ffd166}
+.cam .ico{flex:none;width:38px;height:38px;padding:7px;border-radius:50%;background:#e8344f;color:#fff;animation:vise 2s ease-in-out infinite}
+@keyframes vise{50%{box-shadow:0 0 0 6px #e8344f44}}
+
+/* Belote : la couleur grisée s’illumine quand on la coche */
+.belotes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.belotes.quatre{grid-template-columns:1fr}
+.belotes>div{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 6px;border-radius:12px;background:var(--carte);border:2px solid var(--tc)}
+.belotes span{font-weight:800;font-size:.9rem}
+.belotes p{display:flex;justify-content:center;gap:8px;margin:0}
+.belotes.quatre>div{flex-direction:row;justify-content:space-between;gap:6px;padding:8px 10px}
+.bel{width:54px;height:54px;flex:none;border-radius:12px;border:2px solid #8a8a93;background:#c9c9cf;color:#7d7d86;font:400 2rem/1 serif;opacity:.55;transition:transform .15s}
+.bel.on{opacity:1;background:#fff;color:#15121f;border:3px solid var(--or);box-shadow:0 0 0 3px #f5b64266,0 0 18px 4px #ffd35c;animation:allume .45s ease-out;text-shadow:0 0 8px #ffd35c}
+.bel.on.rg{color:#d01f4e}
+@keyframes allume{0%{scale:.7}60%{scale:1.18}100%{scale:1}}
+@media (max-width:400px){.belotes.quatre .bel{width:44px;height:44px;font-size:1.6rem}.belotes.quatre span{font-size:.78rem}.belotes.quatre p{gap:6px}}
+
+/* Mélange et revanche */
+.melange{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px auto 0;min-height:42px;padding:8px 18px;border-radius:99px;border:2px solid var(--contour);background:var(--carte);color:var(--fg);font-weight:800}
+.melange svg{width:20px;height:20px}
+.relance{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:7px 0 6px}
+.relance .melange{margin:0}
+.rejouer{flex:1;min-width:190px;min-height:44px;padding:8px 14px;border-radius:99px;border:0;background:var(--accent);color:var(--encre);font-weight:800;box-shadow:0 0 0 2px var(--fond),0 0 0 4px var(--contour)}
 
 /* Menu principal */
 #app.menu,#app.regles{display:block;max-width:560px;margin-left:auto;margin-right:auto}
@@ -824,7 +889,7 @@ const DEF={n:4,names:["","","","","",""],target:300,dedans:true,ann:false,coi:fa
 // (avant le menu, la coinche était une simple option : on en déduit le jeu)
 const complet=c=>({...DEF,...c,jeu:(c&&c.jeu)||(c&&c.coi&&c.compte!=="double"?"coinche":"belote"),buts:{...DEF.buts,...(c&&c.buts)},names:[...((c&&c.names)||DEF.names)],vals:{...DEF.vals,...(c&&c.vals)}});
 let cfg=complet(),G=null,U=[],tab="jeu",ask="",mode="coul",home=false,H=[],vu_h=null,peek=null,F;
-const blank=()=>F={taker:null,atout:null,side:0,pts:"",capot:null,bel:[0,0],ct:null,co:1,an:{side:null,n:[0,0,0,0,0,0]}};blank();
+const blank=()=>F={taker:null,atout:null,side:0,pts:"",capot:null,bel:[0,0],bs:{},ct:null,co:1,an:{side:null,n:[0,0,0,0,0,0]}};blank();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v){cfg=complet(v.cfg);G=v.G;U=v.U;home=!!v.home;H=v.H||[];if(v.F)F={...blank(),...v.F}}}catch(e){}
 // À l’ouverture : toujours le menu, la partie en cours attend (saisie comprise)
 if(G){if(!home){G.cfg=JSON.parse(JSON.stringify(cfg));G.enSaisie=true}home=true}
@@ -993,7 +1058,7 @@ function setup(){
 function places(){
   const o=order(0),out=teams(0)[2],pos=["haut","droite","bas","gauche"];
   const champ=(p,l)=>`<input data-n="${p}" value="${esc(cfg.names[p]||"")}" placeholder="Prénom" aria-label="${l}" autocomplete="off" autocapitalize="words" spellcheck="false">`;
-  return`<h3>Qui s’assoit où ?</h3><p>Écrivez chaque prénom à sa place. Même couleur = même équipe, face à face.</p><div class="table choix">${scene()}${o.map((p,k)=>`<div class="seat ${pos[k]} t${k%2}">${k?"":"<em>✦ 1er donneur</em>"}<span class="eq">${SUIT[k%2]} ${EQ[k%2]}</span>${champ(p,`${EQ[k%2]}, place ${pos[k]}`)}</div>`).join("")}<div class="mid"><i>↻</i>sens de<br>la donne</div></div>${out.length?`<h3>☾ Au repos à la 1re partie</h3><div class="chips two">${out.map(p=>`<div>${champ(p,"Au repos")}</div>`).join("")}</div><p>Aux parties suivantes, les équipes changent toutes seules.</p>`:""}<div class="joueurs-btns">${cfg.n<20?'<button class="pill" data-a="n" data-v="'+(cfg.n+1)+'">＋ Ajouter un joueur</button>':""}${cfg.n>4?'<button class="pill" data-a="n" data-v="'+(cfg.n-1)+'">− Retirer un joueur</button>':""}</div>`;
+  return`<h3>Qui s’assoit où ?</h3><p>Écrivez chaque prénom à sa place. Même couleur = même équipe, face à face.</p><div class="table choix">${scene()}${o.map((p,k)=>`<div class="seat ${pos[k]} t${k%2}">${k?"":"<em>✦ 1er donneur</em>"}<span class="eq">${SUIT[k%2]} ${EQ[k%2]}</span>${champ(p,`${EQ[k%2]}, place ${pos[k]}`)}</div>`).join("")}<div class="mid"><i>↻</i>sens de<br>la donne</div></div>${out.length?`<h3>☾ Au repos à la 1re partie</h3><div class="chips two">${out.map(p=>`<div>${champ(p,"Au repos")}</div>`).join("")}</div><p>Aux parties suivantes, les équipes changent toutes seules.</p>`:""}${boutonMelange("Mélanger les équipes")}<div class="joueurs-btns">${cfg.n<20?'<button class="pill" data-a="n" data-v="'+(cfg.n+1)+'">＋ Ajouter un joueur</button>':""}${cfg.n>4?'<button class="pill" data-a="n" data-v="'+(cfg.n-1)+'">− Retirer un joueur</button>':""}</div>`;
 }
 // Contrat et coinche, seulement si l’option est activée
 const ti=i=>`${SUIT[i]} ${EQ[i]}`,team=(a,v,i,l,on)=>chip(a,v,l,on).replace('class="chip',`class="chip t${i}`);
@@ -1015,17 +1080,129 @@ function saisieAnnonces(){
   const a=F.an;
   return`<h3>Annonces</h3><div class="chips">${chip("as","","Aucune",a.side===null)}${[0,1].map(i=>chip("as",i,`${SUIT[i]} ${EQ[i]}`,a.side===i).replace('class="chip',`class="chip t${i}`)).join("")}</div>${a.side===null?"":VN.map(([k,l],i)=>`<div class="step2"><span>${l} <small>${cfg.vals[k]}</small></span>${chip("am",i,"−")}<b>${a.n[i]}</b>${chip("ap",i,"+")}</div>`).join("")}`;
 }
+// ——— Barre du haut : retour au menu, à l’écart des boutons de jeu ———
+const MAISON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 10v10h5v-6h3v6h5V10" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const barreJeu=()=>`<div class="barre">${F.edit===undefined?`<button class="maison" data-a="stop" aria-label="Menu principal (la partie est gardée)">${MAISON}<span>Menu</span></button>`:"<i></i>"}<p>${NOMJEU[cfg.jeu]} : ${G.belle?"la belle":"partie "+(G.m+1)} en ${but()}</p></div>`;
+// ——— Passer / fausse donne ———
+function coups(T,dl){
+  const autre=EQ[1-T[0].includes(dl)?0:1].toLowerCase(),conf=ask==="fausse";
+  const nouveau=!G.donnes.length&&!G.parties.length;
+  return(nouveau?boutonMelange("Mélanger les équipes"):"")
+  +`<div class="coups"><button class="passe" data-a="pass"><b aria-hidden="true">»</b><span>Tout le monde passe<small>Donneur suivant</small></span></button>`
+  +`<button class="faute${conf?" sur":""}" data-a="fausse"><b aria-hidden="true">!</b><span>${conf?"Confirmer ?":"Fausse donne"}<small>+162 ${conf?"pour l’"+autre:"à l’adversaire"}</small></span></button></div>`;
+}
+// ——— Belote-rebelote : une case par couleur, grisée tant qu’elle n’est pas cochée ———
+const NOMCOUL={"♠":"pique","♥":"cœur","♦":"carreau","♣":"trèfle"};
+const couleursBel=()=>F.atout==="TA"?["♠","♥","♦","♣"]:maxBel()&&F.atout?[F.atout]:[];
+// Qui a coché quoi (reconstruit pour les manches saisies avec les anciens boutons + et −)
+function belotes(){
+  const L=couleursBel(),bs=F.bs||{};
+  if([0,1].every(t=>L.filter(c=>bs[c]===t).length===F.bel[t]))return Object.fromEntries(L.filter(c=>c in bs).map(c=>[c,bs[c]]));
+  const r={};let k=0;[0,1].forEach(t=>{for(let i=0;i<F.bel[t]&&k<L.length;i++)r[L[k++]]=t});return r;
+}
+// Une couleur n’a qu’une belote : la cocher pour une équipe la retire à l’autre
+function cocherBelote(t,c){
+  const bs=belotes();if(bs[c]===t)delete bs[c];else bs[c]=t;
+  F.bs=bs;F.bel=[0,1].map(e=>couleursBel().filter(x=>bs[x]===e).length);
+}
+function casesBelote(){
+  const L=couleursBel();if(!L.length)return"";
+  const bs=belotes(),boite=(t,c)=>`<button class="bel${bs[c]===t?" on":""}${c==="♥"||c==="♦"?" rg":""}" data-a="bel" data-v="${t}${c}" aria-pressed="${bs[c]===t}" aria-label="Belote à ${NOMCOUL[c]} pour l’${EQ[t].toLowerCase()}">${c}&#xfe0e;</button>`;
+  return`<h3>Belote-rebelote (+20${L.length>1?" par couleur":""})</h3><div class="belotes${L.length>1?" quatre":""}">${[0,1].map(t=>`<div class="t${t}"><span>${EQ[t]}</span><p>${L.map(c=>boite(t,c)).join("")}</p></div>`).join("")}</div>`;
+}
+// ——— Mélanger les équipes ———
+const boutonMelange=l=>`<button class="melange" data-a="melange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.700 0 2.900-1.100 3.900-2.700M13.600 9.700c1-1.600 2.200-2.700 3.900-2.700H21M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>${l}</button>`;
+const alea=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// À 4, on change forcément les équipes ; au-delà, tout le monde change de place
+function equipesAuHasard(noms){
+  if(noms.length===4){
+    const[A,B,C,D]=noms,[e1,e2]=alea(alea([[[A,B],[C,D]],[[A,D],[B,C]]])[0]);
+    alea(e1);alea(e2);return[e1[0],e2[0],e1[1],e2[1]];
+  }
+  let v;do v=alea([...noms]);while(v.join()===noms.join()&&new Set(noms).size>1);
+  return v;
+}
+function melanger(){
+  equipesAuHasard(Array.from({length:cfg.n},(_,i)=>cfg.names[i]||"")).forEach((x,i)=>cfg.names[i]=x);
+}
+function brasser(){
+  if(!anim)return;
+  document.querySelectorAll(".table .seat").forEach((s,i)=>s.animate&&s.animate([{scale:.3,opacity:0},{scale:1.12,opacity:1,offset:.7},{scale:1,opacity:1}],{duration:420,delay:i*90,fill:"backwards"}));
+}
+// ——— Revanche depuis l’historique ———
+let sur="";
+const reglagesDe=()=>({n:cfg.n,names:cfg.names.slice(0,cfg.n),target:cfg.target,jeu:cfg.jeu,dedans:cfg.dedans,ann:cfg.ann,compte:cfg.compte,arrondi:cfg.arrondi,vals:{...cfg.vals}});
+const sansDefaut=n=>/^Joueur \d+$/.test(n)?"":String(n);
+// Les prénoms dans l’ordre des places, même pour les anciennes parties de l’historique
+const assis=p=>p.cf&&Array.isArray(p.cf.names)&&p.cf.names.length>3?p.cf.names.slice(0,20).map(String):[p.g[0],p.p[0],p.g[1],p.p[1]].map(x=>sansDefaut(x||""));
+const paire=e=>e.map(String).sort().join("|");
+// Où en est la suite de parties : « mene » (1-0), « belle » (1-1) ou terminée
+function suiteDe(tid){
+  const L=tout().filter(p=>p.tid===tid).sort((a,b)=>a.m-b.m);
+  let x={},type="fini";
+  L.forEach(p=>{
+    const g=paire(p.g),q=paire(p.p),autres=Object.keys(x).some(k=>k!==g&&k!==q);
+    if(type==="fini"||autres||(type==="belle"&&!p.b))x={};
+    x[g]=(x[g]||0)+1;
+    type=p.b?"fini":x[g]===1&&x[q]===1?"belle":x[g]>=2?"fini":"mene";
+  });
+  const der=L[L.length-1];
+  if(!der||assis(der).length!==4)type="fini";
+  return{x,type,der};
+}
+const enRoute=tid=>!!G&&G.id===tid&&G.donnes.length>0&&winner0()===null;
+// Gagnant de la partie chargée, même quand on regarde depuis le menu
+function winner0(){const garde=cfg;cfg=home&&G.cfg?G.cfg:cfg;const w=winner();cfg=garde;return w}
+const aPerdre=tid=>!!G&&G.id!==tid&&G.donnes.length>0&&winner0()===null;
+function relance(p){
+  const{type,der}=suiteDe(p.tid);
+  if(!der||der.m!==p.m)return"";
+  const route=enRoute(p.tid);
+  const l=route?"▶ Reprendre la partie en cours":type==="mene"?"Lancer la revanche":type==="belle"?"Jouer la belle":"Rejouer avec les mêmes joueurs";
+  const conf=k=>sur===k+p.tid?"Confirmer ? La partie en cours sera effacée":null;
+  return`<div class="relance"><button class="rejouer" data-a="rev" data-v="${p.tid}">${conf("rev")||l}</button>${route?"":`<button class="melange" data-a="revmix" data-v="${p.tid}">${conf("revmix")||"Autres équipes"}</button>`}</div>`;
+}
+function relancer(tid,melange){
+  const{x,type,der}=suiteDe(tid);if(!der)return;
+  const jouer=()=>{home=false;peek=null;tab="jeu";vu_h=null;ask="";blank();scrollTo(0,0)};
+  // La suite de parties est encore chargée : on continue là où elle en est
+  if(G&&G.id===tid&&!melange){
+    if(G.cfg&&home)cfg=complet(JSON.parse(JSON.stringify(G.cfg)));
+    jouer();
+    const w=winner();
+    if(w!==null){
+      H.push(fiche());const T=teams(G.m),s=total();
+      if(cfg.n===4){const a=apresPartie(w),continuer=a.type==="belle"||a.type==="mene";G.serie=continuer?a.x:[0,0];G.belle=a.type==="belle"}
+      G.parties.push({g:T[w],p:T[1-w],sg:s[w],sp:s[1-w]});G.m++;G.donnes=[];G.lit=0;U=[];
+      const d=G.last??G.dl;G.dl=order(G.m).includes(d)?after(d):firstFrom((d+1)%cfg.n);
+    }else fix();
+    return;
+  }
+  const fin=enCours();if(fin)H.push(fin);
+  const cf=der.cf||{},jeuP=der.j||"belote",noms=assis(der);
+  if(G&&G.cfg&&home)cfg=complet(JSON.parse(JSON.stringify(G.cfg)));
+  const but4=cf.target||(cfg.jeu===jeuP?cfg.target:cfg.buts[jeuP]);
+  cfg=complet({...cfg,...cf,jeu:jeuP,target:Math.max(1,+but4||300),names:[...noms,...cfg.names.slice(noms.length)]});
+  cfg.n=Math.max(4,Math.min(20,noms.length));
+  if(melange){const v=equipesAuHasard(cfg.names.slice(0,cfg.n));v.forEach((n,i)=>cfg.names[i]=n)}
+  const suite=!melange&&type!=="fini";
+  G={id:suite?tid:Date.now(),m:suite?der.m+1:0,lit:0,donnes:[],parties:[],serie:[0,0],belle:suite&&type==="belle"};
+  if(suite)G.serie=[[0,2],[1,3]].map(e=>x[paire(e.map(i=>noms[i]||"Joueur "+(i+1)))]||0);
+  G.dl=firstFrom(0);U=[];
+  jouer();
+  retenir(cfg.names.slice(0,cfg.n));
+}
 function jeu(){
   const T=teams(G.m),s=total(),w=winner(),dl=dealer();
-  const score=`<div class="score">${[0,1].map(i=>`<div class="box tm t${i}"><span class="tn">${SUIT[i]} ${EQ[i]}</span><div class="noms">${noms(T[i])}</div><strong>${s[i]}</strong><div class="bar"><i class="ok" style="flex:none;width:${Math.min(100,s[i]/but()*100)}%"></i></div><small class="reste">${s[i]<but()?`Il manque <b>${but()-s[i]}</b>`:"Total atteint"}</small></div>`).join("")}</div><p>${NOMJEU[cfg.jeu]} : ${G.belle?"la belle":"partie "+(G.m+1)} en ${but()}</p>`;
+  const score=barreJeu()+`<div class="score">${[0,1].map(i=>`<div class="box tm t${i}"><span class="tn">${SUIT[i]} ${EQ[i]}</span><div class="noms">${noms(T[i])}</div><strong>${s[i]}</strong><div class="bar"><i class="ok" style="flex:none;width:${Math.min(100,s[i]/but()*100)}%"></i></div><small class="reste">${s[i]<but()?`Il manque <b>${but()-s[i]}</b>`:"Total atteint"}</small></div>`).join("")}</div>`;
   if(w!==null&&F.edit===undefined)return score+finDePartie(w,T)+manches();
-  return`<div class="g1">`+score+(F.edit===undefined?table(T,dl)+`<button class="pill wide" data-a="pass">Tout le monde passe, donneur suivant</button><button class="pill wide fausse${ask==="fausse"?" sur":""}" data-a="fausse">${ask==="fausse"?`Confirmer : +162 pour l’${EQ[1-T[0].includes(dl)?0:1].toLowerCase()}`:"Fausse donne (+162 à l’adversaire)"}</button>`:"")+`
+  return`<div class="g1">`+score+(F.edit===undefined?table(T,dl)+coups(T,dl):"")+`
 </div><div class="g2"><h3 class="et${F.taker!==null?" fait":""}">Qui prend ?</h3><div class="chips two">${[0,1].map(k=>[0,1].map(i=>team("taker",T[i][k],i,`${SUIT[i]} ${nom(T[i][k])}`,F.taker===T[i][k])).join("")).join("")}</div>
 <h3 class="et${F.atout?" fait":""}">À quoi ?</h3><div class="chips three">${Object.entries(AT).map(([k,l])=>chip("atout",k,l,F.atout===k)).join("")}</div>
 ${enchere()}${finPlis()}</div><div class="g3">
-${F.capot===null&&!(contrats()&&FIXE[F.ct])?`<h3 class="et${F.pts!==""?" fait":""}" id="etp">Points faits (sans ${cfg.ann?"belote ni annonces":"la belote"})</h3><button class="pill wide cam" data-s="open">${ico("cam")} Compter avec la caméra</button><div class="chips two">${[0,1].map(i=>team("side",i,i,ti(i),F.side===i)).join("")}</div><input type="number" inputmode="numeric" id="pts" min="0" max="162" placeholder="0 à 162" value="${F.pts}" aria-label="Points faits">`:""}
-${maxBel()&&F.atout?`<h3>Belote-rebelote (+20 chacune)</h3>${[0,1].map(i=>`<div class="step2"><span>${ti(i)}</span>${chip("bm",i,"−")}<b>${F.bel[i]}</b>${chip("bp",i,"+")}</div>`).join("")}`:""}
-${saisieAnnonces()}<div class="box" id="prev">${preview()}</div><button class="go" data-a="ok">${F.edit===undefined?"Valider la donne":"Enregistrer la correction"}</button>${F.edit===undefined?"":`<p><button class="pill" data-a="annuler">Annuler</button> <button class="pill stop" data-a="suppr">${ask==="suppr"?"Confirmer ?":"Supprimer cette manche"}</button></p>`}</div>`+manches();
+${F.capot===null&&!(contrats()&&FIXE[F.ct])?`<h3 class="et${F.pts!==""?" fait":""}" id="etp">Points faits (sans ${cfg.ann?"belote ni annonces":"la belote"})</h3><button class="cam" data-s="open">${ico("cam")}<span>Compter avec la caméra<small>Posez les cartes une par une</small></span></button><div class="chips two">${[0,1].map(i=>team("side",i,i,ti(i),F.side===i)).join("")}</div><input type="number" inputmode="numeric" id="pts" min="0" max="162" placeholder="0 à 162" value="${F.pts}" aria-label="Points faits">`:""}
+${casesBelote()}
+${saisieAnnonces()}<div class="box" id="prev">${preview()}</div><button class="go${calc()?" pret":""}" data-a="ok">${F.edit===undefined?"Valider la donne":"Enregistrer la correction"}</button>${F.edit===undefined?"":`<p><button class="pill" data-a="annuler">Annuler</button> <button class="pill stop" data-a="suppr">${ask==="suppr"?"Confirmer ?":"Supprimer cette manche"}</button></p>`}</div>`+manches();
 }
 const av=(x,t)=>`<span class="a" style="background:${t===undefined?COL[x]:TC[t]}">${cfg.names[x]?nom(x)[0]:x+1}</span>`;
 // Vue de dessus : la table tourne pour que le donneur soit toujours en haut. Les coéquipiers restent face à face.
@@ -1061,7 +1238,7 @@ const ISSUE={fausse:'<span class="res ko">Fausse donne</span>',ok:'<span class="
 const brut=i=>cfg.names[i]||"Joueur "+(i+1),ln=a=>a.map(esc).join(" et ");
 function fiche(){
   const T=teams(G.m),s=total(),w=winner(),v=T[w].map(brut);
-  return{tid:G.id,m:G.m,j:cfg.jeu,b:!!G.belle,date:Date.now(),g:v,p:T[1-w].map(brut),sg:s[w],sp:s[1-w],d:G.donnes.map(x=>({n:brut(x.t),a:x.a,c:etiquette(x.f),r:issue(x),s:[x.s[w],x.s[1-w]]}))};
+  return{tid:G.id,m:G.m,cf:reglagesDe(),j:cfg.jeu,b:!!G.belle,date:Date.now(),g:v,p:T[1-w].map(brut),sg:s[w],sp:s[1-w],d:G.donnes.map(x=>({n:brut(x.t),a:x.a,c:etiquette(x.f),r:issue(x),s:[x.s[w],x.s[1-w]]}))};
 }
 // Partie gagnée mais pas encore rangée (bouton « Partie suivante » pas touché)
 function enCours(){if(!G)return null;const garde=cfg;cfg=G.cfg&&home?G.cfg:cfg;const f=winner()!==null?fiche():null;cfg=garde;return f}
@@ -1078,7 +1255,7 @@ const filtres=()=>aCoinche()?`<div class="chips three">${[["","Tout"],["belote",
 const choisies=()=>filtre&&aCoinche()?tout().filter(p=>(p.j||"belote")===filtre):tout();
 function hist(){
   const L=choisies();
-  return`<div class="g1">${retour()}<h2>Historique</h2>${filtres()}${L.map((p,i)=>{const o=prises(p.d);return`<button class="row" data-a="voir" data-v="${i}" aria-expanded="${vu_h===i}"><span class="num">${i+1}</span><b>${ico("stats")} ${ln(p.g)}<small>contre ${ln(p.p)} · ${p.j==="coinche"?"coinche · ":""}${p.b?"la belle · ":""}${new Date(p.date).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</small></b><strong>${p.sg}–${p.sp}</strong><span>${vu_h===i?"▲":"▼"}</span></button>`+(vu_h!==i?"":p.d.length?`<div class="box"><b>Qui a pris ?</b>${Object.entries(o).sort((a,b)=>b[1].n-a[1].n).map(([n,x])=>`<div class="lig"><span>${esc(n)}</span><span>${x.n} prise${x.n>1?"s":""} · ${x.ok} gagnée${x.ok>1?"s":""} · ${x.dedans} dedans${x.litige?` · ${x.litige} litige`:""}</span></div>`).join("")}</div><div class="box"><b>Manche par manche</b>${p.d.map((d,k)=>`<div class="lig"><span>${k+1}. ${esc(d.n)} ${d.r==="fausse"?"":d.a==="SA"||d.a==="TA"?AT[d.a]:d.a} ${esc(d.c||"")}</span><span>${d.s[0]}–${d.s[1]} ${ISSUE[d.r]}</span></div>`).join("")}</div>`:'<div class="box">Détail non enregistré pour cette ancienne partie.</div>')}).reverse().join("")||"<p>Aucune partie terminée pour l’instant.</p>"}</div><div class="g2">${H.length?reset("vider","Effacer tout l’historique"):""}</div>`;
+  return`<div class="g1">${retour()}<h2>Historique</h2>${filtres()}${L.map((p,i)=>{const o=prises(p.d);return`<button class="row" data-a="voir" data-v="${i}" aria-expanded="${vu_h===i}"><span class="num">${i+1}</span><b>${ico("stats")} ${ln(p.g)}<small>contre ${ln(p.p)} · ${p.j==="coinche"?"coinche · ":""}${p.b?"la belle · ":""}${new Date(p.date).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</small></b><strong>${p.sg}–${p.sp}</strong><span>${vu_h===i?"▲":"▼"}</span></button>`+relance(p)+(vu_h!==i?"":p.d.length?`<div class="box"><b>Qui a pris ?</b>${Object.entries(o).sort((a,b)=>b[1].n-a[1].n).map(([n,x])=>`<div class="lig"><span>${esc(n)}</span><span>${x.n} prise${x.n>1?"s":""} · ${x.ok} gagnée${x.ok>1?"s":""} · ${x.dedans} dedans${x.litige?` · ${x.litige} litige`:""}</span></div>`).join("")}</div><div class="box"><b>Manche par manche</b>${p.d.map((d,k)=>`<div class="lig"><span>${k+1}. ${esc(d.n)} ${d.r==="fausse"?"":d.a==="SA"||d.a==="TA"?AT[d.a]:d.a} ${esc(d.c||"")}</span><span>${d.s[0]}–${d.s[1]} ${ISSUE[d.r]}</span></div>`).join("")}</div>`:'<div class="box">Détail non enregistré pour cette ancienne partie.</div>')}).reverse().join("")||"<p>Aucune partie terminée pour l’instant.</p>"}</div><div class="g2">${H.length?reset("vider","Effacer tout l’historique"):""}</div>`;
 }
 function stats(){
   const L=choisies();if(!L.length)return'<div class="g1">'+retour()+'<h2>Stats</h2>'+filtres()+'<p>Les statistiques apparaîtront après la première partie terminée.</p></div>';
@@ -1305,14 +1482,14 @@ function draw(){
 }
 function extras(){
   if(!G||home||tab!=="jeu"||F.edit!==undefined)return;
-  document.getElementById("app").insertAdjacentHTML("beforeend",'<div class="act">'+(U.length?'<p><button class="pill" data-a="undo">↩ Annuler la dernière action</button></p>':"")+'<p><button class="pill" data-a="stop">‹ Menu principal (la partie est gardée)</button></p></div>');
+  document.getElementById("app").insertAdjacentHTML("beforeend",'<div class="act">'+(U.length?'<p><button class="pill" data-a="undo">↩ Annuler la dernière action</button></p>':"")+'</div>');
 }
 document.addEventListener("input",e=>{
   const t=e.target;
   if(t.dataset.n){cfg.names[t.dataset.n]=t.value;proposer(t)}
   if(t.id==="target")cfg.target=Math.max(1,+t.value||300);
   if(t.dataset.val)cfg.vals[t.dataset.val]=t.value===""?DEF.vals[t.dataset.val]:Math.min(1000,Math.max(0,Math.round(+t.value)||0));
-  if(t.id==="pts"){F.pts=t.value;document.getElementById("etp").classList.toggle("fait",t.value!=="");document.getElementById("prev").innerHTML=preview()}
+  if(t.id==="pts"){F.pts=t.value;document.getElementById("etp").classList.toggle("fait",t.value!=="");document.getElementById("prev").innerHTML=preview();document.querySelector('[data-a="ok"]').classList.toggle("pret",!!calc())}
   save();
 });
 document.addEventListener("click",e=>{
@@ -1356,16 +1533,17 @@ document.addEventListener("click",e=>{
   if(a==="tab"){tab=v;scrollTo(0,0)}
   if(a==="mode")mode=v;
   if(a==="taker")F.taker=+v;
-  if(a==="atout"){F.atout=v;F.bel=[0,0]}
+  if(a==="atout"){F.atout=v;F.bel=[0,0];F.bs={}}
   if(a==="side")F.side=+v;
   if(a==="capot")F.capot=v===""?null:+v;
-  if(a==="bp"&&F.bel[0]+F.bel[1]<maxBel())F.bel[v]++;
-  if(a==="bm"&&F.bel[v]>0)F.bel[v]--;
+  if(a==="bel")cocherBelote(+v[0],v.slice(1));
   if(a==="pass"){snap();advance();blank()}
+  if(a==="melange"){if(G&&!home)snap();melanger()}
+  if(a==="rev"||a==="revmix"){const cle=a+v;if(aPerdre(+v)&&sur!==cle)sur=cle;else{sur="";relancer(+v,a==="revmix")}}else sur="";
   if(a==="fausse"){if(ask!=="fausse")ask="fausse";else{snap();fausseDonne();advance();blank();ask=""}}
   if(a==="delfd"){if(ask!=="delfd"||fdSuppr!==+v){ask="delfd";fdSuppr=+v}else{snap();G.donnes.splice(+v,1);if(!G.donnes.length)G.lit=0;recalc();ask="";blank()}}
   if(a==="ok"){const c=calc();if(!c){document.getElementById("prev").innerHTML=`Il manque le preneur, l’atout${contrats()?", le contrat":""} ou des points entre 0 et 162.`;return}
-    snap();const e=F.edit,d={t:F.taker,a:F.atout,s:c.s,note:c.note,lit:c.lit,r:c.r,f:{taker:F.taker,atout:F.atout,side:F.side,pts:F.pts,capot:F.capot,bel:[...F.bel],ct:contrats()?F.ct:null,co:coinchable()?F.co:1,an:{side:F.an.side,n:[...F.an.n]}}};
+    snap();const e=F.edit,d={t:F.taker,a:F.atout,s:c.s,note:c.note,lit:c.lit,r:c.r,f:{taker:F.taker,atout:F.atout,side:F.side,pts:F.pts,capot:F.capot,bel:[...F.bel],bs:{...belotes()},ct:contrats()?F.ct:null,co:coinchable()?F.co:1,an:{side:F.an.side,n:[...F.an.n]}}};
     if(e===undefined){G.donnes.push(d);G.lit=c.lit;advance()}else{G.donnes[e]=d;recalc()}blank();scrollTo(0,0)}
   if(a==="next"){snap();H.push(fiche());const w=winner(),T=teams(G.m),s=total();if(cfg.n===4){const{x,type}=apresPartie(w),jouer=type==="belle"&&v==="belle";G.serie=jouer||type==="mene"?x:[0,0];G.belle=jouer}G.parties.push({g:T[w],p:T[1-w],sg:s[w],sp:s[1-w]});G.m++;G.donnes=[];G.lit=0;const x=G.last??G.dl;G.dl=order(G.m).includes(x)?after(x):firstFrom((x+1)%cfg.n);blank();scrollTo(0,0)}
   if(a==="undo"&&U.length){G=JSON.parse(U.pop());fix();H=H.filter(x=>x.tid!==G.id||x.m<G.m);blank()}
@@ -1373,6 +1551,7 @@ document.addEventListener("click",e=>{
   save();draw();
   extras();
   tourner(avant);
+  if(a==="melange")brasser();
   if((a==="ok"||a==="fausse")&&winner()!==null)etoiles();
 });
 draw();extras();
