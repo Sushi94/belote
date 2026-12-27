@@ -516,7 +516,29 @@ label.chip.fichier{display:grid;place-items:center;cursor:pointer;text-align:cen
 @keyframes rideau{to{scale:1.07 1}}
 #decor .cierges{bottom:calc(60px + env(safe-area-inset-bottom,0px));width:min(20vw,110px);opacity:.9}
 .th[data-v="bal"] i{background:radial-gradient(ellipse 7px 13px at 50% 36%,#fff3c4 0 45%,#ffb84d 70%,#0000 100%),radial-gradient(circle at 50% 38%,#ffb84d55 0 18px,#0000 26px),linear-gradient(#efe3d3,#efe3d3) 50% 100%/10px 46% no-repeat,radial-gradient(ellipse at 50% 30%,#4a1c70,#0c0414)}
-/* 14 thèmes : trois par ligne sur tablette pour que les réglages restent courts */
+/* ——— Noël hanté : Halloween s’invite sous la neige ——— */
+:root[data-skin="hante"]{color-scheme:dark;--fond:#070b16;--fond-img:radial-gradient(ellipse 120% 75% at 50% 6%,#2b3a6b 0%,#141c38 50%,#05070f 100%);--carte:#111830ee;--nav:#0b1022;--bouton:#1d2848;--trait:#c9702e;--fg:#f4f6ff;--soft:#c3cbe6;--accent:#ff9a3c;--encre:#2a1200;--titre:#ffb35c;--orbite:#cfe0ff;--disp:'Playfair Display',Georgia,serif;--titre-font:'Mountains of Christmas','Playfair Display',cursive}
+:root[data-skin="hante"]{--feutre:radial-gradient(ellipse at 50% 50%,#2c416e,#0d152b);--rebord:#d9702a;--lisere:#e8f0ff55;--forme:80px}
+:root[data-skin="hante"] h1{font-size:4rem;font-weight:700;letter-spacing:.02em;text-shadow:0 3px 0 #5a2405,0 0 26px #ff9a3c88}
+:root[data-skin="hante"] body:not(.correction) :is(.box,.chip,.go,.pill,.row,.rule,.card){border-radius:6px 18px}
+:root[data-skin="hante"] body:not(.correction) .box.tm{box-shadow:0 -3px 0 #f4f8ff}
+:root[data-skin="hante"] body:not(.correction) .orbite{stroke-width:4;stroke-linecap:round;stroke-dasharray:1 12;opacity:.7}
+#decor .croissant{right:8%;top:58px;width:64px;height:64px;filter:drop-shadow(0 0 14px #fff3cf88)}
+:root[data-skin="hante"] #decor .vol{color:#03050b;filter:drop-shadow(0 0 3px #ff9a3c)}
+.th[data-v="hante"] i{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-24%20-34%2048%2054%27%3E%3Cpath%20d%3D%27M-2-15q0-8%207-10%27%20fill%3D%27none%27%20stroke%3D%27%234f7d35%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27/%3E%3Cellipse%20rx%3D%2720%27%20ry%3D%2717%27%20fill%3D%27%23d9621a%27/%3E%3Cellipse%20rx%3D%2712%27%20ry%3D%2717%27%20fill%3D%27%23f57f22%27/%3E%3Cpath%20d%3D%27M-11-3-7-10-3-3zM3-3%207-10%2011-3zM-12%203l5%203%203-3%204%203%204-3%203%203%205-3q-3%2011-12%2011T-12%203z%27%20fill%3D%27%23ffe27a%27/%3E%3Cpath%20d%3D%27M-13-13Q-8-33%2014-30q6%202%208%2012l-6-6q-2%206-3%2011z%27%20fill%3D%27%23c4122f%27/%3E%3Cpath%20d%3D%27M-15-13q14-8%2029%200%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%27-17%27%20r%3D%274.5%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E") 50% 55%/44px 50px no-repeat,radial-gradient(circle at 84% 24%,#fff3cf 0 7px,#0000 8px),linear-gradient(#0000 84%,#eef4ff 84%),linear-gradient(#2b3a6b,#0a0f20)}
+/* ——— Noël noir et blanc : un chat veille sous la neige ——— */
+:root[data-skin="encre"]{color-scheme:dark;--fond:#000;--fond-img:radial-gradient(ellipse 120% 75% at 50% 6%,#4a4a4a 0%,#1a1a1a 48%,#000 100%);--carte:#0f0f0fee;--nav:#0a0a0a;--bouton:#1d1d1d;--trait:#bdbdbd;--fg:#fff;--soft:#d0d0d0;--accent:#fff;--encre:#000;--titre:#fff;--orbite:#fff;--fleche:#fff;--fleche-encre:#000;--disp:'Playfair Display',Georgia,serif;--titre-font:'Grenze Gotisch','Playfair Display',serif}
+:root[data-skin="encre"]{--feutre:radial-gradient(ellipse at 50% 50%,#3c3c3c,#0b0b0b);--rebord:#f2f2f2;--lisere:#ffffff66;--forme:80px}
+:root[data-skin="encre"] h1{font-size:4.2rem;letter-spacing:.05em;text-shadow:0 4px 0 #555,0 0 26px #ffffff66}
+:root[data-skin="encre"] body:not(.correction) :is(.box,.chip,.go,.pill,.row,.rule,.card){border-radius:4px 16px}
+:root[data-skin="encre"] body:not(.correction) .box.tm{box-shadow:0 -3px 0 #fff}
+:root[data-skin="encre"] body:not(.correction) .orbite{stroke-width:4;stroke-linecap:round;stroke-dasharray:1 12;opacity:.7}
+#decor .queue,.tapis .queue{transform-box:fill-box;transform-origin:0% 100%;animation:queue 2.4s ease-in-out infinite alternate}
+@keyframes queue{from{rotate:-9deg}to{rotate:11deg}}
+#decor .yeux,.tapis .yeux{transform-box:fill-box;transform-origin:center;animation:cligne 4.5s infinite}
+@keyframes cligne{0%,92%,100%{scale:1 1}96%{scale:1 .08}}
+.th[data-v="encre"] i{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-30%20-122%2070%2062%27%3E%3Cpath%20d%3D%27M-23-74-24-100-6-87zM23-74%2024-100%206-87z%27%20fill%3D%27%23000%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27/%3E%3Ccircle%20cy%3D%27-68%27%20r%3D%2723%27%20fill%3D%27%23000%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27/%3E%3Cellipse%20cx%3D%27-9%27%20cy%3D%27-70%27%20rx%3D%276%27%20ry%3D%277%27%20fill%3D%27%23fff%27/%3E%3Cellipse%20cx%3D%279%27%20cy%3D%27-70%27%20rx%3D%276%27%20ry%3D%277%27%20fill%3D%27%23fff%27/%3E%3Cellipse%20cx%3D%27-9%27%20cy%3D%27-70%27%20rx%3D%272%27%20ry%3D%275%27/%3E%3Cellipse%20cx%3D%279%27%20cy%3D%27-70%27%20rx%3D%272%27%20ry%3D%275%27/%3E%3Cpath%20d%3D%27M-4-60h8l-4%205z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M-15-87Q-6-116%2020-111q11%204%2013%2017l-10-6-7%2014z%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%2733%27%20cy%3D%27-91%27%20r%3D%276%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E") 50% 60%/52px 46px no-repeat,linear-gradient(#0000 84%,#fff 84%),linear-gradient(#4a4a4a,#000)}
+/* 16 thèmes : trois par ligne sur tablette pour que les réglages restent courts */
 @media (min-width:700px){.themes{grid-template-columns:repeat(3,minmax(0,1fr))}.th i{height:56px}}
 /* ——— Les boutons importants : un contour de couleur propre à chaque thème ——— */
 :root,:root[data-skin="espace"]{--contour:#7fd8ff}
@@ -533,6 +555,8 @@ label.chip.fichier{display:grid;place-items:center;cursor:pointer;text-align:cen
 :root[data-skin="vampire"]{--contour:#f0eaf0}
 :root[data-skin="recre"]{--contour:#0e93a5}
 :root[data-skin="bal"]{--contour:#ff6f9f}
+:root[data-skin="hante"]{--contour:#ffb35c}
+:root[data-skin="encre"]{--contour:#fff}
 :root[data-skin] body:not(.correction) #app .go{box-shadow:0 0 0 2px var(--fond),0 0 0 5px var(--contour),0 8px 24px -2px var(--contour)}
 :root[data-skin] body:not(.correction) #app .row.tuile{border:2.500px solid var(--contour);box-shadow:0 6px 18px -8px var(--contour)}
 .go.pret{animation:pret 1.4s ease-in-out infinite}
@@ -639,7 +663,7 @@ function ciel(){
 }
 ciel();addEventListener("resize",ciel);
 // Thème choisi, gardé à part des parties
-const THEMES={espace:"Espace",casino:"Casino",abysses:"Abysses",sakura:"Sakura",neon:"Néon 80",ski:"Ski",noel:"Noël",baroque:"Baroque",coeur:"Cœur",basket:"Basket",gouter:"Goûter pastel",recre:"Récré 2000",vampire:"Vampire",bal:"Bal vampire"};
+const THEMES={espace:"Espace",casino:"Casino",abysses:"Abysses",sakura:"Sakura",neon:"Néon 80",ski:"Ski",noel:"Noël",baroque:"Baroque",coeur:"Cœur",basket:"Basket",gouter:"Goûter pastel",recre:"Récré 2000",vampire:"Vampire",bal:"Bal vampire",hante:"Noël hanté",encre:"Noël noir et blanc"};
 let theme="espace";
 try{let t=localStorage.getItem("belotePtsTheme");t={violet:"neon",tapis:"casino",clair:"sakura"}[t]||t;if(THEMES[t])theme=t}catch(e){}
 function poserTheme(t){theme=t;document.documentElement.dataset.skin=t;decor();try{localStorage.setItem("belotePtsTheme",t)}catch(e){}}
@@ -745,6 +769,20 @@ const SCENE={
       +[[18,62],[26,40],[76,44],[84,66],[12,34],[90,30]].map(([x,y],i)=>point(`left:${x}%;top:${y}%`,4,`border-radius:50%;background:#ffd9a0;box-shadow:0 0 7px 2px #ff9d3c;animation:monte ease-in infinite;${an(4+i%3,i*1.2)}`,"mobile")).join("");
   }
 };
+// Citrouille-lanterne, avec ou sans bonnet de Noël
+const citrouille=bonnet=>`<path d="M-2-15q0-8 7-10" fill="none" stroke="#4f7d35" stroke-width="4" stroke-linecap="round"/><ellipse rx="20" ry="17" fill="#d9621a"/><ellipse rx="12" ry="17" fill="#f57f22"/><ellipse rx="4" ry="16.500" fill="#ff9436"/><path d="M-11-3-7-10-3-3zM3-3 7-10 11-3zM-12 3l5 3 3-3 4 3 4-3 3 3 5-3q-3 11-12 11T-12 3z" fill="#ffe27a"/>`
+  +(bonnet?`<path d="M-13-13Q-8-33 14-30q6 2 8 12l-6-6q-2 6-3 11z" fill="#c4122f"/><path d="M-15-13q14-8 29 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="-17" r="4.500" fill="#fff"/>`:"");
+SCENE.hante=()=>`<svg class="tour">${["#ff9a3c","#a77bff","#7be08a"].map((c,i)=>`<rect stroke="${c}" stroke-width="7" stroke-dasharray="0 36" stroke-dashoffset="${-12*i}" style="filter:drop-shadow(0 0 4px ${c});animation:chasse ease-in-out infinite;${an(1.8,-.6*i+1.8)}"/>`).join("")}</svg>`
+  +["left:20px;bottom:18px","right:20px;bottom:18px"].map((p,i)=>objet(p,44,50,"-23 -35 50 54",citrouille(i==0),`filter:drop-shadow(0 0 6px #ff9a3c);animation:balance ease-in-out infinite alternate;${an(2.6,i,5.2)}`)).join("")
+  +["left:28px;top:30px","right:28px;top:30px"].map((p,i)=>objet(p,34,21,"-13 -8 26 16",`<path d="M0-3 2-6 3-2Q8-7 12-3Q9-2 9 3Q6 0 4 4Q2 2 0 6Q-2 2-4 4Q-6 0-9 3Q-9-2-12-3Q-8-7-3-2L-2-6z" fill="#03050b"/>`,`filter:drop-shadow(0 0 3px #ff9a3c);animation:flotte ease-in-out infinite alternate;${an(1.4,i*.7,2.8)}`)).join("")
+  +[[10,14],[84,12],[16,42],[88,46],[46,8]].map(([x,y],i)=>point(`left:${x}%;top:${y}%`,5,`border-radius:50%;background:#fff;animation:chute linear infinite;${an(7,i*1.4)}`,"mobile")).join("");
+// La mascotte : un chat noir et blanc au bonnet de Noël (tête, puis corps entier)
+const teteChat=`<path d="M-23-74-24-100-6-87zM23-74 24-100 6-87z" fill="#0b0b0b" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cy="-66" r="24" fill="#0b0b0b" stroke="#fff" stroke-width="2"/><ellipse cy="-55" rx="11" ry="8" fill="#fff"/><g class="yeux"><ellipse cx="-10" cy="-70" rx="7" ry="8" fill="#fff"/><ellipse cx="10" cy="-70" rx="7" ry="8" fill="#fff"/><ellipse cx="-9" cy="-69" rx="2.600" ry="6" fill="#000"/><ellipse cx="9" cy="-69" rx="2.600" ry="6" fill="#000"/></g><path d="M-4-60h8l-4 4z" fill="#0b0b0b"/><path d="M0-56v3m-6-1q3 4 6 1 3 3 6-1" fill="none" stroke="#0b0b0b" stroke-width="1.300" stroke-linecap="round"/><path d="M-13-58-34-62M-13-54-33-50M13-58 34-62M13-54 33-50" stroke="#fff" stroke-width="1.200" stroke-linecap="round"/><path d="M-15-87Q-6-118 20-112q11 4 13 17l-10-6q-2 7-7 14z" fill="#fff"/><path d="M-17-86q17-9 34 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M-15-86q15-7 30 0" fill="none" stroke="#999" stroke-width="1.500"/><circle cx="34" cy="-92" r="6" fill="#fff"/>`,
+chat=`<g class="queue"><path d="M20-6q36 4 34-26-1-14 9-20" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M20-6q36 4 34-26-1-14 9-20" fill="none" stroke="#0b0b0b" stroke-width="9" stroke-linecap="round"/></g><path d="M-27 0Q-33-46 0-52q33 6 27 52z" fill="#0b0b0b" stroke="#fff" stroke-width="2"/><ellipse cy="-24" rx="11" ry="20" fill="#fff"/><ellipse cx="-12" cy="-2" rx="9" ry="6" fill="#fff" stroke="#0b0b0b"/><ellipse cx="12" cy="-2" rx="9" ry="6" fill="#fff" stroke="#0b0b0b"/>${teteChat}<path d="M-17-46q17 10 34 0l-2 8q-15 8-30 0zM8-40l7 20-9 2-4-19z" fill="#ddd" stroke="#0b0b0b"/>`;
+SCENE.encre=()=>`<svg class="tour">${["#fff","#9a9a9a","#dcdcdc"].map((c,i)=>`<rect stroke="${c}" stroke-width="7" stroke-dasharray="0 36" stroke-dashoffset="${-12*i}" style="filter:drop-shadow(0 0 4px ${c});animation:chasse ease-in-out infinite;${an(1.8,-.6*i+1.8)}"/>`).join("")}</svg>`
+  +["left:20px;bottom:16px","right:20px;bottom:16px"].map((p,i)=>objet(p,46,48,"-30 -122 70 62",i?`<g transform="translate(10 0) scale(-1 1)">${teteChat}</g>`:teteChat,`animation:balance ease-in-out infinite alternate;${an(2.8,i,5.6)}`)).join("")
+  +["left:26px;top:28px","right:26px;top:28px"].map((p,i)=>objet(p,22,22,"-10 -10 20 20",eclat("#fff"),`animation:scintille ease-in-out infinite;${an(2.4,i*1.1)}`)).join("")
+  +[[10,14],[84,12],[16,42],[88,46],[46,8],[62,88]].map(([x,y],i)=>point(`left:${x}%;top:${y}%`,5,`border-radius:50%;background:#fff;animation:chute linear infinite;${an(7,i*1.2)}`,"mobile")).join("");
 const scene=()=>`<div class="tapis" aria-hidden="true">${(SCENE[theme]||SCENE.espace)()}</div>`;
 // ——— Les décors des thèmes, dessinés derrière la page ———
 // copie le motif en miroir à gauche et à droite (zone -400 à 800)
@@ -871,6 +909,34 @@ bal(r){
   <svg class="cierges" viewBox="0 0 100 112" style="left:6px">${cierges}</svg><svg class="cierges" viewBox="0 0 100 112" style="right:6px">${cierges}</svg>`
     +Array.from({length:12},()=>{const t=2+r()*3;return`<i class="lueur fx-off" style="left:${r()*100}%;width:${t}px;height:${t}px;animation-duration:${14+r()*14}s;animation-delay:-${r()*26}s"></i>`}).join("");
 }
+};
+DECOR.hante=r=>{
+  const teintes=["#ff9a3c","#a77bff","#7be08a","#ffe27a"];
+  const arc=x=>`<path d="M${x} 4q50 42 100 0" fill="none" stroke="#2a3358" stroke-width="2.500"/>`+[.14,.32,.5,.68,.86].map((t,i)=>{const px=x+100*t,py=4+84*t*(1-t),k=(i+x/100+20),c=teintes[k%4];return`<path d="M${px-3} ${py}h6v5h-6z" fill="#8c93b0"/><ellipse class="ampoule" style="color:${c};animation-delay:-${(k%3)*.6}s" cx="${px}" cy="${py+12}" rx="5.500" ry="8" fill="currentColor"/>`}).join("");
+  const manoir=`<g transform="translate(264 158)"><path d="M0 72V26L22-2 44 26V14L58-22 72 14V30H100V72z" fill="#0a0f22"/><path d="M-6 30 22-8 50 30l-6 1L22 3 0 31zM40 20 58-28 76 20l-6-1-12-31-12 32zM70 27h34v6H70z" fill="#eef4ff"/><path d="M14 30h14v16H14zM52 24q6-10 12 0v14H52zM78 42h12v14H78zM34 54q8-10 16 0v18H34z" fill="#ffb347"/><path d="M21 30v16M14 38h14M58 18v20M84 42v14M78 49h12" stroke="#5a2405" stroke-width="1.300"/></g>`;
+  const sapin=`<g transform="translate(76 250)"><rect x="-8" y="-20" width="16" height="24" fill="#3b2a1e"/><path d="M0-184 32-132H16l34 46H28l40 50q-68 20-136 0l40-50h-22l34-46h-16z" fill="#123b35"/><path d="M0-184 11-166 3-168-4-162-10-168zM-50-86h22l-8 7zM28-86h22l-14 7z" fill="#eef4ff"/><path d="M-24-124q26 18 48 2M-38-78q38 24 78 4M-54-40q52 26 106 2" fill="none" stroke="#a77bff" stroke-width="3" stroke-linecap="round"/>${[[-10,-142],[14,-112],[-22,-92],[12,-70],[34,-46],[-36,-48],[0,-42]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.34)">${citrouille(false)}</g>`).join("")}<g transform="translate(0 -188)">${etoile("#ff9a3c")}</g></g>`;
+  const cloture=x=>`<path d="M${x} 250l2-30 5-7 4 8 1 29M${x+22} 250l-2-26 6-8 4 7-1 27M${x+44} 250l3-32 5-6 3 8-2 30M${x-4} 234l60 -4" fill="none" stroke="#070b18" stroke-width="5" stroke-linejoin="round"/>`;
+  const cadeau=(x,y,l,h,c,n)=>`<g transform="translate(${x} ${y})"><path d="M0 0h${l}v${h}H0z" fill="${c}"/><path d="M${l/2-4} 0h8v${h}h-8zM0 ${h/2-4}h${l}v8H0z" fill="${n}"/><path d="M${l/2} 0q-18-2-14-11t14 11q10-20 14-11T${l/2} 0" fill="${n}"/></g>`;
+  const lanterne=(x,y,e,b)=>`<g transform="translate(${x} ${y}) scale(${e})">${citrouille(b)}</g>`;
+  return`<svg class="guirlande" viewBox="-400 0 1200 46" preserveAspectRatio="xMidYMin slice">${Array.from({length:12},(_,i)=>arc(-400+i*100)).join("")}</svg>
+  <svg class="croissant" viewBox="0 0 64 64"><path d="M42 6A28 28 0 1 0 58 46 23 23 0 0 1 42 6z" fill="#fff3cf"/></svg>
+  <svg class="village" viewBox="-400 0 1200 270" preserveAspectRatio="xMidYMax slice">${miroir(`<path d="M0 216q80-40 176-10t224-16v80H0z" fill="#8fa3d6" opacity=".45"/><path d="M0 244q110-30 214-6t186-8v40H0z" fill="#e8efff"/>`)}
+  ${manoir}${sapin}${cloture(-150)}${cloture(150)}${cloture(470)}${cadeau(206,236,30,24,"#6b3fa8","#ff9a3c")}${cadeau(240,244,22,18,"#1d7a4d","#fff")}
+  ${lanterne(148,246,.9,false)}${lanterne(318,246,1.15,true)}${lanterne(358,252,.75,false)}${lanterne(-60,246,1,true)}${lanterne(560,248,.9,false)}</svg>`
+  +Array.from({length:5},()=>{const t=22+r()*22;return`<svg class="vol fx-off" viewBox="-13 -8 26 16" style="left:${r()*82}%;top:${14+r()*46}%;width:${t}px;height:${t*.6}px;animation-duration:${3+r()*4}s;animation-delay:-${r()*5}s"><path d="M0-3 2-6 3-2Q8-7 12-3Q9-2 9 3Q6 0 4 4Q2 2 0 6Q-2 2-4 4Q-6 0-9 3Q-9-2-12-3Q-8-7-3-2L-2-6z" fill="currentColor"/></svg>`}).join("")
+  +Array.from({length:30},()=>{const t=2.5+r()*5;return`<i class="flocon" style="left:${r()*100}%;width:${t}px;height:${t}px;animation-duration:${10+r()*13}s;animation-delay:-${r()*22}s"></i>`}).join("");
+};
+DECOR.encre=r=>{
+  const arc=x=>`<path d="M${x} 4q50 42 100 0" fill="none" stroke="#666" stroke-width="2.500"/>`+[.14,.32,.5,.68,.86].map((t,i)=>{const px=x+100*t,py=4+84*t*(1-t),k=i+x/100+20,c=["#fff","#bbb","#e6e6e6"][k%3];return`<path d="M${px-3} ${py}h6v5h-6z" fill="#777"/><ellipse class="ampoule" style="color:${c};animation-delay:-${(k%3)*.6}s" cx="${px}" cy="${py+12}" rx="5.500" ry="8" fill="currentColor"/>`}).join("");
+  const sapin=(x,y,e)=>`<g transform="translate(${x} ${y}) scale(${e})"><rect x="-4" y="-12" width="8" height="14" fill="#000"/><path d="M0-92 18-62H9l20 30H17l24 26h-82l24-26h-12l20-30h-9z" fill="#050505" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/><path d="M0-92 12-72 4-75-2-70-7-78z" fill="#fff"/></g>`;
+  const arbre=(x,y,e)=>`<path transform="translate(${x} ${y}) scale(${e})" d="M0 0V-70M0-34l-22-24M-12-45l-2-18M0-48l20-22M11-60l16-4M0-70l-9-22M0-70l8-18" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>`;
+  const maison=`<g transform="translate(46 168)"><path d="M0 72V24L30-10 60 24V40H92V72z" fill="#050505" stroke="#fff" stroke-width="1.500"/><path d="M-8 28 30-18 68 28l-7 1L30-8 1 29zM60 36h38v7H60z" fill="#fff"/><path d="M11 32h14v16H11zM36 32h14v16H36zM68 50h14v12H68zM23 72V56q7-9 14 0v16z" fill="#fff"/><path d="M18 32v16M11 40h14M43 32v16M36 40h14M75 50v12" stroke="#000" stroke-width="1.500"/></g>`;
+  return`<svg class="guirlande" viewBox="-400 0 1200 46" preserveAspectRatio="xMidYMin slice">${Array.from({length:12},(_,i)=>arc(-400+i*100)).join("")}</svg>
+  <svg class="village" viewBox="-400 0 1200 270" preserveAspectRatio="xMidYMax slice">${miroir(`<path d="M0 212q80-40 176-10t224-16v84H0z" fill="#777"/><path d="M0 242q110-30 214-6t186-8v42H0z" fill="#fff"/>`)}
+  ${arbre(24,240,1.1)}${arbre(214,226,.8)}${maison}${sapin(176,244,.9)}${sapin(214,250,.6)}${sapin(382,240,1)}${sapin(-120,244,1.1)}${sapin(520,244,1.1)}
+  <g transform="translate(298 258)">${chat}</g></svg>`
+  +Array.from({length:14},()=>{const t=2+r()*3;return`<i class="lueur fx-off" style="left:${r()*100}%;width:${t}px;height:${t}px;background:#fff;box-shadow:0 0 8px 2px #fff8;animation-duration:${14+r()*14}s;animation-delay:-${r()*26}s"></i>`}).join("")
+  +Array.from({length:30},()=>{const t=2.5+r()*5;return`<i class="flocon" style="left:${r()*100}%;width:${t}px;height:${t}px;animation-duration:${10+r()*13}s;animation-delay:-${r()*22}s"></i>`}).join("");
 };
 function decor(){
   let graine=11;const r=()=>(graine=graine*16807%2147483647)/2147483647;
@@ -1948,44 +2014,67 @@ const F=["7","8","9","10","V","D","R","A"],C="♠♥♦♣",PL=["7","8","9","V",
 V=[[0,0,0,2,3,4,10,11],[0,0,3,4,10,11,14,20]],N=["Moi","À gauche","Partenaire","À droite"];
 const nom=c=>F[c&7]+C[c>>3],col=c=>(c>>3)%3?"r":"";
 function moteur(T){
-  const tt=new Map(),pts=c=>V[c>>3==T?1:0][c&7],bat=(c,b)=>c>>3==b>>3?c>b:c>>3==T,
+  const tt=new Map(),PT=new Uint8Array(32);for(let c=0;c<32;c++)PT[c]=V[c>>3==T?1:0][c&7];
+  const pts=c=>PT[c],bat=(c,b)=>c>>3==b>>3?c>b:c>>3==T,
   plus=c=>(255<<(c>>3)*8)&~((2<<c)-1),
   maitre=t=>{let w=0;for(let i=1;i<t.length;i++)if(bat(t[i],t[w]))w=i;return w};
   function coups(h,t,p){
-    let m=h[p];
-    if(t.length){const s=t[0]>>3,w=maitre(t),b=t[w],meme=m&(255<<s*8),at=m&(255<<T*8);
+    let m=h[p];const w=t.length?maitre(t):0;
+    if(t.length){const s=t[0]>>3,b=t[w],meme=m&(255<<s*8),at=m&(255<<T*8);
       if(meme)m=s==T?(meme&plus(b))||meme:meme;
       else if(at&&t.length-w!=2)m=b>>3==T?(at&plus(b))||at:at}
-    let autres=(h[0]|h[1]|h[2]|h[3])&~h[p];for(const c of t)autres|=1<<c;
-    const L=[],w=t.length?maitre(t):0;let prec=-1;
-    for(let c=31;c>=0;c--){if(!(m&(1<<c)))continue;
-      const eq=prec>=0&&prec>>3==c>>3&&pts(prec)==pts(c)&&!(autres&plus(c)&~plus(prec));prec=c;if(eq)continue;
+    let autres=(h[0]|h[1]|h[2]|h[3])&~h[p];for(let i=0;i<t.length;i++)autres|=1<<t[i];
+    const L=[],O=[];let prec=-1;
+    while(m){const c=31-Math.clz32(m);m^=1<<c;
+      const eq=prec>=0&&prec>>3==c>>3&&PT[prec]==PT[c]&&!(autres&plus(c)&~plus(prec));prec=c;if(eq)continue;
       let o;if(!t.length)o=(c&7)+(autres&plus(c)?0:10);
-      else if(t.length-w==2)o=pts(c)-(bat(c,t[w])?50:0)-(c&7)/10;
-      else o=bat(c,t[w])?100-(c&7):-pts(c)-(c&7)/10;
-      L.push([o,c])}
-    return L.sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+      else if(t.length-w==2)o=PT[c]-(bat(c,t[w])?50:0)-(c&7)/10;
+      else o=bat(c,t[w])?100-(c&7):-PT[c]-(c&7)/10;
+      let i=L.length;while(i&&O[i-1]<o){L[i]=L[i-1];O[i]=O[i-1];i--}L[i]=c;O[i]=o}
+    return L;
   }
   function jouer(h,t,l,f,p,c,a,b){
     h[p]^=1<<c;t.push(c);let v;
     if(t.length<4)v=val(h,t,l,f,a,b);
-    else{const g=(l+maitre(t))&3,fin=!(h[0]|h[1]|h[2]|h[3]),x=g&1?0:pts(t[0])+pts(t[1])+pts(t[2])+pts(t[3])+(fin?10:0);
+    else{const g=(l+maitre(t))&3,fin=!(h[0]|h[1]|h[2]|h[3]),x=g&1?0:PT[t[0]]+PT[t[1]]+PT[t[2]]+PT[t[3]]+(fin?10:0);
       v=x+val(h,[],g,f|(1<<(g&1)),a-x,b-x)}
     t.pop();h[p]^=1<<c;return v;
   }
   function val(h,t,l,f,a,b){
-    const p=(l+t.length)&3;let k;
+    const p=(l+t.length)&3;let k,e,premier=-1;
     if(!t.length){if(!h[p])return f==1?90:f==2?-90:0;
-      k=h[0]+","+h[1]+","+h[2]+","+h[3]+","+l+f;const e=tt.get(k);
-      if(e){if(e[0]>=b)return e[0];if(e[1]<=a||e[0]==e[1])return e[1];a=Math.max(a,e[0]);b=Math.min(b,e[1])}}
-    const a0=a,b0=b,max=!(p&1);let r=max?-999:999;
-    for(const c of coups(h,t,p)){const v=jouer(h,t,l,f,p,c,a,b);
-      if(max){r=Math.max(r,v);a=Math.max(a,r)}else{r=Math.min(r,v);b=Math.min(b,r)}
+      // bornes : on ne peut pas gagner plus que les points restants
+      let u=h[0]|h[1]|h[2]|h[3],R=10;while(u){const c=31-Math.clz32(u);R+=PT[c];u^=1<<c}
+      const lo=f&1?0:-90,hi=f&2?R:R+90;
+      if(lo>=b)return lo;if(hi<=a)return hi;
+      let x=0x811c9dc5,y=l*4+f+1;
+      for(let i=0;i<4;i++){x=Math.imul(x^h[i],0x01000193);x^=x>>>13;y=Math.imul(y+h[i],0x5bd1e995);y^=y>>>15}
+      k=(x>>>0)*1048576+(y>>>12);e=tt.get(k);
+      if(e){if(e[0]>=b)return e[0];if(e[1]<=a||e[0]==e[1])return e[1];a=Math.max(a,e[0]);b=Math.min(b,e[1]);premier=e[2]}}
+    const a0=a,b0=b,max=!(p&1),L=coups(h,t,p);let r=max?-999:999,top=L[0];
+    const i0=L.indexOf(premier);if(i0>0){L.splice(i0,1);L.unshift(premier)}
+    for(let i=0;i<L.length;i++){const c=L[i],v=jouer(h,t,l,f,p,c,a,b);
+      if(max){if(v>r){r=v;top=c}a=Math.max(a,r)}else{if(v<r){r=v;top=c}b=Math.min(b,r)}
       if(a>=b)break}
-    if(k){const e=tt.get(k)||[-999,999];if(r>a0)e[0]=r;if(r<b0)e[1]=r;tt.set(k,e)}
+    if(k!==undefined){e=e||[-999,999,top];if(r>a0)e[0]=r;if(r<b0)e[1]=r;e[2]=top;tt.set(k,e)}
     return r;
   }
-  return{val,jouer,coups,pts,bat,maitre,plus};
+  // recherche par fenêtres étroites
+  function viser(f,g){let lo=-999,hi=999;while(lo<hi){const b=g==lo?g+1:g;g=f(b-1,b);if(g<b)hi=g;else lo=g}return g}
+  const exact=(h,t,l,f,p,c,g=80)=>viser((a,b)=>jouer(h,t,l,f,p,c,a,b),g),
+  valeur=(h,l,g=80)=>viser((a,b)=>val(h,[],l,0,a,b),g);
+  return{val,jouer,coups,pts,bat,maitre,plus,exact,valeur};
+}
+// X = solveur compilé (WebAssembly), même calcul que moteur() en bien plus rapide ; moteur() sert de secours
+function resoudre(d,X){
+  let g=80;
+  if(X){
+    const h=d.g,t=d.t||[];
+    X.nouveau(d.T);X.position(h[0],h[1],h[2],h[3],t.length,t[0]|0,t[1]|0,t[2]|0,d.l,d.f|0);
+    return d.cartes?d.cartes.map(c=>g=X.exact(c,g)):X.valeur(g);
+  }
+  const m=moteur(d.T);
+  return d.cartes?d.cartes.map(c=>g=m.exact(d.g,d.t,d.l,d.f,d.p,c,g)):m.valeur(d.g,d.l);
 }
 // couleur d'atout T : cartes réelles <-> cartes classées par force
 const vers=(c,T)=>(c>>3)*8+(c>>3==T?TR:PL).indexOf(F[c&7]),
@@ -1995,6 +2084,23 @@ belote=(mains,T)=>mains.findIndex(m=>m.includes(T*8+5)&&m.includes(T*8+6));
 function score(mains,T,preneur,v){
   const s=[Math.max(0,v),Math.max(0,162-v)],b=belote(mains,T);if(b>=0)s[b&1]+=20;
   return{s,ok:s[preneur&1]>s[1-(preneur&1)]};
+}
+// ce que vaut une fin de donne pour « Moi + Partenaire » (v = leurs points de cartes) :
+// moitié points de cartes, moitié points réellement marqués (chute, belote, contrat)
+function valeurDonne(v,g,joues,{T,preneur,contrat,fois}){
+  const cartes=[Math.max(0,v),Math.max(0,162-v)],kq=(3<<T*8+2)>>>0,
+  b=[0,1,2,3].findIndex(q=>(((g[q]|joues[q])&kq)>>>0)==kq),bel=[0,0];
+  if(b>=0)bel[b&1]=20;
+  const s=[cartes[0]+bel[0],cartes[1]+bel[1]],a=preneur&1,z=1-a,o=[0,0],
+  ok=contrat==250?cartes[a]==252:s[a]>s[z]&&s[a]>=(contrat||0);
+  if(contrat===undefined){
+    if(ok){o[a]=s[a];o[z]=s[z]}else{o[a]=bel[a];o[z]=(cartes[z]>162?252:162)+bel[z]}
+  }else{
+    const g_=ok?a:z;
+    if(ok&&fois==1){o[a]=s[a]+contrat;o[z]=s[z]}
+    else{o[g_]=160+contrat*fois+bel[g_];o[1-g_]=bel[1-g_]}
+  }
+  return(o[0]-o[1]+s[0]-s[1])/4;
 }
 // donnes possibles vues par le joueur p
 function imaginer(main,p,inconnues,nb,interdit,connue){
@@ -2030,9 +2136,44 @@ function donneImaginee(main,ret,p){
   for(let i=reste.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[reste[i],reste[j]]=[reste[j],reste[i]]}
   return [0,1,2,3].map(i=>i==p?[...main,ret,...reste.splice(0,2)]:reste.splice(0,8));
 }
-if(typeof document=="undefined"){module.exports={jeuSuffisant,donneImaginee,moteur,masque,score,imaginer,deduire};return}
+// ——— Coinche : chacun ne voit que ses 8 cartes et les annonces ———
+function jeuCoinche(main,T,soutien){
+  const a=main.filter(c=>c>>3==T).map(c=>c&7),n=a.length,as=main.filter(c=>c>>3!=T&&(c&7)==7).length;
+  return soutien?n>=1||as>=2:n>=4||n>=3&&(a.includes(4)||a.includes(2))||n==2&&a.includes(4)&&as>=2;
+}
+function donneCoinche(main,p,ann){
+  for(let k=0;;k++){
+    const reste=[...Array(32).keys()].filter(c=>!main.includes(c));
+    for(let i=reste.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[reste[i],reste[j]]=[reste[j],reste[i]]}
+    const m=[0,1,2,3].map(i=>i==p?main:reste.splice(0,8));
+    // celui qui a ouvert une couleur en a au moins 3, avec le Valet ou le 9
+    if(k>200||ann.every(a=>{const x=m[a.q].filter(c=>c>>3==a.T);return x.length>=3&&x.some(c=>(c&7)==4||(c&7)==2)}))return m;
+  }
+}
+function resume(m,T,p,v){
+  const pts=score(m,T,p,v).s,a=p&1,cap=[v>=252,v<=-90];
+  return{nous:pts[a],eux:pts[1-a],capN:cap[a],capE:cap[1-a]};
+}
+function essayer(main,p,T,ann,donneur){
+  const m=donneCoinche(main,p,ann);
+  return resume(m,T,p,moteur(T).valeur(m.map(x=>masque(x,T)),(donneur+1)&3));
+}
+// plus haut contrat atteint dans 70 % des donnes imaginées
+function niveau(R){
+  if(R.filter(x=>x.capN).length>=.75*R.length)return 250;
+  const v=R.map(x=>x.nous>x.eux?x.nous:0).sort((a,b)=>a-b)[Math.floor(.3*R.length)];
+  return v<80?0:Math.min(160,Math.floor(v/10)*10);
+}
+if(typeof document=="undefined"){module.exports={valeurDonne,resoudre,essayer,niveau,jeuCoinche,jeuSuffisant,donneImaginee,moteur,masque,score,imaginer,deduire};return}
 
-let donne,mains,ret,cible,phase,preneur,atout,donneur=3,avis="",sortie="",essai=0;
+const WASM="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",
+octets=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+let X=null;
+try{WebAssembly.instantiate(octets(WASM)).then(r=>X=r.instance.exports).catch(()=>{})}catch(e){}
+// avec le solveur rapide, on imagine davantage de donnes
+const ech=(lent,rapide)=>X?rapide:lent;
+
+let mode="belote",contrat,fois=1,donne,mains,ret,cible,phase,preneur,atout,donneur=3,avis="",sortie="",essai=0;
 const el=document.createElement("div");el.id="coach";el.hidden=true;
 document.body.appendChild(el);
 const DEF=[...N],propre=(v,i)=>String(v).replace(/[<>&"]/g,"").slice(0,12).trim()||DEF[i];
@@ -2042,7 +2183,7 @@ el.oninput=e=>{
   N[i]=propre(e.target.value,+i);avis="";
   try{localStorage.setItem("coachNoms",JSON.stringify(N))}catch(x){}
 };
-function zero(){mains=[[],[],[],[]];ret=null;cible=0;phase=1;avis=sortie="";essai++}
+function zero(){mains=[[],[],[],[]];ret=mode=="coinche"?-1:null;cible=0;phase=mode=="coinche"?2:1;contrat=undefined;fois=1;avis=sortie="";essai++}
 zero();
 const pris=c=>c===ret?4:mains.findIndex(m=>m.includes(c)),
 quota=()=>phase==1?5:8,
@@ -2051,8 +2192,9 @@ suivant=()=>{if(cible==4||mains[cible].length>=quota()){const i=mains.findIndex(
 carte=c=>`<b class="${col(c)}">${nom(c)}</b>`;
 function dessin(){
   const b=(a,v,t,on)=>`<button data-c="${a}" data-v="${v}" class="${on?"on":""}">${t}</button>`;
-  let h=`<div class="cb-tete"><h2>Coach belote</h2>${b("fermer",0,"✕ Quitter le coach")}</div>
-  <p>${phase==1?"Étape 1 : les 5 cartes de chacun et la retourne.":"Étape 2 : ajoute les 3 cartes reçues ("+N[preneur]+" a déjà la retourne, il en reste 2)."}</p>
+  let h=`<div class="cb-tete"><h2>Coach ${mode}</h2>${b("fermer",0,"✕ Quitter le coach")}</div>
+  <div class="cb-ligne cb-choix">${b("mode",0,"🂡 Belote",mode=="belote")}${b("mode",1,"🔨 Coinche",mode=="coinche")}</div>
+  <p>${mode=="coinche"?"Saisis les 8 cartes de chacun, puis lance les annonces.":phase==1?"Étape 1 : les 5 cartes de chacun et la retourne.":"Étape 2 : ajoute les 3 cartes reçues ("+N[preneur]+" a déjà la retourne, il en reste 2)."}</p>
   <details><summary>✏️ Renommer les joueurs</summary>${["Toi (en bas)","À gauche","En face","À droite"].map((t,i)=>`<label class="cb-nom">${t}<input data-nom="${i}" maxlength="12" placeholder="${DEF[i]}" value="${N[i]==DEF[i]?"":N[i]}"></label>`).join("")}${b("noms",0,"✓ Valider les noms")}</details>
   <p class="cb-titre">Qui distribue ?</p><div class="cb-ligne cb-choix">${N.map((n,i)=>b("donneur",i,n,donneur==i)).join("")}</div>`;
   h+=`<div class="cb-table">`;
@@ -2068,6 +2210,10 @@ function dessin(){
     h+=`<div class="cb-ligne">${b("conseil",0,"🤔 Qui doit prendre ?",1)}</div>${avis}
     <p class="cb-titre">Qui prend ?</p><div class="cb-ligne cb-choix">${N.map((n,i)=>b("preneur",i,n,preneur===i)).join("")}</div>
     <p class="cb-titre">À quel atout ?</p><div class="cb-ligne cb-choix">${[0,1,2,3].map(s=>b("atout",s,C[s]+" "+["Pique","Cœur","Carreau","Trèfle"][s],atout===s)).join("")}</div><div class="cb-ligne">${b("etape2",0,"🃏 Distribuer les 3 dernières cartes",1)}</div>`}
+  if(complet()&&mode=="coinche")h+=`<div class="cb-ligne">${b("annoncer",0,"📣 Faire les annonces",1)}</div>${avis}
+    <p class="cb-titre">Qui prend ?</p><div class="cb-ligne cb-choix">${N.map((n,i)=>b("preneur",i,n,preneur===i)).join("")}</div>
+    <p class="cb-titre">À quel atout ?</p><div class="cb-ligne cb-choix">${[0,1,2,3].map(s=>b("atout",s,C[s]+" "+["Pique","Cœur","Carreau","Trèfle"][s],atout===s)).join("")}</div>
+    <p class="cb-titre">Quel contrat ?</p><div class="cb-ligne">${[80,90,100,110,120,130,140,150,160,250].map(n=>b("contrat",n,n==250?"Capot":n,contrat===n)).join("")}</div>`;
   if(complet()&&phase==2)h+=`<div class="cb-ligne">${b("simuler",0,"▶ Lancer la partie",1)}</div>`;
   el.innerHTML=h+`<div id="res">${sortie}</div>`;
   agencer();
@@ -2084,15 +2230,35 @@ CENTRE=[[U(50,0),U(50,13.8)],[U(50,-12),U(50,0)],[U(50,0),U(50,-13.8)],[U(50,12)
 XY=(p,k,n)=>{const e=(k-(n-1)/2)*8;return p==0?[U(50,e),"90%"]:p==2?[U(50,e),"10%"]:[p==1?"9%":"91%",U(50,e*.92)]},
 face=(c,attr,x,y)=>`<div class="cb-c ${col(c)}" ${attr} style="left:${x};top:${y}"><div><span>${F[c&7]}<br>${C[c>>3]}</span><i>${C[c>>3]}</i></div><div class="cb-dos"></div></div>`,
 siege=(i,texte,attr="",on)=>{const [x,y]=i<4?[[50,76],[24,50],[50,24],[76,50]][i]:[50,37];return `<button class="cb-s${on?" on":""}" ${attr} style="left:${x}%;top:${y}%;max-width:${i%2?17:40}cqw">${texte}</button>`};
+let coeurs,serie=0,annuler=()=>{};
+async function calculer(jobs,moi,progres){
+  const R=[],id=++serie;
+  annuler();
+  if(coeurs===undefined)try{
+    const u=URL.createObjectURL(new Blob([`const V=${JSON.stringify(V)};${moteur}\n${resoudre}\nlet X=null;try{X=new WebAssembly.Instance(new WebAssembly.Module((${octets})("${WASM}"))).exports}catch(e){}\nonmessage=e=>postMessage({id:e.data.id,i:e.data.i,r:resoudre(e.data,X)})`],{type:"text/javascript"}));
+    coeurs=Array.from({length:Math.max(1,Math.min(8,(navigator.hardwareConcurrency||4)-1))},()=>new Worker(u))
+  }catch(e){coeurs=[]}
+  if(coeurs.length)await new Promise(fin=>{
+    let suivant=0,faits=0,garde;
+    const abandon=()=>{clearTimeout(garde);coeurs.forEach(w=>w.terminate());coeurs=[];fin()},
+    armer=()=>{clearTimeout(garde);garde=setTimeout(abandon,15000)},
+    envoyer=w=>{if(suivant<jobs.length){w.postMessage({...jobs[suivant],id,i:suivant});suivant++}};
+    annuler=()=>{clearTimeout(garde);fin()};
+    armer();
+    coeurs.forEach(w=>{w.onerror=abandon;w.onmessage=e=>{
+      if(e.data.id!=id)return;
+      R[e.data.i]=e.data.r;faits++;armer();
+      if(moi!=essai||faits==jobs.length){clearTimeout(garde);return fin()}
+      progres(faits);envoyer(w)};envoyer(w)});
+  });
+  for(let i=0;i<jobs.length&&moi==essai;i++)if(R[i]===undefined){await pause(0);if(moi!=essai)break;R[i]=resoudre(jobs[i],X);progres(i+1)}
+  return moi==essai?R:null;
+}
 async function tester(p,T,n,moi){
-  let ok=0,tot=0;
-  for(let k=0;k<n;k++){
-    const m=donneImaginee(mains[p],ret,p);
-    const v=moteur(T).val(m.map(x=>masque(x,T)),[],(donneur+1)&3,0,-999,999),r=score(m,T,p,v);
-    ok+=r.ok;tot+=r.s[p&1];
-    el.querySelector("#etat").textContent=`Calcul en cours… ${N[p]} à ${C[T]} (${k+1}/${n})`;
-    await pause();if(moi!=essai)return null;
-  }
+  const D=Array.from({length:n},()=>donneImaginee(mains[p],ret,p));
+  const W=await calculer(D.map(m=>({T,g:m.map(x=>masque(x,T)),l:(donneur+1)&3})),moi,k=>el.querySelector("#etat").textContent=`Calcul en cours… ${N[p]} à ${C[T]} (${k}/${n})`);
+  if(!W)return null;
+  let ok=0,tot=0;D.forEach((m,i)=>{const r=score(m,T,p,W[i]);ok+=r.ok;tot+=r.s[p&1]});
   return{p,T,ok:Math.round(100*ok/n),moy:Math.round(tot/n)};
 }
 async function conseil(){
@@ -2106,13 +2272,13 @@ async function conseil(){
       const force=s=>mains[p].reduce((x,c)=>x+(c>>3==s?V[1][TR.indexOf(F[c&7])]+8:(c&7)==7?7:0),0);
       const T=(tour==1?[R]:[0,1,2,3].filter(s=>s!=R).sort((a,b)=>force(b)-force(a))).find(s=>jeuSuffisant(mains[p],ret,s));
       if(T===undefined){res.push({p});continue}
-      const r=await tester(p,T,32,moi);if(!r)return;res.push(r);if(r.ok>=60){choix=r;break}
+      const r=await tester(p,T,ech(48,80),moi);if(!r)return;res.push(r);if(r.ok>=60){choix=r;break}
     }
     tous.push(`<p>Tour ${tour}</p><ul>${res.map(r=>r.ok===undefined?passe(r.p):ligne(r)).join("")}</ul>`);
     if(choix)break;
   }
   if(choix){preneur=choix.p;atout=choix.T}
-  avis=`<div class="cb-bloc"><h3>${choix?N[choix.p]+" doit prendre à "+C[choix.T]:"Tout le monde devrait passer"}</h3>${tous.join("")}${choix?"":'<button data-c="suivante" class="on">➡ Passer à la donne suivante</button>'}<small>Chacun décide avec ses 5 cartes et la retourne seulement, dans l'ordre du tour (32 donnes imaginées). Conseil de prendre à partir de 60 % de réussite.</small></div>`;
+  avis=`<div class="cb-bloc"><h3>${choix?N[choix.p]+" doit prendre à "+C[choix.T]:"Tout le monde devrait passer"}</h3>${tous.join("")}${choix?"":'<button data-c="suivante" class="on">➡ Passer à la donne suivante</button>'}<small>Chacun décide avec ses 5 cartes et la retourne seulement, dans l'ordre du tour (${ech(48,80)} donnes imaginées). Conseil de prendre à partir de 60 % de réussite.</small></div>`;
   dessin();
 }
 function astuce(m,T,main,t,p,c,inc,preneur,compte,cartes){
@@ -2141,33 +2307,96 @@ function agencer(){
   plan.className="cb-plan";g.className="cb-gauche";d.className="cb-droite";
   g.append(el.querySelector(".cb-table"));d.append(...el.childNodes);plan.append(g,d);el.append(plan);
 }
+async function annoncer(){
+  const moi=++essai,cache={},ann=[],log=[];let p=(donneur+1)&3,best=null,passes=0;
+  preneur=atout=contrat=undefined;fois=1;avis=`<p id="etat">Annonces en cours…</p><ul id="log"></ul>`;dessin();
+  const evaluer=async(q,T)=>{
+    const info=ann.filter(a=>a.q!=q&&a.ouvre),cle=q+" "+T+JSON.stringify(info);
+    if(!cache[cle]){
+      const D=Array.from({length:ech(32,48)},()=>donneCoinche(mains[q],q,info));
+      const W=await calculer(D.map(m=>({T,g:m.map(x=>masque(x,T)),l:(donneur+1)&3})),moi,k=>el.querySelector("#etat").textContent=`${N[q]} évalue son jeu à ${C[T]} (${k}/${ech(32,48)})`);
+      if(!W)return null;
+      cache[cle]=D.map((m,i)=>resume(m,T,q,W[i]))}
+    return cache[cle];
+  },
+  taux=(R,n,eux)=>R.filter(x=>n==250?(eux?x.capE:x.capN):eux?x.eux>=n&&x.eux>x.nous:x.nous>=n&&x.nous>x.eux).length/R.length,
+  lib=n=>n==250?"capot":n,
+  noter=t=>{log.push(`<li>${N[p]} : ${t}</li>`);el.querySelector("#log").innerHTML=log.join("")};
+  while(passes<(best?3:4)){
+    if(best&&(best.q&1)!=(p&1)&&(mains[p].filter(c=>c>>3==best.T).length>=2||mains[p].filter(c=>(c&7)==7).length>=2)){
+      const R=await evaluer(p,best.T);if(!R)return;
+      if(taux(R,best.n,true)<=.2){
+        fois=2;noter("<b>coinche !</b>");
+        const R2=await evaluer(best.q,best.T);if(!R2)return;
+        if(taux(R2,best.n)>=.85){fois=4;p=best.q;noter("<b>surcoinche !</b>")}
+        break;
+      }
+    }
+    let choix=null;
+    for(const T of [0,1,2,3]){
+      const soutien=ann.some(a=>a.q==((p+2)&3)&&a.T==T);
+      if(!jeuCoinche(mains[p],T,soutien))continue;
+      const R=await evaluer(p,T);if(!R)return;
+      const n=niveau(R);
+      if(n>(choix?choix.n:best?best.n:0))choix={q:p,T,n,ouvre:!soutien,t:Math.round(100*taux(R,n))};
+    }
+    if(choix){best=choix;ann.push(choix);passes=0;noter(`${lib(choix.n)} à ${C[choix.T]} <small>réussit environ ${choix.t} % d'après ce qu'il sait</small>`)}
+    else{passes++;noter("passe")}
+    p=(p+1)&3;
+  }
+  if(best){preneur=best.q;atout=best.T;contrat=best.n}
+  avis=`<div class="cb-bloc"><h3>${best?`${N[best.q]} : ${lib(best.n)} à ${C[best.T]}${fois==4?" surcoinché":fois==2?" coinché":""}`:"Tout le monde passe"}</h3><ul>${log.join("")}</ul>${best?"":'<button data-c="suivante" class="on">➡ Passer à la donne suivante</button>'}<small>Chacun n'utilise que ses 8 cartes et les annonces entendues. Il annonce ce qu'il réussit dans 70 % de ${ech(32,48)} donnes imaginées.</small></div>`;
+  dessin();
+}
 async function simuler(){
   const T=atout,m=moteur(T),h=mains.map(x=>masque(x,T)),moi=++essai,interdit=[0,0,0,0];
-  const connue={q:preneur,c:vers(donne,T)};
+  const connue=mode=="belote"?{q:preneur,c:vers(donne,T)}:null,
+  titre=mode=="coinche"?` · ${contrat==250?"capot":contrat}${fois==4?" surcoinché":fois==2?" coinché":""}`:"";
   let l=(donneur+1)&3,f=0,pts=[0,0],out="",z=10;
-  enPause=false;
-  el.innerHTML=`<div class="cb-tete"><button data-c="retour">← Retour aux cartes</button><h3>${N[preneur]} à ${C[T]}</h3><button data-c="pause">⏸ Mettre en pause</button></div>
+  enPause=false;const joues=[0,0,0,0];
+  el.innerHTML=`<div class="cb-tete"><button data-c="retour">← Retour aux cartes</button><h3>${N[preneur]} à ${C[T]}${titre}</h3><button data-c="pause">⏸ Mettre en pause</button></div>
   <div class="cb-table">${h.map((x,p)=>[...Array(32).keys()].filter(c=>x&1<<c).reverse().map((c,k)=>face(depuis(c,T),`data-k="${c}"`,...XY(p,k,8))).join("")+siege(p,N[p]+(preneur==p?" ★":""),`id="s${p}"`)).join("")}</div>
   <p id="etat"></p><div class="cb-bloc" id="coup">La partie commence.</div><p id="pts"></p><details class="cb-bloc"><summary>Tous les plis</summary><div id="res"></div></details>`;
   agencer();el.scrollTop=0;
   const q=x=>el.querySelector(x),montrer=()=>q("#res").innerHTML=out,
   poser=(c,x,y)=>{const e=q(`[data-k="${c}"]`);e.style.zIndex=++z;e.style.left=x;e.style.top=y;return e},
   attendre=async ms=>{do await pause(ms);while(enPause&&moi==essai);return moi==essai};
+  const enjeu={T,preneur,contrat:mode=="coinche"?contrat:undefined,fois};
+  let t=[],attente=false,etat="";
+  // réflexion d'un joueur ; lancée dès que la carte précédente est choisie
+  const reflechir=async(n,p,l,f)=>{
+    const cartes=m.coups(h,t,p),inconnues=(h[0]|h[1]|h[2]|h[3])&~h[p],nb=[0,0,0,0];
+    // nombre de cartes de chacun (public)
+    h.forEach((x,q)=>nb[q]=(x>>>0).toString(2).replace(/0/g,"").length);
+    const max=cartes.length<2?0:n==1?ech(36,60):n==2?ech(48,80):ech(60,100),W=[],
+    probable=g=>{const x=(g[preneur]|joues[preneur])&(255<<T*8);let v=x,k=0;while(v){v&=v-1;k++}return k>=3&&x&(3<<T*8+6)};
+    while(W.length<max){
+      const lot=Array.from({length:Math.min(12,max-W.length)},()=>{let g,k=0;
+        do g=imaginer(h[p],p,inconnues,nb,interdit,connue);while(p!=preneur&&!probable(g)&&++k<30&&Math.random()<.9);
+        return{T,g,t:t.slice(),l,f,p,cartes}});
+      const r=await calculer(lot,moi,k=>{etat=`Pli ${n} : ${N[p]} réfléchit (${W.length+k}/${max})`;if(attente)q("#etat").textContent=etat});
+      if(!r)return null;
+      W.push(...r.map((v,k)=>v.map(x=>valeurDonne(pts[0]+x,lot[k].g,joues,enjeu))));
+      if(W.length>=ech(24,36)){
+        const signe=p&1?-1:1,som=cartes.map((c,j)=>signe*W.reduce((a,v)=>a+v[j],0)),b=som.indexOf(Math.max(...som));
+        if(cartes.every((c,j)=>{if(j==b)return true;const d=W.map(v=>signe*(v[b]-v[j])),mo=d.reduce((a,x)=>a+x,0)/d.length,
+          e=2*Math.sqrt(d.reduce((a,x)=>a+(x-mo)**2,0)/d.length/d.length);return mo>e||mo+e<1.5}))break}
+    }
+    return{cartes,inconnues,W};
+  };
+  let suite=reflechir(1,l,l,f);
   for(let n=1;n<=8;n++){
-    const t=[];out+=`<div class="cb-bloc"><h3>Pli ${n}</h3>`;
+    out+=`<div class="cb-bloc"><h3>Pli ${n}</h3>`;
+    let g,x,pli;
     for(let i=0;i<4;i++){
-      const p=(l+i)&3,signe=p&1?-1:1,cartes=m.coups(h,t,p),total=cartes.map(()=>0);
-      const inconnues=(h[0]|h[1]|h[2]|h[3])&~h[p],nb=[0,0,0,0];
-      // nombre de cartes de chacun (public)
-      h.forEach((x,q)=>nb[q]=(x>>>0).toString(2).replace(/0/g,"").length);
-      const N_=cartes.length<2?0:n==1?16:n==2?24:32;
-      for(let k=0;k<N_;k++){
-        q("#etat").textContent=`Pli ${n} : ${N[p]} réfléchit (${k+1}/${N_})`;
-        await pause();if(moi!=essai)return;
-        const g=imaginer(h[p],p,inconnues,nb,interdit,connue),ia=moteur(T);
-        cartes.forEach((c,j)=>total[j]+=ia.jouer(g,t.slice(),l,f,p,c,-999,999));
-      }
-      const moy=total.map(x=>signe*x/(N_||1)),best=Math.max(...moy),c=cartes[moy.indexOf(best)],pire=Math.min(...moy),w=t.length?m.maitre(t):-1;
+      const p=(l+i)&3,signe=p&1?-1:1;
+      attente=true;q("#etat").textContent=etat||`Pli ${n} : ${N[p]} réfléchit…`;
+      const reflexion=await suite;
+      if(!reflexion||moi!=essai)return;
+      attente=false;etat="";q("#etat").textContent="";
+      const{cartes,inconnues,W}=reflexion,total=cartes.map(()=>0);
+      W.forEach(v=>v.forEach((x,j)=>total[j]+=x));const N_=W.length;
+      const moy=total.map(x=>signe*x/(N_||1)),best=Math.max(...moy),i0=moy.indexOf(best),as=!t.length&&cartes[i0]>>3!=T&&(cartes[i0]&7)==6?cartes.indexOf(cartes[i0]+1):-1,ouvreAs=as>=0&&best-moy[as]<1.5,c=cartes[ouvreAs?as:i0],pire=Math.min(...moy),w=t.length?m.maitre(t):-1;
       let quoi;
       if(!t.length)quoi=c>>3==T?"ouvre à l'atout":inconnues&m.plus(c)?"ouvre":"ouvre avec la carte maîtresse";
       else if(m.bat(c,t[w]))quoi=c>>3==T&&t[0]>>3!=T?"coupe":"prend la main";
@@ -2176,25 +2405,30 @@ async function simuler(){
       const note=cartes.length==1?"pas vraiment le choix":best-pire<2?"les autres choix se valent":`à éviter : ${nom(depuis(cartes[moy.indexOf(pire)],T))} (environ −${Math.round(best-pire)} pts en moyenne)`;
       let tip=astuce(m,T,h[p],t,p,c,inconnues,preneur,cartes.length>1&&best-pire>=2,cartes);
       if(belote(mains,T)==p&&c>>3==T&&(c&7)>1&&(c&7)<4)tip="Belote / rebelote : annoncer le Roi et la Dame d'atout rapporte 20 pts. "+tip;
+      if(ouvreAs)tip="Avec l'As et le 10, mieux vaut ouvrir de l'As : le partenaire sait que tu l'as, et le 10 devient maître.";
       const ligne=`<p>${N[p]} : ${carte(depuis(c,T))} ${quoi}<small>${note}</small>${tip?`<small class="cb-tip">💡 ${tip}</small>`:""}</p>`;out+=ligne;
+      deduire(m,T,t,p,c,interdit);h[p]^=1<<c;joues[p]|=1<<c;t.push(c);
+      if(i==3){
+        g=(l+m.maitre(t))&3;x=t.reduce((a,c)=>a+m.pts(c),n==8?10:0);
+        pts[g&1]+=x;f|=1<<(g&1);l=g;pli=t;t=[];
+      }
+      if(i<3||n<8)suite=reflechir(i==3?n+1:n,i==3?l:(p+1)&3,l,f);
       if(!await attendre(cartes.length<2?300:20))return;
-      poser(c,...CENTRE[p]);q("#coup").innerHTML=ligne;
-      deduire(m,T,t,p,c,interdit);h[p]^=1<<c;t.push(c);montrer();
-      if(!await attendre(tip?2800:900))return;
+      poser(c,...CENTRE[p]);q("#coup").innerHTML=ligne;montrer();
+      if(!await attendre(tip?2500:650))return;
     }
-    const g=(l+m.maitre(t))&3,x=t.reduce((a,c)=>a+m.pts(c),n==8?10:0);
-    pts[g&1]+=x;f|=1<<(g&1);l=g;
     out+=`<p><i>Pli pour ${N[g]} (+${x})</i></p></div>`;montrer();
     q("#etat").textContent=`Pli pour ${N[g]} (+${x} pts)`;
-    if(!await attendre(1100))return;
-    t.forEach(c=>q(`[data-k="${c}"]`).classList.add("cb-retourne"));
+    if(!await attendre(800))return;
+    pli.forEach(c=>q(`[data-k="${c}"]`).classList.add("cb-retourne"));
     if(!await attendre(600))return;
-    t.forEach(c=>poser(c,U(PILE[g&1][0],(n-4)*.4),PILE[g&1][1]).style.rotate=(n-4)*5+"deg");
+    pli.forEach(c=>poser(c,U(PILE[g&1][0],(n-4)*.4),PILE[g&1][1]).style.rotate=(n-4)*5+"deg");
     q("#pts").textContent=`${N[0]} + ${N[2]} : ${pts[0]} · ${N[1]} + ${N[3]} : ${pts[1]}`;
     if(!await attendre(700))return;
   }
   const v=f==1?252:f==2?-90:pts[0],r=score(mains,T,preneur,v);
-  out=`<div class="cb-bloc"><h3>${N[preneur]} à ${C[T]} : contrat ${r.ok?"réussi":"chuté"}</h3><p>${N[0]} + ${N[2]} : ${r.s[0]}<br>${N[1]} + ${N[3]} : ${r.s[1]}</p><small>Points des cartes avec 10 de der, belote et capot inclus.</small></div>`;
+  if(mode=="coinche"){const a=preneur&1;r.ok=contrat==250?f==1<<a:r.s[a]>=contrat&&r.s[a]>r.s[1-a]}
+  out=`<div class="cb-bloc"><h3>${N[preneur]} à ${C[T]}${titre} : contrat ${r.ok?"réussi":"chuté"}</h3><p>${N[0]} + ${N[2]} : ${r.s[0]}<br>${N[1]} + ${N[3]} : ${r.s[1]}</p><small>Points des cartes avec 10 de der, belote et capot inclus.</small></div>`;
   q("#etat").innerHTML="";q("#coup").innerHTML=out;
 }
 el.onclick=e=>{
@@ -2203,9 +2437,16 @@ el.onclick=e=>{
   if(a=="fermer"){el.hidden=true;return}
   if(a=="pause"){enPause=!enPause;x.textContent=enPause?"▶ Reprendre":"⏸ Mettre en pause";return}
   if(a=="conseil")return conseil();
-  if(a=="simuler")return simuler();
+  if(a=="annoncer")return annoncer();
+  if(a=="simuler"){
+    if(mode=="coinche"&&(preneur===undefined||atout===undefined||contrat===undefined)){sortie="<p>Choisis d'abord le preneur, l'atout et le contrat.</p>";return dessin()}
+    return simuler();
+  }
   essai++;sortie="";if(avis.includes('id="etat"'))avis="";
   if(a=="donneur"){donneur=v;avis=""}
+  if(a=="mode"){mode=v?"coinche":"belote";zero();preneur=atout=undefined}
+  if(a=="contrat")contrat=v;
+  if(a=="contrat"||a=="atout"||a=="preneur")fois=1;
   if(a=="cible")cible=v;
   if(a=="preneur")preneur=v;
   if(a=="atout")atout=v;
