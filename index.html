@@ -202,7 +202,11 @@ body.correction::after{content:"";position:fixed;inset:0;border:5px solid var(--
   #badge svg{width:48px;height:48px}#badge b{font-size:.76rem}
 }
 @media (min-width:1000px) and (orientation:landscape){
-  #app.jeu{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"g1 g2 g3" "g1 act g3";grid-template-rows:auto 1fr}
+  /* table des joueurs au centre : choix à gauche, points à droite */
+  #app.jeu{grid-template-columns:minmax(0,310px) minmax(0,1fr) minmax(0,310px);grid-template-areas:"g2 g1 g3";grid-template-rows:auto;column-gap:18px}
+  .jeu .g1 .table{max-width:400px;margin-left:auto;margin-right:auto}
+  .jeu .g1 .coups{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .jeu .g1 .coups>*{margin:0}
   .jeu .g2>h3:first-child,.jeu .g3>h3:first-child{margin-top:0}
   .jeu .g3>.go:first-of-type{margin-top:0}
 }
@@ -585,6 +589,9 @@ label.chip.fichier{display:grid;place-items:center;cursor:pointer;text-align:cen
 .faute.sur{background:#d91f45;border-color:#fff}
 .capots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .capots.un{grid-template-columns:1fr}
+/* coinche sur iPad à l'horizontale : le capot passe à droite */
+.fp.droite{display:none}
+@media (min-width:1000px) and (orientation:landscape){#app.jeu .fp.gauche{display:none}#app.jeu .fp.droite{display:block}}
 .capot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:112px;padding:12px 8px;border-radius:18px;border:2px solid var(--tc);background:var(--carte);color:var(--fg);text-align:center;line-height:1.2;box-shadow:0 5px 0 var(--tc)}
 .capot svg{width:34px;height:34px;color:var(--tc)}
 .capot span{font-weight:800;overflow-wrap:anywhere;max-width:100%}
@@ -1326,10 +1333,10 @@ function jeu(){
   return`<div class="g1">`+score+(F.edit===undefined?table(T,dl)+coups(T,dl):"")+courbe("c1")+`
 </div><div class="g2"><h3 class="et${F.taker!==null?" fait":""}">Qui prend ?</h3><div class="chips two">${[0,1].map(k=>[0,1].map(i=>team("taker",T[i][k],i,`${SUIT[i]} ${nom(T[i][k])}`,F.taker===T[i][k])).join("")).join("")}</div>
 <h3 class="et${F.atout?" fait":""}">À quoi ?</h3><div class="atouts">${ORDRE_AT.map(k=>`<button class="at${F.atout===k?" on":""}" data-a="atout" data-v="${k}" aria-pressed="${F.atout===k}" aria-label="${AT[k].replace(/^[♠♥♦♣] /,"")}">${dessinAtout(k)}</button>`).join("")}</div>
-${enchere()}${finPlis()}</div><div class="g3">
+${enchere()}${contrats()?`<div class="fp gauche">${finPlis()}</div>`:finPlis()}</div><div class="g3">
 ${F.capot===null&&!(contrats()&&FIXE[F.ct])?`<h3 class="et${F.pts!==""?" fait":""}" id="etp">Points faits (sans ${cfg.ann?"belote ni annonces":"la belote"})</h3><button class="cam" data-s="open">${ico("cam")}<span>Compter avec la caméra<small>Posez les cartes une par une</small></span></button><div class="chips two">${[0,1].map(i=>team("side",i,i,ti(i),F.side===i)).join("")}</div><input type="number" inputmode="numeric" id="pts" min="0" max="162" placeholder="0 à 162" value="${F.pts}" aria-label="Points faits">`:""}
 ${casesBelote()}
-${saisieAnnonces()}<div class="box" id="prev">${preview()}</div><button class="go${calc()?" pret":""}" data-a="ok">${F.edit===undefined?"Valider la donne":"Enregistrer la correction"}</button>${F.edit===undefined?"":`<p><button class="pill" data-a="annuler">Annuler</button> <button class="pill stop" data-a="suppr">${ask==="suppr"?"Confirmer ?":"Supprimer cette manche"}</button></p>`}${courbe("c3")}</div>`+manches();
+${saisieAnnonces()}${contrats()?`<div class="fp droite">${finPlis()}</div>`:""}<div class="box" id="prev">${preview()}</div><button class="go${calc()?" pret":""}" data-a="ok">${F.edit===undefined?"Valider la donne":"Enregistrer la correction"}</button>${F.edit===undefined?"":`<p><button class="pill" data-a="annuler">Annuler</button> <button class="pill stop" data-a="suppr">${ask==="suppr"?"Confirmer ?":"Supprimer cette manche"}</button></p>`}${courbe("c3")}</div>`+manches();
 }
 const av=(x,t)=>`<span class="a" style="background:${t===undefined?COL[x]:TC[t]}">${cfg.names[x]?nom(x)[0]:x+1}</span>`;
 // Vue de dessus : la table tourne pour que le donneur soit toujours en haut. Les coéquipiers restent face à face.
@@ -1607,10 +1614,7 @@ function draw(){
   n.innerHTML=[["jeu","Partie"],["hist","Historique"],["stats","Stats"],["reglages","Réglages"],["coach","Coach"]].map(([k,l])=>`<button class="${tab===k?"on":""}" data-a="${k==="coach"?k:"tab"}" data-v="${k}">${ico(k)}<span>${l}</span></button>`).join("");
   ambiance();
 }
-function extras(){
-  if(!G||home||tab!=="jeu"||F.edit!==undefined)return;
-  document.getElementById("app").insertAdjacentHTML("beforeend",'<div class="act">'+(U.length?'<p><button class="pill" data-a="undo">↩ Annuler la dernière action</button></p>':"")+'</div>');
-}
+function extras(){}
 document.addEventListener("input",e=>{
   const t=e.target;
   if(t.dataset.n){cfg.names[t.dataset.n]=t.value;proposer(t);document.querySelectorAll("[data-eq]").forEach(e=>e.innerHTML=etiquetteSiege(+e.dataset.eq,+e.dataset.t))}
