@@ -203,7 +203,7 @@ body.correction::after{content:"";position:fixed;inset:0;border:5px solid var(--
 }
 @media (min-width:1000px) and (orientation:landscape){
   /* table des joueurs au centre : choix à gauche, points à droite */
-  #app.jeu{grid-template-columns:minmax(0,310px) minmax(0,1fr) minmax(0,310px);grid-template-areas:"g2 g1 g3";grid-template-rows:auto;column-gap:18px}
+  #app.jeu{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"g2 g1 g3";grid-template-rows:auto;column-gap:18px;max-width:none}
   .jeu .g1 .table{max-width:400px;margin-left:auto;margin-right:auto}
   .jeu .g1 .coups{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
   .jeu .g1 .coups>*{margin:0}
@@ -589,9 +589,21 @@ label.chip.fichier{display:grid;place-items:center;cursor:pointer;text-align:cen
 .faute.sur{background:#d91f45;border-color:#fff}
 .capots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .capots.un{grid-template-columns:1fr}
+.an-eq .capot{min-height:48px;padding:6px}
+.ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.an-case{position:relative}
+.ans .at{width:100%;height:100%;font-family:Figtree,system-ui,sans-serif;font-weight:800}
+.an .plus{display:block;font-size:1.6rem}.an .plus small{display:block;font-size:.68rem;font-weight:600;margin-top:2px}
+.an .quatre{gap:2px 16px;font-size:1.35rem}
+.an-x2{position:absolute;top:-7px;right:-5px;border-radius:12px;border:2px solid var(--accent);background:var(--carte);color:var(--fg);font:800 .75rem Figtree,sans-serif;padding:3px 7px}
+.an-x2.on{background:#fff;color:#111}
+@media (min-width:1000px) and (orientation:landscape){#app.jeu:has(.an-eq) .capot{min-height:48px;padding:4px;gap:2px}#app.jeu:has(.an-eq) .capot svg,#app.jeu:has(.an-eq) .g2 p{display:none}}
 /* coinche sur iPad à l'horizontale : le capot passe à droite */
 .fp.droite{display:none}
-@media (min-width:1000px) and (orientation:landscape){#app.jeu .fp.gauche{display:none}#app.jeu .fp.droite{display:block}}
+@media (min-width:1000px) and (orientation:landscape){#app.jeu .fp.gauche{display:none}#app.jeu .fp.droite{display:block}
+  /* capot plus compact à droite pour que « Valider » reste visible */
+  .fp.droite h3{margin:8px 0 4px}.fp.droite p{display:none}
+  .fp.droite .capot{min-height:66px;padding:6px;gap:2px}.fp.droite .capot svg{display:none}}
 .capot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:112px;padding:12px 8px;border-radius:18px;border:2px solid var(--tc);background:var(--carte);color:var(--fg);text-align:center;line-height:1.2;box-shadow:0 5px 0 var(--tc)}
 .capot svg{width:34px;height:34px;color:var(--tc)}
 .capot span{font-weight:800;overflow-wrap:anywhere;max-width:100%}
@@ -1207,7 +1219,9 @@ function enchere(){
 function saisieAnnonces(){
   if(!cfg.ann)return"";
   const a=F.an;
-  return`<h3>Annonces</h3><div class="chips">${chip("as","","Aucune",a.side===null)}${[0,1].map(i=>chip("as",i,ti(i),a.side===i).replace('class="chip',`class="chip t${i}`)).join("")}</div>${a.side===null?"":VN.map(([k,l],i)=>`<div class="step2"><span>${l} <small>${cfg.vals[k]}</small></span>${chip("am",i,"−")}<b>${a.n[i]}</b>${chip("ap",i,"+")}</div>`).join("")}`;
+  const equipes=[0,1].map(i=>`<button class="capot t${i}${a.side===i?" on":""}" data-a="as" data-v="${a.side===i?"":i}" aria-pressed="${a.side===i}"><span>${ti(i)}</span></button>`).join("");
+  const cases=[[0,"+3","Tierce"],[1,"+4","Cinquante"],[2,"+5","Cent"],[5,'<span class="quatre"><i>A</i><i>10</i><i>R</i><i>D</i></span>',"Carré d’as, 10, rois ou dames"],[4,'<span class="quatre"><i>9</i><i>9</i><i>9</i><i>9</i></span>',"Carré de 9"],[3,'<span class="quatre"><i>J</i><i>J</i><i>J</i><i>J</i></span>',"Carré de valets"]].map(([i,dessin,nomA],k)=>{const n=a.n[i];return`<div class="an-case"><button class="at an${n?" on":""}" data-a="an" data-v="${i}" aria-pressed="${!!n}" aria-label="${nomA}">${k<3?`<span class="plus">${dessin}<small>${nomA}</small></span>`:dessin}</button>${n&&VN[i][3]>1?`<button class="an-x2${n>1?" on":""}" data-a="an2" data-v="${i}" aria-label="Deux fois">×2</button>`:""}</div>`}).join("");
+  return`<h3>Annonces ?</h3><div class="capots an-eq">${equipes}</div>${a.side===null?"":`<div class="ans">${cases}</div>`}`;
 }
 // ——— Barre du haut : retour au menu, à l’écart des boutons de jeu ———
 const MAISON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 10v10h5v-6h3v6h5V10" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1333,10 +1347,10 @@ function jeu(){
   return`<div class="g1">`+score+(F.edit===undefined?table(T,dl)+coups(T,dl):"")+courbe("c1")+`
 </div><div class="g2"><h3 class="et${F.taker!==null?" fait":""}">Qui prend ?</h3><div class="chips two">${[0,1].map(k=>[0,1].map(i=>team("taker",T[i][k],i,`${SUIT[i]} ${nom(T[i][k])}`,F.taker===T[i][k])).join("")).join("")}</div>
 <h3 class="et${F.atout?" fait":""}">À quoi ?</h3><div class="atouts">${ORDRE_AT.map(k=>`<button class="at${F.atout===k?" on":""}" data-a="atout" data-v="${k}" aria-pressed="${F.atout===k}" aria-label="${AT[k].replace(/^[♠♥♦♣] /,"")}">${dessinAtout(k)}</button>`).join("")}</div>
-${enchere()}${contrats()?`<div class="fp gauche">${finPlis()}</div>`:finPlis()}</div><div class="g3">
+${enchere()}${contrats()?`<div class="fp gauche">${finPlis()}${saisieAnnonces()}</div>`:finPlis()+saisieAnnonces()}</div><div class="g3">
 ${F.capot===null&&!(contrats()&&FIXE[F.ct])?`<h3 class="et${F.pts!==""?" fait":""}" id="etp">Points faits (sans ${cfg.ann?"belote ni annonces":"la belote"})</h3><button class="cam" data-s="open">${ico("cam")}<span>Compter avec la caméra<small>Posez les cartes une par une</small></span></button><div class="chips two">${[0,1].map(i=>team("side",i,i,ti(i),F.side===i)).join("")}</div><input type="number" inputmode="numeric" id="pts" min="0" max="162" placeholder="0 à 162" value="${F.pts}" aria-label="Points faits">`:""}
 ${casesBelote()}
-${saisieAnnonces()}${contrats()?`<div class="fp droite">${finPlis()}</div>`:""}<div class="box" id="prev">${preview()}</div><button class="go${calc()?" pret":""}" data-a="ok">${F.edit===undefined?"Valider la donne":"Enregistrer la correction"}</button>${F.edit===undefined?"":`<p><button class="pill" data-a="annuler">Annuler</button> <button class="pill stop" data-a="suppr">${ask==="suppr"?"Confirmer ?":"Supprimer cette manche"}</button></p>`}${courbe("c3")}</div>`+manches();
+${contrats()?`<div class="fp droite">${finPlis()}${saisieAnnonces()}</div>`:""}<div class="box" id="prev">${preview()}</div><button class="go${calc()?" pret":""}" data-a="ok">${F.edit===undefined?"Valider la donne":"Enregistrer la correction"}</button>${F.edit===undefined?"":`<p><button class="pill" data-a="annuler">Annuler</button> <button class="pill stop" data-a="suppr">${ask==="suppr"?"Confirmer ?":"Supprimer cette manche"}</button></p>`}${courbe("c3")}</div>`+manches();
 }
 const av=(x,t)=>`<span class="a" style="background:${t===undefined?COL[x]:TC[t]}">${cfg.names[x]?nom(x)[0]:x+1}</span>`;
 // Vue de dessus : la table tourne pour que le donneur soit toujours en haut. Les coéquipiers restent face à face.
@@ -1639,7 +1653,9 @@ document.addEventListener("click",e=>{
   if(a==="ct"){F.ct=FIXE[v]?v:+v;F.capot=null}
   if(a==="taker"&&F.ct==="generale")F.capot=null;
   if(a==="co")F.co=+v;
-  if(a==="as")F.an.side=v===""?null:+v;
+  if(a==="as"){F.an.side=v===""?null:+v;if(v==="")F.an.n=F.an.n.map(()=>0)}
+  if(a==="an")F.an.n[v]=F.an.n[v]?0:1;
+  if(a==="an2")F.an.n[v]=F.an.n[v]>1?1:2;
   if(a==="ap"&&F.an.n[v]<VN[v][3])F.an.n[v]++;
   if(a==="am"&&F.an.n[v]>0)F.an.n[v]--;
   if(a==="anim"){anim=v==="1";document.documentElement.dataset.anim=v;try{localStorage.setItem("belotePtsAnim",v)}catch(e){}}
@@ -2007,8 +2023,11 @@ if(G&&!home&&F.scan&&F.scan.open&&F.atout)ouvrir();
 function ajuster(){
   const app=document.getElementById("app");app.style.zoom="";
   if(innerWidth<700||["hist","stats","reglages","setup","menu","regles"].includes(app.className))return;
+  const n=document.getElementById("nav"),dispo=innerHeight-(n.hidden?0:n.offsetHeight+14)-parseFloat(getComputedStyle(document.documentElement).paddingTop);
+  // iPad à l'horizontale : la taille ne dépend que de l'écran, jamais de ce qui est coché
+  if(app.className==="jeu"&&innerWidth>=1000&&innerWidth>innerHeight){app.style.zoom=Math.min(1,Math.max(.7,dispo/(contrats()?(cfg.ann?895:750):735)));return}
   const cbs=app.querySelectorAll(".courbe");cbs.forEach(c=>c.style.display="none");
-  const n=document.getElementById("nav"),dispo=innerHeight-(n.hidden?0:n.offsetHeight+14),hm=app.querySelector(".hm"),h=app.parentElement.offsetHeight-72-(hm?hm.offsetHeight:0);
+  const hm=app.querySelector(".hm"),h=app.parentElement.offsetHeight-72-(hm?hm.offsetHeight:0);
   cbs.forEach(c=>c.style.display="");
   if(h>dispo)app.style.zoom=Math.max(.75,dispo/h);
 }
@@ -2338,6 +2357,24 @@ ajuster();
 .at .quatre i{font-style:normal}
 .at:not(.on)>*{opacity:.75}
 @keyframes at-allume{40%{transform:scale(1.1)}}
+/* iPad à l'horizontale : trois colonnes presque égales, rien ne dépasse */
+@media (min-width:1000px) and (orientation:landscape){
+  #app.jeu>*{min-width:0}
+  body:has(#app.jeu) #badge{display:none}
+  #app.jeu .belotes.quatre{grid-template-columns:1fr 1fr;gap:8px}
+  #app.jeu .belotes.quatre>div{flex-direction:column;justify-content:flex-start;gap:5px;padding:6px}
+  #app.jeu .belotes.quatre span{font-size:.78rem;text-align:center}
+  #app.jeu .belotes.quatre p{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%}
+  #app.jeu .belotes.quatre .bel{width:100%;height:38px;font-size:1.5rem}
+  #app.jeu #prev{min-height:0}
+  #app.jeu .courbe svg{max-height:74px}
+  #app.jeu .courbe small+small{display:none}
+  /* coinche : colonne de droite plus chargée, donc courbe resserrée */
+  #app.jeu:has(.fp.droite) .g3 .courbe{margin-top:6px;padding:4px 8px}
+  #app.jeu:has(.fp.droite) .g3 .courbe h3,#app.jeu:has(.fp.droite) .g3 .courbe small{display:none}
+  #app.jeu:has(.fp.droite) .g3 .courbe svg{max-height:56px}
+  #app.jeu:has(.fp.droite) .g3 .go{min-height:52px;margin-top:6px}
+}
 /* Courbe des scores : toujours là, sous le bouton de validation */
 .courbe{margin-top:12px}
 .courbe h3{margin:0 0 4px}
