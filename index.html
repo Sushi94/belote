@@ -1889,8 +1889,21 @@ function chercher(img,k){
   return dx10||best;
 }
 let tour=0;
+// se souvient du jeu en cours : avec les cartes blanches, on les lit directement, sans passer par l’analyse des noires
+let jeuBlanc=false;try{jeuBlanc=localStorage.getItem("beloteJeuBlanc")==="1"}catch(e){}
+function noterJeu(b){if(b===jeuBlanc)return;jeuBlanc=b;try{localStorage.setItem("beloteJeuBlanc",b?"1":"0")}catch(e){}}
+function surBlanc(img,r){if(!r||!r.f||!r.quad||!(r.p>.8))return false;
+  const X=r.quad.map(q=>q[0]),Y=r.quad.map(q=>q[1]),L=[];
+  for(let y=Math.max(0,Math.min(...Y)|0);y<Math.min(img.height,Math.max(...Y));y+=3)for(let x=Math.max(0,Math.min(...X)|0);x<Math.min(img.width,Math.max(...X));x+=3){const i=(y*img.width+x)*4;L.push(Math.max(img.data[i],img.data[i+1],img.data[i+2]))}
+  L.sort((a,b)=>a-b);return L[L.length>>1]>165}
 function analyser(img){
-  // d’abord le jeu à fond noir
+  let c=null;
+  if(jeuBlanc){c=analyserClair(img);if(surBlanc(img,c))return c}
+  const n=analyserNoir(img);if(n){noterJeu(false);return n}
+  c=c||analyserClair(img);if(surBlanc(img,c))noterJeu(true);return c;
+}
+function analyserNoir(img){
+  // jeu à fond noir
   let n=null;
   try{const ni=negatif(img);
     // plusieurs essais : deux finesses d’image, puis deux niveaux de contraste
@@ -1899,7 +1912,7 @@ function analyser(img){
   // seulement si la carte est vraiment sombre, pour ne pas gêner l’ancien jeu à fond blanc
   if(n&&n.v>.72&&n.quad){const q=n.quad,L=[];for(let y=Math.max(0,q[0][1]|0);y<Math.min(img.height,q[2][1]);y+=3)for(let x=Math.max(0,q[0][0]|0);x<Math.min(img.width,q[2][0]);x+=3){const i=(y*img.width+x)*4;L.push(Math.max(img.data[i],img.data[i+1],img.data[i+2]))}
     L.sort((a,b)=>a-b);if(L[L.length>>1]<160)return n}
-  return analyserClair(img);
+  return null;
 }
 function analyserClair(img){
   // lecture rapide en demi-résolution ; on ne s’y fie seule que si elle ressemble de près aux cartes du jeu
